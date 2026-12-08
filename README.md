@@ -67,9 +67,12 @@ python tools/mtp_qwen4_rt.py "<path_to_mtp_256exp_q8_0.gguf>" "<prepared_model_d
 
 ## 仓库里有什么
 
-- **[`./docs/`](./docs/)**：
-  - 完整技术长文 PDF：[中文版（`Qwen4-35B-A3B-8GB-Laptop-Tuning-Report.pdf`）](./docs/Qwen4-35B-A3B-8GB-Laptop-Tuning-Report.pdf) / [English Edition (`Qwen4-35B-A3B-8GB-Laptop-Tuning-Report-EN.pdf`)](./docs/Qwen4-35B-A3B-8GB-Laptop-Tuning-Report-EN.pdf)
-  - Markdown 精简版（[`article.md`](./docs/article.md)）、上下文分位报告（[`strata-context-scaling-report.md`](./docs/strata-context-scaling-report.md)）、生产级验收报告（[`production-acceptance-report.md`](./docs/production-acceptance-report.md)）
+- **[`./docs/`](./docs/)**：按语言分类（`zh/` 与 `en/`）
+  - **中文（[`./docs/zh/`](./docs/zh/)）**：完整技术长文（[`article.md`](./docs/zh/article.md) / [`Qwen4-35B-A3B-8GB-Laptop-Tuning-Report.pdf`](./docs/zh/Qwen4-35B-A3B-8GB-Laptop-Tuning-Report.pdf)）、上下文分位报告（[`strata-context-scaling-report.md`](./docs/zh/strata-context-scaling-report.md)）、生产级验收报告（[`production-acceptance-report.md`](./docs/zh/production-acceptance-report.md)）
+  - **English（[`./docs/en/`](./docs/en/)）**：Full technical report（[`article.md`](./docs/en/article.md) / [`Qwen4-35B-A3B-8GB-Laptop-Tuning-Report-EN.pdf`](./docs/en/Qwen4-35B-A3B-8GB-Laptop-Tuning-Report-EN.pdf)）
 - **[`./scripts/`](./scripts/)**：Strata 128K / 32K MTP 与 `llama.cpp` 备用启动模板（已脱敏），以及 `bench/` 下的压测、2s 硬件监控与绘图脚本
-- **[`./benchmarks/`](./benchmarks/)**：全量实测汇总 Excel 与 [`./benchmarks/raw/`](./benchmarks/raw/) 下 100% 原始未删改 CSV / JSON 数据
+- **[`./benchmarks/`](./benchmarks/)**：按语言分类的实测汇总 Excel 与原始数据
+  - **中文汇总（[`./benchmarks/zh/`](./benchmarks/zh/)）**：[`Qwen4-35B-A3B-IQ4_XS-多轮实测全量汇总-20261208.xlsx`](./benchmarks/zh/Qwen4-35B-A3B-IQ4_XS-%E5%A4%9A%E8%BD%AE%E5%AE%9E%E6%B5%8B%E5%85%A8%E9%87%8F%E6%B1%87%E6%80%BB-20261208.xlsx)
+  - **English Summary（[`./benchmarks/en/`](./benchmarks/en/)）**：[`Qwen4-35B-A3B-IQ4_XS-Full-Benchmark-Summary-20261208-EN.xlsx`](./benchmarks/en/Qwen4-35B-A3B-IQ4_XS-Full-Benchmark-Summary-20261208-EN.xlsx)
+  - **原始数据（[`./benchmarks/raw/`](./benchmarks/raw/)）**：100% 原始未删改 CSV / JSON 数据
 - **[`./charts/`](./charts/)**：长文引用的 4 张实测可视化图表（`fig1` ~ `fig4`）
