@@ -1,0 +1,25 @@
+{
+  "exe": "<STRATA_ENGINE_EXE>",
+  "args": [
+    "--pack", "<PREPARED_MODEL_DIR>\\pack",
+    "--native", "<PREPARED_MODEL_DIR>\\trunk40.gguf",
+    "--native-dense-gguf", "<PREPARED_MODEL_DIR>\\trunk40.gguf",
+    "--ple-gguf", "<PLE_GGUF_PATH>",
+    "--ple-io", "ram",
+    "--expert-profile", "<PREPARED_MODEL_DIR>\\profile.bin",
+    "--expert-cache", "1600",
+    "--expert-cache-per-layer",
+    "--prefill", "4096",
+    "--kv", "q4_0",
+    "--mtp", "<PREPARED_MODEL_DIR>\\mtp-rt-q8",
+    "--spec", "3",
+    "--max-context", "32768",
+    "--pool-workers", "8"
+  ],
+  "cwd": "<PREPARED_MODEL_DIR>",
+  "tokenizer": "<PREPARED_MODEL_DIR>\\pack\\tokenizer",
+  "model_name": "qwen4-35b-a3b-iq4xs",
+  "log": "<PREPARED_MODEL_DIR>\\strata_32k_mtp_spec3.log",
+  "port": 8080,
+  "mtp": true
+}
