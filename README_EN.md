@@ -12,12 +12,12 @@ These notes document one working approach and troubleshooting ledger on this spe
 
 ---
 
-## Key Conclusions (and the Uninflated Physical Floor)
+## Key Conclusions (Aligned with the Full Report)
 
-1. **Why did it start at 16.6 tok/s and reach 60–90+?**  
-   Legacy `.strata` packages run on `strata-q4-lite.exe`, which cannot compute cold experts on the CPU—shipping **455 MB/token** over **PCIe 4.0 x8 (measured 13.27 GB/s)** pins the hardware ceiling near 29 tok/s. Switching to `llama.cpp` bypassed PCIe, but static layer offloading kept only 5/40 layers (12.5%) on GPU at 128K (`45–47 tok/s`). Moving to full **Strata v0.2.28** with global dynamic hot-expert caching (`--expert-cache 1600`) and halving workers from 16 to **8 (single-CCD, avoiding cross-CCD L3/Fabric contention)** finally unlocked both 272 GB/s GDDR6 and 60+ GB/s DDR5 bandwidths together.
-2. **Look past the 92.1 tok/s peak: the real physical floor is 50–61 tok/s**  
-   The `92.1 tok/s` peak came from structured telemetry logs with `<think>` enabled (75.1% MTP acceptance). Stripping away structured-corpus and reasoning-chain draft gains, **128K at a 5.1% draft acceptance rate still holds `61.2 tok/s`**, and **Think Off across all percentiles lands at `50.3–60.1 tok/s`**. Meanwhile, **Prefill (`1,226–1,707 tok/s`)** receives zero draft benefit and reflects pure hardware throughput.
+1. **Four-stage speed progression: 16.6 → 128K 61.2 / 256K 57.9 / 32K MTP 92.1 tok/s**  
+   Legacy `.strata` packages run on `strata-q4-lite.exe`, which cannot compute cold experts on the CPU—shipping **455 MB/token** over **PCIe 4.0 x8 (measured 13.27 GB/s)** pins the ceiling near 29 tok/s. Switching to `llama.cpp` bypassed PCIe, but static layer offloading kept only 5/40 layers (12.5%) on GPU at 128K (`45–47 tok/s`). Moving to full **Strata v0.2.28** with global dynamic hot-expert caching (`--expert-cache 1600`) and pinning 8 workers to a single CCD (`--pool-workers 8`) brought single-stream Decode to **61.2 tok/s at full 128K**, **57.9 tok/s at full 256K**, and **92.1 tok/s at 32K with external `Q8_0` MTP**.
+2. **Physical floor without draft gains: 51–61 tok/s**  
+   The `82.2–92.1 tok/s` range at 32K reflects normal speculative decoding with `<think>` enabled (up to 75.1% MTP acceptance). Stripping away structured-telemetry and reasoning-chain draft gains, **128K at a 5.1% draft acceptance rate still holds `61.2 tok/s`**, and **Think Off across all percentiles lands at `50.3–60.1 tok/s`**. Meanwhile, **Prefill (`1,226–1,707 tok/s`)** receives zero draft benefit and reflects pure hardware throughput.
 3. **8GB VRAM Context Boundary: 256K Holds, 512K Collapses**  
    Thanks to Qwen4's **3:1 hybrid attention (30×GDN + 10×QSA)** + `--kv q4_0` + RAM-pinned PLE (`--ple-io ram`), **256K** still fits inside 8GB VRAM (250K full window at **57.9 tok/s**, **7,480 MiB** VRAM). At **512K YaRN**, KV Cache + base weights alone consume `7.58 / 8.00 GiB`, starving the hot cache down to `200` (70 MiB spare), triggering silent WDDM paging and collapsing 128K Prefill to **85.8 tok/s** (28.8 min for a single run).
 4. **Production Acceptance (Browser & IDE Open)**  
