@@ -67,7 +67,9 @@ python tools/mtp_qwen4_rt.py "<path_to_mtp_256exp_q8_0.gguf>" "<prepared_model_d
 
 ## 仓库里有什么
 
-- **[`./docs/`](./docs/)**：完整技术长文（[`article.md`](./docs/article.md)）、上下文分位报告、生产级验收报告
+- **[`./docs/`](./docs/)**：
+  - 完整技术长文 PDF：[中文版（`Qwen4-35B-A3B-8GB-Laptop-Tuning-Report.pdf`）](./docs/Qwen4-35B-A3B-8GB-Laptop-Tuning-Report.pdf) / [English Edition (`Qwen4-35B-A3B-8GB-Laptop-Tuning-Report-EN.pdf`)](./docs/Qwen4-35B-A3B-8GB-Laptop-Tuning-Report-EN.pdf)
+  - Markdown 精简版（[`article.md`](./docs/article.md)）、上下文分位报告（[`strata-context-scaling-report.md`](./docs/strata-context-scaling-report.md)）、生产级验收报告（[`production-acceptance-report.md`](./docs/production-acceptance-report.md)）
 - **[`./scripts/`](./scripts/)**：Strata 128K / 32K MTP 与 `llama.cpp` 备用启动模板（已脱敏），以及 `bench/` 下的压测、2s 硬件监控与绘图脚本
 - **[`./benchmarks/`](./benchmarks/)**：全量实测汇总 Excel 与 [`./benchmarks/raw/`](./benchmarks/raw/) 下 100% 原始未删改 CSV / JSON 数据
 - **[`./charts/`](./charts/)**：长文引用的 4 张实测可视化图表（`fig1` ~ `fig4`）
