@@ -1,0 +1,18 @@
+﻿group,test_name,think_mode,http_status,prompt_tokens,completion_tokens,ttft_ms,decode_tps,total_ms,draft_accept_pct,passed,score,notes
+math_think_on,M1,on,200,76,2000,914.2,72.19,28620.4,N/A,False,ans=675,think_len=1994
+math_think_on,M2,on,200,65,1865,863.2,70.35,27373.4,N/A,True,ans=42,think_len=2630
+math_think_on,M3,on,200,80,484,545.6,63.62,8153.6,N/A,True,ans=45,think_len=183
+math_think_off,M1,off,200,76,1500,224.7,69.62,21770.8,N/A,False,ans=675,think_len=1976
+math_think_off,M2,off,200,65,1500,212.8,67.66,22382.1,N/A,False,ans=42,think_len=2432
+math_think_off,M3,off,200,80,560,227.3,65.61,8762.2,N/A,True,ans=45,think_len=245
+text_creative,chinese_essay_1200,off,200,102,2000,621.3,61.72,33024.4,N/A,True,chars=850,
+text_needle,needle_64k,off,200,52587,284,32321.6,60.66,37003.8,N/A,False,recall=87.5% (7/8),
+text_needle,needle_128k,off,200,101787,514,64078.4,69.94,71427.9,N/A,False,recall=87.5% (7/8),
+agent,react_step_1,off,200,518,137,1442.6,64.29,3573.6,N/A,True,tool=query_metrics,
+agent,react_step_2,off,200,706,32,752.0,144.37,973.6,N/A,True,tool=get_config,
+agent,react_step_3,off,200,778,104,364.1,69.1,1869.1,N/A,True,tool=apply_patch,
+agent,react_step_4,off,200,884,63,702.2,187.42,1038.3,N/A,True,tool=apply_patch,
+agent,react_step_5,off,200,986,46,660.7,136.2,998.4,N/A,True,tool=query_metrics,
+agent,react_final_step_6,off,200,1071,211,362.7,61.55,3791.1,N/A,True,json_valid=True,
+queue,concurrent_16k_req1,off,200,13046,357,8730.8,61.46,14539.9,N/A,True,HTTP=200,
+queue,concurrent_16k_req2,off,200,13046,512,14535.7,72.62,21586.1,N/A,True,HTTP=200,
