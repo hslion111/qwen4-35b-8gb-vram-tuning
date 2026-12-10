@@ -8,17 +8,18 @@
     "--ple-io", "ram",
     "--expert-profile", "<PREPARED_MODEL_DIR>\\profile.bin",
     "--expert-cache", "1600",
-    "--expert-cache-per-layer",
     "--prefill", "4096",
     "--kv", "q4_0",
-    "--spec", "2",
+    "--mtp", "<PREPARED_MODEL_DIR>\\mtp-rt-q4-fixed",
+    "--spec", "3",
+    "--spec-min-p", "0.5",
     "--max-context", "131072",
-    "--pool-workers", "8"
+    "--pool-workers", "15"
   ],
   "cwd": "<PREPARED_MODEL_DIR>",
   "tokenizer": "<PREPARED_MODEL_DIR>\\pack\\tokenizer",
   "model_name": "qwen4-35b-a3b-iq4xs",
-  "log": "<PREPARED_MODEL_DIR>\\strata_128k_w8.log",
+  "log": "<PREPARED_MODEL_DIR>\\strata_128k_mtp_q4_w15.log",
   "port": 8080,
-  "mtp": false
+  "mtp": true
 }

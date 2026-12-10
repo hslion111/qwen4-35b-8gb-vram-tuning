@@ -1,0 +1,74 @@
+phase,step,label,context_bucket,max_context,req_order,mtp_pack,mtp_vram_mib,expert_slots,per_layer,pool_workers,profile,spec,spec_min_p,extra_flags,prompt_n,cache_n,prompt_tps,predicted_n,decode_tps,hit_rate_pct,pcie_share_pct,draft_n,draft_accepted,draft_accept_pct,vram_used_mib,cpu_pool_gb_s,notes
+phase1,step1_baseline,Step1_32K_MTP_Q8,4K,32768,req_0,mtp-rt-q8,1946,560,true,8,profile.bin,3,none,,4082,0,965.3,256,83.2,49.7,4.8,211,150,71.1,7179,50.6,Baseline 32K Q8 MTP
+phase1,step1_baseline,Step1_32K_MTP_Q8,16K,32768,req_1,mtp-rt-q8,1946,560,true,8,profile.bin,3,none,,16447,0,985.0,256,80.7,48.3,3.9,218,148,67.9,7185,50.6,Baseline 32K Q8 MTP
+phase1,step1_baseline,Step1_128K_w8,4K,131072,req_0,none,0,1520,true,8,profile.bin,2,none,,4083,0,1670.9,256,61.7,71.2,1.7,93,30,32.3,7440,44.9,Baseline 128K no-MTP w8
+phase1,step1_baseline,Step1_128K_w8,16K,131072,req_1,none,0,1520,true,8,profile.bin,2,none,,16444,0,1656.2,256,65.5,76.2,0.4,71,24,33.8,7440,44.9,Baseline 128K no-MTP w8
+phase1,step2_cpu_sweep,Step2_128K_w7,4K,131072,req_0,none,0,1520,true,7,profile.bin,2,none,,4081,0,1651.9,256,59.0,73.1,1.0,93,28,30.1,7535,36.3,Single CCD0 only
+phase1,step2_cpu_sweep,Step2_128K_w7,16K,131072,req_1,none,0,1520,true,7,profile.bin,2,none,,16445,0,1593.4,256,65.1,72.7,0.9,69,29,42.0,7537,36.3,Single CCD0 only
+phase1,step2_cpu_sweep,Step2_128K_w15,4K,131072,req_0,none,0,1520,true,15,profile.bin,2,none,,4083,0,1574.8,256,63.2,71.5,0.9,117,31,26.5,7510,46.1,Dual CCD 16 physical cores
+phase1,step2_cpu_sweep,Step2_128K_w15,16K,131072,req_1,none,0,1520,true,15,profile.bin,2,none,,16447,0,1681.9,256,66.4,73.7,1.4,112,44,39.3,7557,46.1,Dual CCD 16 physical cores
+phase1,step3_mtp_slim,Step3_32K_MTP_Q8Vocab_q4all_w15,4K,32768,req_0,mtp-q8-vocab,2512,320,true,15,profile.bin,3,0.5,--mtp-q4 all,4092,0,422.5,256,83.8,36.4,4.5,173,135,78.0,7546,N/A,--mtp-q4 all duplicates 566.4 MiB
+phase1,step3_mtp_slim,Step3_32K_MTP_Q8Vocab_q4all_w15,16K,32768,req_1,mtp-q8-vocab,2512,320,true,15,profile.bin,3,0.5,--mtp-q4 all,16453,0,436.7,256,85.9,38.9,4.5,179,141,78.8,7546,N/A,--mtp-q4 all duplicates 566.4 MiB
+phase1,step3_mtp_slim,Step3_128K_MTP_Q8Vocab_q4all_w15,4K,131072,req_0,auto_unloaded,0,1520,true,15,profile.bin,3,0.5,--mtp-q4 all,4091,0,1696.5,256,62.1,70.1,0.7,90,24,26.7,7457,45.8,MTP auto-unloaded at 128K
+phase1,step3_mtp_slim,Step3_128K_MTP_Q8Vocab_q4all_w15,16K,131072,req_1,auto_unloaded,0,1520,true,15,profile.bin,3,0.5,--mtp-q4 all,16456,0,1682.8,256,67.7,73.6,0.9,75,31,41.3,7457,45.8,MTP auto-unloaded at 128K
+phase1,step3_mtp_slim,Step3b_32K_MTP_Q8Vocab_noq4_w15,4K,32768,req_0,mtp-q8-vocab,1946,760,true,15,profile.bin,3,0.5,,4092,0,1311.5,256,94.1,55.2,2.5,180,143,79.4,7641,N/A,draft_vocab.bin without --mtp-q4 all
+phase1,step3_mtp_slim,Step3b_32K_MTP_Q8Vocab_noq4_w15,16K,32768,req_1,mtp-q8-vocab,1946,760,true,15,profile.bin,3,0.5,,16454,0,1376.5,256,92.1,57.7,2.3,181,139,76.8,7641,N/A,draft_vocab.bin without --mtp-q4 all
+phase1,step3_mtp_slim,Step3c_32K_MTP_Q4DenseVocab_w15,4K,32768,req_0,mtp-q4-vocab,1636,960,true,15,profile.bin,3,0.5,,4090,0,1401.3,256,56.1,59.3,0.0,0,0,0.0,7679,N/A,Broken dense.txt labels caused DraftN=0
+phase1,step3_mtp_slim,Step3c_32K_MTP_Q4DenseVocab_w15,16K,32768,req_1,mtp-q4-vocab,1636,960,true,15,profile.bin,3,0.5,,16456,0,1376.4,256,55.1,60.2,0.0,0,0,0.0,7669,N/A,Broken dense.txt labels caused DraftN=0
+phase1,step4_profile_perlayer,Step4b_128K_real_perlayer,4K,131072,req_0,none,0,1520,true,15,profile_real.bin,2,none,,4084,0,1674.6,256,58.8,71.2,0.6,15,4,26.7,7417,44.5,Real profile + per-layer
+phase1,step4_profile_perlayer,Step4b_128K_real_perlayer,16K,131072,req_1,none,0,1520,true,15,profile_real.bin,2,none,,16449,0,1686.1,256,65.3,73.6,0.9,33,13,39.4,7380,44.5,Real profile + per-layer
+phase1,step4_profile_perlayer,Step4b_128K_real_global,4K,131072,req_0,none,0,1552,false,15,profile_real.bin,2,none,,4084,0,1708.7,256,65.5,73.3,0.1,78,31,39.7,7417,N/A,Real profile + global cache
+phase1,step4_profile_perlayer,Step4b_128K_real_global,16K,131072,req_1,none,0,1552,false,15,profile_real.bin,2,none,,16446,0,1694.3,256,67.2,76.4,0.0,70,28,40.0,7417,N/A,Real profile + global cache
+phase1,step4_profile_perlayer,Step4b_32K_MTP_real_perlayer,4K,32768,req_0,mtp-q8-vocab,1946,760,true,15,profile_real.bin,3,0.5,,4086,0,1245.8,256,92.7,55.0,2.5,178,139,78.1,7580,N/A,32K MTP real profile + per-layer
+phase1,step4_profile_perlayer,Step4b_32K_MTP_real_perlayer,16K,32768,req_1,mtp-q8-vocab,1946,760,true,15,profile_real.bin,3,0.5,,16449,0,1364.6,256,95.8,56.1,2.3,171,143,83.6,7582,N/A,32K MTP real profile + per-layer
+phase1,step4_profile_perlayer,Step4b_32K_MTP_real_global,4K,32768,req_0,mtp-q8-vocab,1946,772,false,15,profile_real.bin,3,0.5,,4083,0,1388.5,256,93.3,52.5,2.7,158,139,88.0,7586,N/A,32K MTP real profile + global
+phase1,step4_profile_perlayer,Step4b_32K_MTP_real_global,16K,32768,req_1,mtp-q8-vocab,1946,772,false,15,profile_real.bin,3,0.5,,16448,0,1391.8,256,93.5,55.1,2.8,189,144,76.2,7588,N/A,32K MTP real profile + global
+phase2,mtp_q4_fixed,Step2_32K_MTP_Q4_Fixed,4K,32768,req_0,mtp-rt-q4-fixed,1077,1280,true,15,profile_real.bin,3,0.5,,4085,0,1667.5,256,96.8,65.9,1.4,170,139,81.8,7534,N/A,True Q4_0 dense+experts
+phase2,mtp_q4_fixed,Step2_32K_MTP_Q4_Fixed,16K,32768,req_1,mtp-rt-q4-fixed,1077,1280,true,15,profile_real.bin,3,0.5,,16448,0,1674.6,256,99.2,70.1,0.8,173,142,82.1,7526,N/A,True Q4_0 dense+experts
+phase2,mtp_q4_fixed,Step3_128K_MTP_Q4_Fixed,4K,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,,4084,0,1367.3,256,90.7,58.2,2.1,173,139,80.3,7566,N/A,128K + Q4_0 MTP mounted
+phase2,mtp_q4_fixed,Step3_128K_MTP_Q4_Fixed,16K,131072,req_1,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,,16449,0,1376.4,256,95.1,59.6,2.3,183,143,78.1,7568,N/A,128K + Q4_0 MTP mounted
+phase2,mtp_q4_fixed,Step3_128K_MTP_Q4_Fixed_FullWin,64K,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,,67061,0,1374.4,256,97.9,55.6,2.9,178,155,87.1,7566,N/A,128K full-window 64K
+phase2,mtp_q4_fixed,Step3_128K_MTP_Q4_Fixed_FullWin,126K,131072,req_1,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,,125588,0,1345.9,256,83.5,55.2,2.7,180,142,78.9,7615,N/A,128K full-window 126K
+phase2,mtp_q4_fixed,Step3_256K_MTP_Q4_Fixed,4K,262144,req_0,auto_unloaded,0,989,false,15,profile_real.bin,3,0.5,,4085,0,1398.4,256,61.3,61.2,0.4,72,29,40.3,7388,N/A,MTP auto-unloaded at 256K
+phase2,param_sweep,Sweep_32K_RouteWin1,16K,32768,req_0,mtp-rt-q4-fixed,1077,1280,true,15,profile_real.bin,3,0.5,STRATA_ROUTE_WIN=1,16447,0,1616.2,256,99.0,65.6,1.7,190,151,79.5,7526,N/A,RouteWin neutral
+phase2,param_sweep,Sweep_128K_RouteWin1,16K,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,STRATA_ROUTE_WIN=1,16447,0,1364.0,256,94.3,52.3,3.1,178,147,82.6,7570,N/A,RouteWin slightly slower
+phase2,param_sweep,Sweep_32K_spec4,16K,32768,req_0,mtp-rt-q4-fixed,1077,1280,true,15,profile_real.bin,4,0.5,,16445,0,1642.0,256,92.8,67.3,1.6,209,145,69.4,7538,N/A,spec 4 slower than spec 3
+phase2,param_sweep,Sweep_128K_spec4,16K,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,4,0.5,,16444,0,1351.5,256,84.9,55.9,3.1,204,141,69.1,7582,N/A,spec 4 slower than spec 3
+phase2,param_sweep,Sweep_32K_minp035,16K,32768,req_0,mtp-rt-q4-fixed,1077,1280,true,15,profile_real.bin,3,0.35,,16447,0,1638.2,256,100.4,64.1,1.7,187,150,80.2,7524,N/A,32K fastest 100.4 tok/s
+phase2,param_sweep,Sweep_32K_minp060,16K,32768,req_0,mtp-rt-q4-fixed,1077,1280,true,15,profile_real.bin,3,0.6,,16448,0,1652.1,256,92.5,67.2,1.3,170,137,80.6,7518,N/A,min-p 0.60 over-prunes
+phase2,mtp_q2s2,Step2_32K_MTP_Q2S2,4K,32768,req_0,mtp-rt-q2s2-test,861,1440,true,15,profile_real.bin,3,0.5,,4085,0,1684.8,256,94.1,69.2,1.1,180,136,75.6,7567,N/A,Q2_0 S2 experts 216 MiB
+phase2,mtp_q2s2,Step2_32K_MTP_Q2S2,16K,32768,req_1,mtp-rt-q2s2-test,861,1440,true,15,profile_real.bin,3,0.5,,16449,0,1670.7,256,92.7,71.3,0.9,180,135,75.0,7569,N/A,Q2_0 S2 experts 216 MiB
+phase2,mtp_q2s2,Step3_128K_MTP_Q2S2,4K,131072,req_0,mtp-rt-q2s2-test,927,978,false,15,profile_real.bin,3,0.5,,4085,0,1375.9,256,90.4,60.7,1.9,182,137,75.3,7609,N/A,128K + Q2_0 S2 MTP (+133 slots)
+phase2,mtp_q2s2,Step3_128K_MTP_Q2S2,16K,131072,req_1,mtp-rt-q2s2-test,927,978,false,15,profile_real.bin,3,0.5,,16450,0,1374.1,256,94.4,61.4,1.8,169,140,82.8,7601,N/A,128K + Q2_0 S2 MTP (+133 slots)
+phase2,mtp_q2s2,Step3_256K_MTP_Q2S2,4K,262144,req_0,auto_unloaded,0,989,false,15,profile_real.bin,3,0.5,,4086,0,1401.6,256,58.8,61.8,0.6,44,7,15.9,7389,N/A,2.85 GiB free < 2.86 GiB needed (~10 MiB short)
+phase2,mtp_q2s2,Step3_256K_MTP_Q2S2,16K,262144,req_1,auto_unloaded,0,989,false,15,profile_real.bin,3,0.5,,16449,0,1396.9,256,61.1,63.3,0.3,18,6,33.3,7389,N/A,2.85 GiB free < 2.86 GiB needed (~10 MiB short)
+phase3,dir1_pilot,Dir1_1A_Pilot_Warm,16K,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,,16446,0,1342.6,256,93.3,54.7,2.8,177,144,81.4,7569,N/A,ram_blobs=0 file_blobs=0
+phase3,dir1_pilot,Dir1_1A_Pilot_Steady,16K,131072,req_1,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,,16448,0,1388.2,256,97.3,60.8,1.8,174,144,82.8,7569,N/A,ram_blobs=0 file_blobs=0
+phase3,dir1_ofat,1A_ctrl,16K,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,pcie_frac=0.10,16448,0,1358.8,256,89.5,57.4,2.2,N/A,N/A,N/A,7569,N/A,OFAT control warm
+phase3,dir1_ofat,1A_ctrl,16K,131072,req_1,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,pcie_frac=0.10,16448,0,1394.8,256,95.3,58.1,2.2,172,143,83.1,7569,N/A,OFAT control steady
+phase3,dir1_ofat,1B_pcie0,16K,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,--pcie-frac 0,16448,0,1324.9,256,83.4,53.6,0.0,N/A,N/A,N/A,7617,N/A,Pure DDR5 warm
+phase3,dir1_ofat,1B_pcie0,16K,131072,req_1,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,--pcie-frac 0,16448,0,1382.1,256,93.9,59.8,0.0,176,145,82.4,7617,N/A,Pure DDR5 steady
+phase3,dir1_ofat,1B_pcie20,16K,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,--pcie-frac 0.20,16448,0,1345.4,256,88.9,59.7,7.2,N/A,N/A,N/A,7569,N/A,PCIe 0.20 warm
+phase3,dir1_ofat,1B_pcie20,16K,131072,req_1,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,--pcie-frac 0.20,16448,0,1385.2,256,91.9,62.1,6.4,173,138,79.8,7569,N/A,PCIe 0.20 steady
+phase3,dir1_ofat,1C_async0,16K,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,--adapt-async 0,16448,0,1350.1,256,94.5,55.3,2.8,N/A,N/A,N/A,7569,N/A,Sync adapt warm
+phase3,dir1_ofat,1C_async0,16K,131072,req_1,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,--adapt-async 0,16448,0,1383.6,256,92.0,55.8,2.6,179,142,79.3,7569,N/A,Sync adapt steady
+phase3,dir1_ofat,1C_async1,16K,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,--adapt-async 1,16448,0,1349.1,256,90.1,53.5,2.5,N/A,N/A,N/A,7569,N/A,Async adapt warm
+phase3,dir1_ofat,1C_async1,16K,131072,req_1,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,--adapt-async 1,16448,0,1377.4,256,97.5,56.4,1.5,171,142,83.0,7569,N/A,Async adapt steady
+phase3,dir1_ofat,1D_gain3,16K,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,--adapt-min-gain 3.0,16448,0,1361.2,256,91.7,56.8,2.4,N/A,N/A,N/A,7569,N/A,Min gain 3.0 warm
+phase3,dir1_ofat,1D_gain3,16K,131072,req_1,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,--adapt-min-gain 3.0,16448,0,1364.4,256,99.8,57.5,2.5,190,150,78.9,7569,N/A,Min gain 3.0 steady
+phase3,dir1_confirm,1A_ctrl_confirm,16K,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,,16448,0,1331.2,256,91.6,57.9,N/A,N/A,N/A,N/A,7569,N/A,Paired confirm 16K warm
+phase3,dir1_confirm,1A_ctrl_confirm,16K,131072,req_1,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,,16448,0,1384.0,256,91.7,57.6,2.2,174,138,79.3,7569,N/A,Paired confirm 16K steady
+phase3,dir1_confirm,1E_comb_confirm,16K,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,--adapt-async 1 --adapt-min-gain 3.0,16448,0,1354.4,256,88.4,56.2,N/A,N/A,N/A,N/A,7607,N/A,Paired confirm 16K warm
+phase3,dir1_confirm,1E_comb_confirm,16K,131072,req_1,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,--adapt-async 1 --adapt-min-gain 3.0,16448,0,1367.4,256,99.8,60.3,2.9,172,144,83.7,7607,N/A,Paired confirm 16K steady (+8.8%)
+phase3,dir1_confirm,1A_ctrl_confirm,126K,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,,125588,0,1333.8,256,89.2,55.3,N/A,N/A,N/A,N/A,7567,N/A,Paired confirm 126K warm
+phase3,dir1_confirm,1A_ctrl_confirm,126K,131072,req_1,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,,125588,0,1339.6,256,94.2,57.8,2.5,174,151,86.8,7567,N/A,Paired confirm 126K steady
+phase3,dir1_confirm,1E_comb_confirm,126K,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,--adapt-async 1 --adapt-min-gain 3.0,125588,0,1319.1,256,89.9,53.8,N/A,N/A,N/A,N/A,7567,N/A,Paired confirm 126K warm
+phase3,dir1_confirm,1E_comb_confirm,126K,131072,req_1,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,--adapt-async 1 --adapt-min-gain 3.0,125588,0,1341.8,256,88.6,53.9,1.5,179,142,79.3,7567,N/A,Paired confirm 126K steady (-5.9% FAIL)
+phase3,dir2_domain_ab,2A_Code,16K_code,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,,N/A,0,1357.1,256,73.6,52.8,N/A,N/A,N/A,N/A,7567,N/A,Held-out coding warm
+phase3,dir2_domain_ab,2A_Code,16K_code,131072,req_1,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,,N/A,0,1355.6,256,81.9,55.7,2.0,141,120,85.1,7567,N/A,Held-out coding steady
+phase3,dir2_domain_ab,2B_Code,16K_code,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_code.bin,3,0.5,,N/A,0,1357.4,256,78.7,52.0,N/A,N/A,N/A,N/A,7567,N/A,Code profile warm (+6.9%)
+phase3,dir2_domain_ab,2B_Code,16K_code,131072,req_1,mtp-rt-q4-fixed,1143,845,false,15,profile_code.bin,3,0.5,,N/A,0,1359.5,256,78.2,53.4,2.4,141,112,79.4,7567,N/A,Code profile steady (-4.5%)
+phase3,dir2_domain_ab,2A_Gen,16K_gen,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,,N/A,0,1344.1,256,87.8,57.3,N/A,N/A,N/A,N/A,7569,N/A,Held-out telemetry warm
+phase3,dir2_domain_ab,2A_Gen,16K_gen,131072,req_1,mtp-rt-q4-fixed,1143,845,false,15,profile_real.bin,3,0.5,,N/A,0,1370.8,256,103.2,60.5,2.3,174,156,89.7,7569,N/A,Held-out telemetry steady
+phase3,dir2_domain_ab,2B_Gen,16K_gen,131072,req_0,mtp-rt-q4-fixed,1143,845,false,15,profile_code.bin,3,0.5,,N/A,0,1360.6,256,88.7,55.6,N/A,N/A,N/A,N/A,7569,N/A,Code profile on telemetry warm
+phase3,dir2_domain_ab,2B_Gen,16K_gen,131072,req_1,mtp-rt-q4-fixed,1143,845,false,15,profile_code.bin,3,0.5,,N/A,0,1372.0,256,94.7,58.4,2.2,172,141,82.0,7569,N/A,Code profile on telemetry steady (-8.2%)

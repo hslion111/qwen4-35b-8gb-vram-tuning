@@ -1,4 +1,4 @@
-# Deploying 35B Non-Uniform 4-bit Quantization (UD-IQ4_XS) on an 8GB VRAM Laptop: Heterogeneous Bandwidth Bottleneck Analysis & 256K Long-Context Tuning Log
+﻿# Deploying 35B Non-Uniform 4-bit Quantization (UD-IQ4_XS) on an 8GB VRAM Laptop: Heterogeneous Bandwidth Bottleneck Analysis & 256K Long-Context Tuning Log
 
 > **Hardware Baseline**: RTX 4060 Laptop (8GB) + Ryzen 9 7945HX + 64GB DDR5-5600 | **Model**: `Qwen4-35B-A3B (UD-IQ4_XS)` | **Test Scale**: 200+ Controlled Runs
 
@@ -75,7 +75,7 @@ Qwen4 introduces a large per-layer token embedding table (`per_layer_token_embd.
 
 The tuning journey passed through four distinct inflection points, where almost every intuitive change expected to be "faster" first collided with an underlying hardware limit. Figure 1 summarizes the evolution path and four bottlenecks:
 
-![Figure 1: Speed evolution path and four hardware bottlenecks for Qwen4-35B-A3B on RTX 4060 Laptop (8GB) + 7945HX](../../charts/fig1_evolution_bottlenecks.png)
+![Figure 1: Speed evolution path and four hardware bottlenecks for Qwen4-35B-A3B on RTX 4060 Laptop (8GB) + 7945HX](../../charts/v1/fig1_evolution_bottlenecks.png)
 
 *Figure 1: Speed evolution path and four hardware bottlenecks for Qwen4-35B-A3B on RTX 4060 Laptop (8GB) + 7945HX*
 
@@ -127,7 +127,7 @@ Measured results diverged in opposite directions at 32K vs. 128K (see Fig. 3, ri
 
 I therefore split the two regimes: use MTP for burst speed at 32K, and reserve all VRAM for the hot-expert cache at 128K/256K.
 
-![Figure 3: Windows WDDM 7,680 MiB paging red line (left) vs. 7945HX thread contention / 128K MTP cache penalty (right)](../../charts/fig3_hardware_boundaries.png)
+![Figure 3: Windows WDDM 7,680 MiB paging red line (left) vs. 7945HX thread contention / 128K MTP cache penalty (right)](../../charts/v1/fig3_hardware_boundaries.png)
 
 *Figure 3: Windows WDDM 7,680 MiB paging red line (left) vs. 7945HX thread contention / 128K MTP cache penalty (right)*
 
@@ -144,7 +144,7 @@ To eliminate prefix-cache interference, all percentile stress tests forced `cach
 | **256K** (`c1600`) | 2K → 64K → 128K → 250K (96.0%) | `1,292 → 1,349 → 1,275 → 1,226` | `56.8 → 60.0 → 56.3 → 57.9` | `7,480 ~ 7,488 MiB`<br>250K: PP `3.57×` / TG `2.76×` |
 | **512K YaRN** (`c200`) | 2K → 128K (28.2%) | `174.1 → 85.8` | `25.1 → 24.9` | `7,832 ~ 7,893 MiB`<br>Triggered paging; 128K took `28.8 min` |
 
-![Figure 2: Context-length percentile stress test comparison (2K → 250K full compute, including 512K YaRN paging failure point)](../../charts/fig2_context_scaling_comparison.png)
+![Figure 2: Context-length percentile stress test comparison (2K → 250K full compute, including 512K YaRN paging failure point)](../../charts/v1/fig2_context_scaling_comparison.png)
 
 *Figure 2: Context-length percentile stress test comparison (2K → 250K full compute, including 512K YaRN paging failure point)*
 
@@ -165,7 +165,7 @@ The earlier `92.1 tok/s` benchmark has three clear limitations: the corpus consi
 
 To verify the 128K main profile under real-world conditions, I ran three production acceptance rounds with my daily browser and IDE left open in the background:
 
-![Figure 4: Synthetic peaks vs. uninflated production workloads (left) and 5-turn 61K local coding agent stability (right)](../../charts/fig4_production_acceptance_reality.png)
+![Figure 4: Synthetic peaks vs. uninflated production workloads (left) and 5-turn 61K local coding agent stability (right)](../../charts/v1/fig4_production_acceptance_reality.png)
 
 *Figure 4: Synthetic peaks vs. uninflated production workloads (left) and 5-turn 61K local coding agent stability (right)*
 

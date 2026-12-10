@@ -1,0 +1,9 @@
+harness,milestone,chunks,cum_prompt_tokens,cum_output_tokens,cum_total_tokens,avg_prefill_tps,avg_decode_tps,min_decode_tps,avg_hit_rate_pct,pass_rate,vram_peak_mib,cum_wall_s,notes
+pi_local,128K,2,138727,617,139344,1312.84,85.60,85.1,45.5,2/2,7630,113.57,Direct http://127.0.0.1:8080/v1 (profile_128k_opt.json)
+pi_local,256K,4,277456,1163,278619,1316.99,84.33,81.7,45.9,4/4,7630,225.82,Direct http://127.0.0.1:8080/v1 (profile_128k_opt.json)
+pi_local,512K,8,554915,2313,557228,1320.01,84.71,80.8,46.8,8/8,7630,450.59,Direct http://127.0.0.1:8080/v1 (profile_128k_opt.json)
+pi_local,1M,16,1117268,4766,1122034,1318.06,85.72,79.7,47.1,16/16,7630,909.04,Direct http://127.0.0.1:8080/v1 (profile_128k_opt.json)
+dsh_cross_gateway,128K,2,137770,1221,138991,1341.57,83.55,83.2,47.3,1/2,7590,131.23,Local dsh -> Magpie -> :3020 -> Strata :8080
+dsh_cross_gateway,256K,4,275542,2145,277687,1371.62,82.67,81.8,46.9,3/4,7590,255.20,Local dsh -> Magpie -> :3020 -> Strata :8080
+dsh_cross_gateway,512K,8,551483,3560,555043,1586.11,83.99,81.1,46.4,7/8,7632,502.66,Local dsh -> Magpie -> :3020 -> Strata :8080 (sys prefix KV reuse)
+dsh_cross_gateway,1M,16,1110258,6905,1117163,1597.55,83.99,79.0,46.3,15/16,7632,1004.06,Local dsh -> Magpie -> :3020 -> Strata :8080 (sys prefix KV reuse)

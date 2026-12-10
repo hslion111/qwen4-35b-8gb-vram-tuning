@@ -1,4 +1,4 @@
-# 8GB 显存笔记本部署 35B 非均匀 4-bit 量化（UD-IQ4_XS）：异构带宽瓶颈分析与 256K 长上下文调优记录
+﻿# 8GB 显存笔记本部署 35B 非均匀 4-bit 量化（UD-IQ4_XS）：异构带宽瓶颈分析与 256K 长上下文调优记录
 
 > **硬件基线**：RTX 4060 Laptop (8GB) + Ryzen 9 7945HX + 64GB DDR5-5600 | **模型**：`Qwen4-35B-A3B (UD-IQ4_XS)` | **实测规模**：200+ 组对照
 
@@ -27,12 +27,12 @@
 | **PCIe 链路** | PCIe Gen 4 x8（满速无 ASPM 降频） | `nvcuda.dll` 实测 256 MiB×20 Pinned H2D 带宽为 `13.27 GB/s` |
 | **引擎版本** | Strata v0.2.28（control 0.1.75.2 / engine 0.1.75.1，CUDA 13） | 对照引擎：`llama.cpp 1.1.1-dev`（`b13045-330e9e899`，CUDA 13 + Zen4 AVX-512） |
 
-模型选用 `Qwen4-35B-A3B-UD-IQ4_XS`（29.84 GiB GGUF，预处理后约 21.57 GB），主力引擎为 Strata v0.2.28（`strata.exe 0.1.75.1`）。下面是在我这台机器上测出来比较均衡的两套参考组合，对应脚本模板放在本仓库 [`../../scripts/`](../../scripts/) 目录中，可结合各自机器的桌面显存底噪和 CPU 拓扑按需调整：
+模型选用 `Qwen4-35B-A3B-UD-IQ4_XS`（29.84 GiB GGUF，预处理后约 21.57 GB），主力引擎为 Strata v0.2.28（`strata.exe 0.1.75.1`）。下面是在我这台机器上测出来比较均衡的两套参考组合，对应脚本模板放在本仓库 [`../../../scripts/`](../../../scripts/) 目录中，可结合各自机器的桌面显存底噪和 CPU 拓扑按需调整：
 
 | 参考档位 | 核心参数思路 | Decode 实测 | Prefill 实测 | 峰值显存 / 脚本 |
 | :--- | :--- | :--- | :--- | :--- |
-| **128K 主力参考**<br>编程 / 长文 / Agent | `--max-context 131072 --pool-workers 8 --kv q4_0 --expert-cache 1600 --spec 2` | `63.6 ~ 75.9 tok/s`<br>（126K 满窗 `61.2`） | `1,322 ~ 1,707 tok/s` | `7,457 ~ 7,535 MiB`<br>[`strata-128k.bat`](../../scripts/strata-128k.bat) |
-| **32K MTP 参考**<br>中短交互 / 补全 | 上述基础 + `--max-context 32768 --mtp <mtp_q8_dir> --spec 3`（256 专家 Q8_0） | `82.2 ~ 92.1 tok/s`<br>（31K 满窗 `87.7`） | `858 ~ 1,375 tok/s` | `7,362 ~ 7,598 MiB`<br>[`strata-32k-mtp.bat`](../../scripts/strata-32k-mtp.bat) |
+| **128K 主力参考**<br>编程 / 长文 / Agent | `--max-context 131072 --pool-workers 8 --kv q4_0 --expert-cache 1600 --spec 2` | `63.6 ~ 75.9 tok/s`<br>（126K 满窗 `61.2`） | `1,322 ~ 1,707 tok/s` | `7,457 ~ 7,535 MiB`<br>[`strata-128k.bat`](../../../scripts/strata-128k.bat) |
+| **32K MTP 参考**<br>中短交互 / 补全 | 上述基础 + `--max-context 32768 --mtp <mtp_q8_dir> --spec 3`（256 专家 Q8_0） | `82.2 ~ 92.1 tok/s`<br>（31K 满窗 `87.7`） | `858 ~ 1,375 tok/s` | `7,362 ~ 7,598 MiB`<br>[`strata-32k-mtp.bat`](../../../scripts/strata-32k-mtp.bat) |
 
 > **注**：256K 场景下，将主力配置的 `--max-context` 扩至 `262144` 并保留 `--expert-cache 1600`，在这台 8GB 机器上依然能放得下（250K 满窗 `57.9 tok/s`，显存 `7,480 MiB`）。
 
@@ -75,7 +75,7 @@ Qwen4 引入了体量较大的逐层词表嵌入（`per_layer_token_embd.weight`
 
 整个调优经历了四次明显拐点，每次凭直觉以为“应该更快”的改动，基本都先撞上了某种底层硬件限制。图 1 汇总了演进轨迹与四道瓶颈：
 
-![图 1：RTX 4060 Laptop (8GB) + 7945HX 运行 Qwen4-35B-A3B 的速度演进路径与四道硬件瓶颈](../../charts/fig1_evolution_bottlenecks.png)
+![图 1：RTX 4060 Laptop (8GB) + 7945HX 运行 Qwen4-35B-A3B 的速度演进路径与四道硬件瓶颈](../../../charts/v1/fig1_evolution_bottlenecks.png)
 
 *图 1：RTX 4060 Laptop (8GB) + 7945HX 运行 Qwen4-35B-A3B 的速度演进路径与四道硬件瓶颈*
 
@@ -127,7 +127,7 @@ $$\text{Speedup}_{\text{net}} = \frac{E[\text{accepted tokens / step}]}{1 + \tex
 
 因此我将两种场景拆开：32K 用 MTP 换爆发，128K/256K 把显存全留给热专家缓存。
 
-![图 3：Windows WDDM 7,680 MiB 换页红线（左）与 7945HX 线程争抢 / 128K MTP 缓存折损对照（右）](../../charts/fig3_hardware_boundaries.png)
+![图 3：Windows WDDM 7,680 MiB 换页红线（左）与 7945HX 线程争抢 / 128K MTP 缓存折损对照（右）](../../../charts/v1/fig3_hardware_boundaries.png)
 
 *图 3：Windows WDDM 7,680 MiB 换页红线（左）与 7945HX 线程争抢 / 128K MTP 缓存折损对照（右）*
 
@@ -144,7 +144,7 @@ $$\text{Speedup}_{\text{net}} = \frac{E[\text{accepted tokens / step}]}{1 + \tex
 | **256K** (`c1600`) | 2K → 64K → 128K → 250K (96.0%) | `1,292 → 1,349 → 1,275 → 1,226` | `56.8 → 60.0 → 56.3 → 57.9` | `7,480 ~ 7,488 MiB`<br>250K：PP `3.57×` / TG `2.76×` |
 | **512K YaRN** (`c200`) | 2K → 128K (28.2%) | `174.1 → 85.8` | `25.1 → 24.9` | `7,832 ~ 7,893 MiB`<br>触发换页，128K 耗时 `28.8 min` |
 
-![图 2：上下文分位压测对比（2K → 250K 全量实算，含 512K YaRN 换页失败点）](../../charts/fig2_context_scaling_comparison.png)
+![图 2：上下文分位压测对比（2K → 250K 全量实算，含 512K YaRN 换页失败点）](../../../charts/v1/fig2_context_scaling_comparison.png)
 
 *图 2：上下文分位压测对比（2K → 250K 全量实算，含 512K YaRN 换页失败点）*
 
@@ -165,7 +165,7 @@ $$\text{Speedup}_{\text{net}} = \frac{E[\text{accepted tokens / step}]}{1 + \tex
 
 为检验 128K 主力档在真实环境下的表现，我在不关闭日常浏览器与 IDE 的桌面底噪下跑了三轮生产级验收：
 
-![图 4：合成峰值与真实生产负载去水分对照（左）及本地编程代理 5 轮 61K 长会话稳定性（右）](../../charts/fig4_production_acceptance_reality.png)
+![图 4：合成峰值与真实生产负载去水分对照（左）及本地编程代理 5 轮 61K 长会话稳定性（右）](../../../charts/v1/fig4_production_acceptance_reality.png)
 
 *图 4：合成峰值与真实生产负载去水分对照（左）及本地编程代理 5 轮 61K 长会话稳定性（右）*
 
@@ -215,8 +215,8 @@ strata.exe serve "<prepared_model_dir>" \
 
 ### 仓库目录结构
 
-- [`../../scripts/`](../../scripts/)：两套 Strata 参考启动脚本（128K 主力 / 32K MTP），以及备用的 `llama.cpp` 32K/128K 调优脚本模板
-- [`../../benchmarks/`](../../benchmarks/)：200+ 组对照测试汇总 Excel（`zh/` 与 `en/`）与各轮压测、硬件监控、网关验收的原始 CSV / JSON 数据（`raw/`）
+- [`../../../scripts/`](../../../scripts/)：两套 Strata 参考启动脚本（128K 主力 / 32K MTP），以及备用的 `llama.cpp` 32K/128K 调优脚本模板
+- [`../../../benchmarks/`](../../../benchmarks/)：200+ 组对照测试汇总 Excel（`zh/` 与 `en/`）与各轮压测、硬件监控、网关验收的原始 CSV / JSON 数据（`raw/`）
 - [`../../charts/`](../../charts/)：本文引用的 4 张实测可视化图表（`fig1_evolution_bottlenecks.png` ~ `fig4_production_acceptance_reality.png`）
 
 以上记录仅代表我在这台 8GB 笔记本上的阶段性探索。如果各位在 8GB/12GB 显存、Intel 平台、32GB 内存或 Linux 裸机环境下测出了更有意思的甜点组合或新思路，欢迎直接提 Issue / PR 交流，权当抛砖引玉。

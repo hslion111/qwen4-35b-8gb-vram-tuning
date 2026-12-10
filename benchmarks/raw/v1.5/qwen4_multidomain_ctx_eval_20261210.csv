@@ -1,0 +1,17 @@
+ctx_label,max_context,mtp_mode,domain,prompt_n,cache_n,prefill_tps,ttft_s,predicted_n,decode_tps,hit_rate_pct,pcie_share_pct,draft_n,draft_accepted,draft_accept_pct,score,passed,vram_mib,wall_s,notes
+32K,131072,mtp-rt-q4-fixed,niah_multi,38068,0,1385.6,27.47,256,92.0,47.2,4.2,186,154,82.8,4/4,true,7581,30.33,4-needle recall 15%/40%/65%/85%
+32K,131072,mtp-rt-q4-fixed,code_repo,35346,0,1381.1,25.59,256,79.5,46.9,3.7,173,127,73.4,2/2,true,7581,28.85,Multi-file Python bug localization at 50%
+32K,131072,mtp-rt-q4-fixed,reasoning,30697,0,1383.5,22.19,256,85.1,43.8,4.4,183,147,80.3,0/1,false,7634,25.22,Truncated inside <think> at max_tokens=256
+32K,131072,mtp-rt-q4-fixed,tech_qa,35385,0,1342.6,26.35,256,91.9,53.2,3.3,176,147,83.5,0/3,false,7619,29.17,Truncated inside <think> at max_tokens=256
+64K,131072,mtp-rt-q4-fixed,niah_multi,79147,0,1398.9,56.58,256,87.5,45.9,4.3,183,148,80.9,4/4,true,7581,59.55,4-needle recall 15%/40%/65%/85%
+64K,131072,mtp-rt-q4-fixed,code_repo,72868,0,1391.0,52.39,256,77.9,45.5,3.8,175,131,74.9,2/2,true,7581,55.73,Multi-file Python bug localization at 50%
+64K,131072,mtp-rt-q4-fixed,reasoning,64022,0,1385.8,46.20,256,83.6,44.5,4.7,190,146,76.8,0/1,false,7581,49.32,Truncated inside <think> at max_tokens=256
+64K,131072,mtp-rt-q4-fixed,tech_qa,73617,0,1361.7,54.06,256,84.7,43.9,4.4,190,147,77.4,1/3,false,7581,57.13,Partial SLA extraction before <think> cap
+128K,131072,mtp-rt-q4-fixed,niah_multi,124733,0,1353.1,92.18,256,83.8,46.3,4.1,180,146,81.1,4/4,true,7581,95.34,4-needle recall 15%/40%/65%/85%
+128K,131072,mtp-rt-q4-fixed,code_repo,115439,0,1393.0,82.87,256,79.4,46.3,3.9,183,134,73.2,2/2,true,7581,86.16,Multi-file Python bug localization at 50%
+128K,131072,mtp-rt-q4-fixed,reasoning,101008,0,1370.6,73.70,256,85.1,45.1,4.4,193,150,77.7,0/1,false,7585,76.76,Truncated inside <think> at max_tokens=256
+128K,131072,mtp-rt-q4-fixed,tech_qa,116049,0,1319.3,87.96,256,79.8,42.8,4.8,202,143,70.8,1/3,false,7633,91.26,Partial SLA extraction before <think> cap
+256K,262144,auto_unloaded_suffix,niah_multi,250577,0,1279.5,195.85,256,60.0,50.8,2.8,148,69,46.6,4/4,true,7405,200.28,4-needle recall 15%/40%/65%/85% (suffix draft)
+256K,262144,auto_unloaded_suffix,code_repo,233048,0,1318.1,176.81,256,63.7,51.1,3.3,147,83,56.5,2/2,true,7405,180.98,Multi-file Python bug localization at 50%
+256K,262144,auto_unloaded_suffix,reasoning,203108,0,1306.4,155.47,256,63.0,49.7,3.7,210,92,43.8,0/1,false,7453,159.64,Truncated inside <think> at max_tokens=256
+256K,262144,auto_unloaded_suffix,tech_qa,233181,0,1282.2,181.86,256,56.9,49.2,3.3,131,53,40.5,1/3,false,7405,186.49,Partial SLA extraction before <think> cap
