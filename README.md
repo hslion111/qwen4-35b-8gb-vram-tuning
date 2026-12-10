@@ -1,4 +1,4 @@
-**中文 (v1.5)** | [English (v1，v1.5 英文版待更新)](./README_EN.md)
+**中文 (v1.5)** | [English (v1.5)](./README_EN.md)
 
 # 8GB 显存笔记本跑 Qwen4-35B-A3B 调优记录（v1.5）：128K 上下文稳跑 80–90 tok/s
 
@@ -103,7 +103,8 @@ python tools/repack_mtp_q4.py "<prepared_model_dir>/mtp-rt-q8" "<prepared_model_
   - **v1.5 中文报告与专项（[`./docs/zh/v1.5/`](./docs/zh/v1.5/)）**：
     - 完整 PDF 报告：[`Qwen4-35B-A3B-8GB-Laptop-Tuning-Report-v1.5.pdf`](./docs/zh/v1.5/Qwen4-35B-A3B-8GB-Laptop-Tuning-Report-v1.5.pdf)
     - 专项 Markdown：[`ab-optimization-report.md`](./docs/zh/v1.5/ab-optimization-report.md)、[`pi-dsh-1m-coding-report.md`](./docs/zh/v1.5/pi-dsh-1m-coding-report.md)、[`multidomain-context-eval-report.md`](./docs/zh/v1.5/multidomain-context-eval-report.md)
-  - **v1 历史归档（[`./docs/zh/v1/`](./docs/zh/v1/) & [`./docs/en/`](./docs/en/)）**：初版中文长文、PDF、分位/生产验收报告，以及 v1 英文版（v1.5 英文版稍后补齐）
+  - **v1.5 英文报告（[`./docs/en/v1.5/`](./docs/en/v1.5/)）**：[`Qwen4-35B-A3B-8GB-Laptop-Tuning-Report-v1.5-EN.pdf`](./docs/en/v1.5/Qwen4-35B-A3B-8GB-Laptop-Tuning-Report-v1.5-EN.pdf)
+  - **v1 历史归档（[`./docs/zh/v1/`](./docs/zh/v1/) & [`./docs/en/v1/`](./docs/en/v1/)）**：初版中英文长文、PDF 与分位/生产验收报告
 - **[`./benchmarks/`](./benchmarks/)**：
   - **`v1.5` 原始数据（[`./benchmarks/raw/v1.5/`](./benchmarks/raw/v1.5/)）**：`qwen4_ab_optimization_20261209.csv`、`qwen4_pi_dsh_1m_coding_20261210.csv`、`qwen4_multidomain_ctx_eval_20261210.csv`、`domain_switch_test.csv`
   - **`v1` 原始数据（[`./benchmarks/raw/v1/`](./benchmarks/raw/v1/)）** 与汇总 Excel（[`zh/`](./benchmarks/zh/)、[`en/`](./benchmarks/en/)）
