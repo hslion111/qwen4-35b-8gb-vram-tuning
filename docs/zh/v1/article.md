@@ -217,6 +217,6 @@ strata.exe serve "<prepared_model_dir>" \
 
 - [`../../../scripts/`](../../../scripts/)：两套 Strata 参考启动脚本（128K 主力 / 32K MTP），以及备用的 `llama.cpp` 32K/128K 调优脚本模板
 - [`../../../benchmarks/`](../../../benchmarks/)：200+ 组对照测试汇总 Excel（`zh/` 与 `en/`）与各轮压测、硬件监控、网关验收的原始 CSV / JSON 数据（`raw/`）
-- [`../../charts/`](../../charts/)：本文引用的 4 张实测可视化图表（`fig1_evolution_bottlenecks.png` ~ `fig4_production_acceptance_reality.png`）
+- [`../../../charts/v1/`](../../../charts/v1/)：本文引用的 4 张实测可视化图表（`fig1_evolution_bottlenecks.png` ~ `fig4_production_acceptance_reality.png`）
 
 以上记录仅代表我在这台 8GB 笔记本上的阶段性探索。如果各位在 8GB/12GB 显存、Intel 平台、32GB 内存或 Linux 裸机环境下测出了更有意思的甜点组合或新思路，欢迎直接提 Issue / PR 交流，权当抛砖引玉。
