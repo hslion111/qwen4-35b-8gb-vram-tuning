@@ -1,0 +1,217 @@
+{
+  "repo": "https://github.com/AsaHIXx/sglang.git",
+  "branch": "asahi/ubtree",
+  "commit": "4439bb389ee31924cdbfa0f06ad75d6c60a672bc",
+  "pr_status": "sgl-project/sglang#44050 (open, unmerged as of 2026-12-28)",
+  "isolated_overlay_dir": "/opt/sglang-env/sglang_ubtree_src",
+  "isolated_deps_dir": "/opt/sglang-env/ubtree_deps",
+  "stock_venv_untouched": "/opt/sglang-env/venv (sglang 1.0.1)",
+  "overlay_diff": "diff --git a/python/sglang/srt/speculative/dflash_worker_v2.py b/python/sglang/srt/speculative/dflash_worker_v2.py\nindex dfdc5cf..c01661a 100644\n--- a/python/sglang/srt/speculative/dflash_worker_v2.py\n+++ b/python/sglang/srt/speculative/dflash_worker_v2.py\n@@ -1155,7 +1155,7 @@ class DFlashWorkerV2(BaseSpecWorker):\n                     self.gpu_id,\n                     group=get_parallel().tp_group,\n                 )\n-                if available_mem < 1.0:\n+                if available_mem < float(os.environ.get(\"SGLANG_DFLASH_DRAFT_CG_MIN_MEM_GB\", \"1.0\")):\n                     capture_decode_cuda_graph = False\n                     logger.warning(\n                         \"Disable DFLASH draft cuda graph because only %.2f GB GPU \"\n",
+  "native_ubtree_sm89_blocker": {
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU (Ada Lovelace, sm_89, CC 8.9)",
+    "gate_1_ubtree_config": "sglang/srt/speculative/ubtree_components/config.py:222 -> ValueError: UBTREE target attention requires FA3",
+    "gate_2_fa3_mla_registry": "sglang/srt/layers/attention/attention_registry.py:343 -> AssertionError: (major == 8 and (_is_sail or not runner.use_mla_backend)) or major == 9",
+    "gate_3_sgl_fa3_cpp_kernel": {
+      "unabsorbed_MLA_192_128": "RuntimeError: Only Hopper supports different V headdim",
+      "absorbed_MLA_576_512": "RuntimeError: FlashAttention forward only supports head dimension at most 256",
+      "uniform_GQA_128_128_draft": "OK (16, 16, 128)"
+    },
+    "conclusion": "Native UBTREE target tree verification is Hopper (sm_90) only for MLA models like Ling-3.0-tiny; unlocked DFLASH draft CUDA Graph on sm_89 instead via 1-line env threshold override."
+  },
+  "runs": [
+    {
+      "tag": "r2_dflash_dcg_triton_fp8kv_bs1",
+      "cfg": {
+        "tag": "r2_dflash_dcg_triton_fp8kv_bs1",
+        "kv_dtype": "fp8_e4m3",
+        "draft_attn": "triton",
+        "mem_frac": 0.95,
+        "max_req": 1,
+        "max_mamba": 1,
+        "max_total_tokens": 20480,
+        "cg_bs": [
+          1
+        ]
+      },
+      "cmd": "/opt/sglang-env/venv/bin/python3 -m sglang.launch_server --model-path /mnt/d/AI_Models/models/Ling-3.0-tiny-int4 --served-model-name ling3-tiny-int4 --host 127.0.0.1 --port 30012 --tp-size 1 --quantization compressed-tensors --kv-cache-dtype fp8_e4m3 --max-total-tokens 20480 --mem-fraction-static 0.95 --max-running-requests 1 --max-mamba-cache-size 1 --attention-backend triton --mamba-backend triton --linear-attn-backend triton --mamba-ssm-dtype float16 --disable-radix-cache --speculative-algorithm DFLASH --speculative-draft-model-path /mnt/d/AI_Models/ling3_tiny_2k_ubtree_20261226/round4/ubtree_as_dflash_shim --speculative-draft-model-quantization unquant --speculative-num-draft-tokens 16 --speculative-dflash-block-size 16 --speculative-draft-attention-backend triton --enable-linear-replayssm-spec --cuda-graph-backend-prefill disabled --cuda-graph-backend-decode full --cuda-graph-bs-decode 1 --reasoning-parser ling3 --tool-call-parser ling3 --trust-remote-code",
+      "idle_vram_before_mib": 48.0,
+      "status": "OK",
+      "startup_s": 80.56,
+      "graph_logs": {
+        "target_verify_cg": "Capture target verify CUDA graph end. bs=[1], elapsed=3.03 s, mem usage=0.11 GB, avail mem=0.21 GB.",
+        "draft_verify_cg": "Capture draft verify CUDA graph end. bs=[1], elapsed=6.29 s, mem usage=0.02 GB, avail mem=0.19 GB.",
+        "draft_greedy_folded": true,
+        "draft_cg_disabled_warn": "",
+        "kv_alloc": [
+          "KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 20480, KV size: 0.07 GB",
+          "KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 20480, K size: 0.20 GB, V size: 0.20 GB"
+        ],
+        "mamba_alloc": "Mamba Cache is allocated. max_mamba_cache_size: 1, conv_state size: 0.00GB, ssm_state size: 0.02GB intermediate_ssm_state_cache size: 0.00GB intermediate_conv_window_cache size: 0.02GB ",
+        "engine_timings": "Engine startup timings (s): load_weight=41.13, kv_cache_allocation=0.78, scheduler_e2e=58.32, cuda_graph={prefill=0.00, decode=0.00, target_verify=3.03, draft_prefill=0.00, draft_decode=6.29, draft_extend=0.00}, tokenizer_e2e=65.62"
+      },
+      "greedy_zh": {
+        "pt": 43,
+        "ct": 78,
+        "finish": "stop",
+        "ttft_ms": 63.7,
+        "decode_tg": 83.45,
+        "e2e_tg": 79.08,
+        "content": "投机解码通过利用模型对部分输入的先验知识进行预测性解码，在保证无损生成质量的前提下，显著减少了计算量。  \n它通过提前生成更可能的序列片段，绕过对后续不确定部分的反复试探，从而加速了整体生成过程。  \n这种策略在单路生成中尤其有效，因为它避免了多次回溯和重试，直接推进到最终输出。",
+        "mean_accept_len": 1.27,
+        "mean_accept_rate": 0.02,
+        "exact_byte_match_ar": false
+      },
+      "math_3413": {
+        "pass": true,
+        "ct": 196,
+        "ttft_ms": 53.9,
+        "decode_tg": 494.03,
+        "e2e_tg": 436.91,
+        "mean_accept_len": 4.1,
+        "mean_accept_rate": 0.21
+      },
+      "code_bench_512": {
+        "ct": 512,
+        "ttft_ms": 53.9,
+        "decode_tg": 245.98,
+        "e2e_tg": 240.22,
+        "finish": "length",
+        "mean_accept_len": 4.087,
+        "mean_accept_rate": 0.203
+      },
+      "peak_vram_mib": 7350.0,
+      "wddm_margin_mib": 330.0,
+      "idle_vram_after_mib": 48.0
+    },
+    {
+      "tag": "r2_dflash_dcg_fa3_bf16kv_bs1",
+      "cfg": {
+        "tag": "r2_dflash_dcg_fa3_bf16kv_bs1",
+        "kv_dtype": "auto",
+        "draft_attn": "fa3",
+        "mem_frac": 0.95,
+        "max_req": 1,
+        "max_mamba": 1,
+        "max_total_tokens": 8192,
+        "cg_bs": [
+          1
+        ]
+      },
+      "cmd": "/opt/sglang-env/venv/bin/python3 -m sglang.launch_server --model-path /mnt/d/AI_Models/models/Ling-3.0-tiny-int4 --served-model-name ling3-tiny-int4 --host 127.0.0.1 --port 30012 --tp-size 1 --quantization compressed-tensors --kv-cache-dtype auto --max-total-tokens 8192 --mem-fraction-static 0.95 --max-running-requests 1 --max-mamba-cache-size 1 --attention-backend triton --mamba-backend triton --linear-attn-backend triton --mamba-ssm-dtype float16 --disable-radix-cache --speculative-algorithm DFLASH --speculative-draft-model-path /mnt/d/AI_Models/ling3_tiny_2k_ubtree_20261226/round4/ubtree_as_dflash_shim --speculative-draft-model-quantization unquant --speculative-num-draft-tokens 16 --speculative-dflash-block-size 16 --speculative-draft-attention-backend fa3 --enable-linear-replayssm-spec --cuda-graph-backend-prefill disabled --cuda-graph-backend-decode full --cuda-graph-bs-decode 1 --reasoning-parser ling3 --tool-call-parser ling3 --trust-remote-code",
+      "idle_vram_before_mib": 48.0,
+      "status": "OK",
+      "startup_s": 73.05,
+      "graph_logs": {
+        "target_verify_cg": "Capture target verify CUDA graph end. bs=[1], elapsed=2.20 s, mem usage=0.09 GB, avail mem=0.31 GB.",
+        "draft_verify_cg": "Capture draft verify CUDA graph end. bs=[1], elapsed=0.82 s, mem usage=0.00 GB, avail mem=0.31 GB.",
+        "draft_greedy_folded": true,
+        "draft_cg_disabled_warn": "",
+        "kv_alloc": [
+          "KV Cache is allocated. dtype: torch.bfloat16, #tokens: 8192, KV size: 0.05 GB",
+          "KV Cache is allocated. dtype: torch.bfloat16, #tokens: 8192, K size: 0.16 GB, V size: 0.16 GB"
+        ],
+        "mamba_alloc": "Mamba Cache is allocated. max_mamba_cache_size: 1, conv_state size: 0.00GB, ssm_state size: 0.02GB intermediate_ssm_state_cache size: 0.00GB intermediate_conv_window_cache size: 0.02GB ",
+        "engine_timings": "Engine startup timings (s): load_weight=41.08, kv_cache_allocation=0.69, scheduler_e2e=52.18, cuda_graph={prefill=0.00, decode=0.00, target_verify=2.20, draft_prefill=0.00, draft_decode=0.82, draft_extend=0.00}, tokenizer_e2e=59.36"
+      },
+      "greedy_zh": {
+        "pt": 43,
+        "ct": 82,
+        "finish": "stop",
+        "ttft_ms": 55.4,
+        "decode_tg": 101.02,
+        "e2e_tg": 95.66,
+        "content": "投机解码通过利用模型对未使用输入的预测信息，在单路生成时动态跳过部分计算，从而减少冗余操作。  \n在无损前提下，模型已学习到输入间的关联性，投机解码能基于已生成部分推断后续内容，显著提升单路生成速度。  \n这种策略在不损失质量的前提下，通过并行化或预测性计算优化，将单路生成时间缩短。",
+        "mean_accept_len": 1.57,
+        "mean_accept_rate": 0.04,
+        "exact_byte_match_ar": false
+      },
+      "math_3413": {
+        "pass": true,
+        "ct": 196,
+        "ttft_ms": 50.6,
+        "decode_tg": 495.05,
+        "e2e_tg": 440.95,
+        "mean_accept_len": null,
+        "mean_accept_rate": null
+      },
+      "code_bench_512": {
+        "ct": 512,
+        "ttft_ms": 59.3,
+        "decode_tg": 243.35,
+        "e2e_tg": 237.13,
+        "finish": "length",
+        "mean_accept_len": 4.348,
+        "mean_accept_rate": 0.223
+      },
+      "peak_vram_mib": 7232.0,
+      "wddm_margin_mib": 448.0,
+      "idle_vram_after_mib": 48.0
+    },
+    {
+      "tag": "r2_dflash_dcg_triton_fp8kv_bs4",
+      "cfg": {
+        "tag": "r2_dflash_dcg_triton_fp8kv_bs4",
+        "kv_dtype": "fp8_e4m3",
+        "draft_attn": "triton",
+        "mem_frac": 0.95,
+        "max_req": 4,
+        "max_mamba": 4,
+        "max_total_tokens": 20480,
+        "cg_bs": [
+          1,
+          2,
+          4
+        ]
+      },
+      "cmd": "/opt/sglang-env/venv/bin/python3 -m sglang.launch_server --model-path /mnt/d/AI_Models/models/Ling-3.0-tiny-int4 --served-model-name ling3-tiny-int4 --host 127.0.0.1 --port 30012 --tp-size 1 --quantization compressed-tensors --kv-cache-dtype fp8_e4m3 --max-total-tokens 20480 --mem-fraction-static 0.95 --max-running-requests 4 --max-mamba-cache-size 4 --attention-backend triton --mamba-backend triton --linear-attn-backend triton --mamba-ssm-dtype float16 --disable-radix-cache --speculative-algorithm DFLASH --speculative-draft-model-path /mnt/d/AI_Models/ling3_tiny_2k_ubtree_20261226/round4/ubtree_as_dflash_shim --speculative-draft-model-quantization unquant --speculative-num-draft-tokens 16 --speculative-dflash-block-size 16 --speculative-draft-attention-backend triton --enable-linear-replayssm-spec --cuda-graph-backend-prefill disabled --cuda-graph-backend-decode full --cuda-graph-bs-decode 1 2 4 --reasoning-parser ling3 --tool-call-parser ling3 --trust-remote-code",
+      "idle_vram_before_mib": 48.0,
+      "status": "OK",
+      "startup_s": 76.05,
+      "graph_logs": {
+        "target_verify_cg": "Capture target verify CUDA graph end. bs=[1, 2, 4], elapsed=4.04 s, mem usage=0.26 GB, avail mem=0.00 GB.",
+        "draft_verify_cg": "",
+        "draft_greedy_folded": false,
+        "draft_cg_disabled_warn": "Disable DFLASH draft cuda graph because only 0.00 GB GPU memory is available after target backend initialization.",
+        "kv_alloc": [
+          "KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 19148, KV size: 0.06 GB",
+          "KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 19148, K size: 0.18 GB, V size: 0.18 GB"
+        ],
+        "mamba_alloc": "Mamba Cache is allocated. max_mamba_cache_size: 4, conv_state size: 0.00GB, ssm_state size: 0.04GB intermediate_ssm_state_cache size: 0.00GB intermediate_conv_window_cache size: 0.05GB ",
+        "engine_timings": "Engine startup timings (s): load_weight=41.17, kv_cache_allocation=0.85, scheduler_e2e=53.51, cuda_graph={prefill=0.00, decode=0.00, target_verify=4.04, draft_prefill=0.00, draft_decode=0.00, draft_extend=0.00}, tokenizer_e2e=60.74"
+      },
+      "greedy_zh": {
+        "pt": 43,
+        "ct": 65,
+        "finish": "stop",
+        "ttft_ms": 66.1,
+        "decode_tg": 89.87,
+        "e2e_tg": 83.51,
+        "content": "投机解码通过利用生成过程中的冗余信息，在无损前提下减少对原始数据的重复解码，从而提升单路生成速度。  \n它通过预测和复用中间结果，避免对同一部分数据进行多次独立解码，显著降低计算开销。  \n这种策略在保持输出质量的同时，通过优化解码路径实现速度提升。",
+        "mean_accept_len": 1.68,
+        "mean_accept_rate": 0.04,
+        "exact_byte_match_ar": true
+      },
+      "math_3413": {
+        "pass": true,
+        "ct": 196,
+        "ttft_ms": 54.1,
+        "decode_tg": 489.15,
+        "e2e_tg": 432.9,
+        "mean_accept_len": null,
+        "mean_accept_rate": null
+      },
+      "code_bench_512": {
+        "ct": 512,
+        "ttft_ms": 69.9,
+        "decode_tg": 231.99,
+        "e2e_tg": 225.29,
+        "finish": "length",
+        "mean_accept_len": 4.225,
+        "mean_accept_rate": 0.215
+      },
+      "peak_vram_mib": 7684.0,
+      "wddm_margin_mib": -4.0,
+      "idle_vram_after_mib": 48.0
+    }
+  ]
+}

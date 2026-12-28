@@ -1,0 +1,446 @@
+{
+  "runs": [
+    {
+      "tag": "r3_bs1_dcg_on",
+      "cfg": {
+        "tag": "r3_bs1_dcg_on",
+        "min_mem_gb": 0.1,
+        "mem_frac": 0.95,
+        "max_total_tokens": 20480,
+        "max_req": 1,
+        "max_mamba": 1,
+        "cg_bs": [
+          1
+        ],
+        "run_gates": true,
+        "cases": [
+          [
+            "bs1_1k_off",
+            1,
+            1,
+            0,
+            512
+          ],
+          [
+            "bs1_1k_on",
+            1,
+            1,
+            1,
+            512
+          ],
+          [
+            "bs1_4k_off",
+            1,
+            4,
+            0,
+            512
+          ],
+          [
+            "bs1_4k_on",
+            1,
+            4,
+            1,
+            512
+          ],
+          [
+            "bs1_16k_off",
+            1,
+            16,
+            0,
+            512
+          ],
+          [
+            "bs1_16k_on",
+            1,
+            16,
+            1,
+            512
+          ]
+        ]
+      },
+      "idle_vram_before_mib": 48.0,
+      "rows": [
+        {
+          "tag": "r3_bs1_dcg_on",
+          "case": "bs1_1k_off",
+          "bs": 1,
+          "ctx_k": 1,
+          "think": 0,
+          "prompt_tok": 1028,
+          "gen_tok": 512,
+          "ttft_ms": 25146.3,
+          "agg_e2e_tg": 17.84,
+          "agg_decode_tg": 143.63,
+          "sum_slot_tg": 143.63,
+          "mean_accept_len": 2.5,
+          "mean_accept_rate": 0.1,
+          "nvidia_peak_mib": 7632.0,
+          "wddm_margin_mib": 48.0,
+          "status": "OK"
+        },
+        {
+          "tag": "r3_bs1_dcg_on",
+          "case": "bs1_1k_on",
+          "bs": 1,
+          "ctx_k": 1,
+          "think": 1,
+          "prompt_tok": 1027,
+          "gen_tok": 512,
+          "ttft_ms": 118.2,
+          "agg_e2e_tg": 215.71,
+          "agg_decode_tg": 226.62,
+          "sum_slot_tg": 226.62,
+          "mean_accept_len": 3.94,
+          "mean_accept_rate": 0.197,
+          "nvidia_peak_mib": 7632.0,
+          "wddm_margin_mib": 48.0,
+          "status": "OK"
+        },
+        {
+          "tag": "r3_bs1_dcg_on",
+          "case": "bs1_4k_off",
+          "bs": 1,
+          "ctx_k": 4,
+          "think": 0,
+          "prompt_tok": 3935,
+          "gen_tok": 512,
+          "ttft_ms": 1903.5,
+          "agg_e2e_tg": 91.9,
+          "agg_decode_tg": 139.35,
+          "sum_slot_tg": 139.35,
+          "mean_accept_len": 2.686,
+          "mean_accept_rate": 0.11,
+          "nvidia_peak_mib": 7632.0,
+          "wddm_margin_mib": 48.0,
+          "status": "OK"
+        },
+        {
+          "tag": "r3_bs1_dcg_on",
+          "case": "bs1_4k_on",
+          "bs": 1,
+          "ctx_k": 4,
+          "think": 1,
+          "prompt_tok": 3934,
+          "gen_tok": 512,
+          "ttft_ms": 491.3,
+          "agg_e2e_tg": 179.16,
+          "agg_decode_tg": 215.99,
+          "sum_slot_tg": 215.99,
+          "mean_accept_len": 4.31,
+          "mean_accept_rate": 0.22,
+          "nvidia_peak_mib": 7632.0,
+          "wddm_margin_mib": 48.0,
+          "status": "OK"
+        },
+        {
+          "tag": "r3_bs1_dcg_on",
+          "case": "bs1_16k_off",
+          "bs": 1,
+          "ctx_k": 16,
+          "think": 0,
+          "prompt_tok": 15563,
+          "gen_tok": 512,
+          "ttft_ms": 3127.0,
+          "agg_e2e_tg": 65.06,
+          "agg_decode_tg": 107.76,
+          "sum_slot_tg": 107.76,
+          "mean_accept_len": 2.367,
+          "mean_accept_rate": 0.092,
+          "nvidia_peak_mib": 7632.0,
+          "wddm_margin_mib": 48.0,
+          "status": "OK"
+        },
+        {
+          "tag": "r3_bs1_dcg_on",
+          "case": "bs1_16k_on",
+          "bs": 1,
+          "ctx_k": 16,
+          "think": 1,
+          "prompt_tok": 15562,
+          "gen_tok": 512,
+          "ttft_ms": 2963.4,
+          "agg_e2e_tg": 72.11,
+          "agg_decode_tg": 123.54,
+          "sum_slot_tg": 123.54,
+          "mean_accept_len": 4.082,
+          "mean_accept_rate": 0.205,
+          "nvidia_peak_mib": 7632.0,
+          "wddm_margin_mib": 48.0,
+          "status": "OK"
+        }
+      ],
+      "status": "OK",
+      "startup_s": 73.29,
+      "graph_logs": {
+        "target_verify_cg": "Capture target verify CUDA graph end. bs=[1], elapsed=2.25 s, mem usage=0.11 GB, avail mem=0.21 GB.",
+        "draft_verify_cg": "Capture draft verify CUDA graph end. bs=[1], elapsed=0.84 s, mem usage=0.02 GB, avail mem=0.19 GB.",
+        "draft_greedy_folded": true,
+        "draft_cg_disabled_warn": "",
+        "kv_alloc": [
+          "KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 20480, KV size: 0.07 GB",
+          "KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 20480, K size: 0.20 GB, V size: 0.20 GB"
+        ]
+      },
+      "boot_peak_mib": 7346.0,
+      "quality_gates": {
+        "code_bench_512": {
+          "ct": 512,
+          "ttft_ms": 66.7,
+          "decode_tg": 235.26,
+          "e2e_tg": 228.69,
+          "finish": "length",
+          "mean_accept_len": 3.6,
+          "mean_accept_rate": 0.173
+        },
+        "math_3413": {
+          "pass": true,
+          "ct": 196,
+          "ttft_ms": 54.8,
+          "decode_tg": 513.28,
+          "e2e_tg": 434.77,
+          "mean_accept_len": 5.42,
+          "mean_accept_rate": 0.29
+        },
+        "merge_intervals": {
+          "pass": true,
+          "error": "",
+          "decode_tg": 496.93
+        },
+        "strict_json": {
+          "pass": true,
+          "error": "",
+          "output": "{\"model\":\"ling3\",\"bits\":4,\"hybrid\":true,\"targets\":[4,8,12,16,22]}"
+        },
+        "greedy_zh": {
+          "ct": 65,
+          "ttft_ms": 62.9,
+          "decode_tg": 96.58,
+          "e2e_tg": 89.58,
+          "mean_accept_len": 6.22,
+          "mean_accept_rate": 0.35,
+          "exact_byte_match_ar": false,
+          "output": "投机解码通过利用生成过程中的不确定性，在单路生成时提前预测并采样后续内容，从而跳过部分计算步骤。  \n在无损前提下，这种预测基于当前已生成内容的确定性路径，避免了重复的递归或迭代操作。  \n最终，它减少了模型在单一路径上的推理时间，直接提升了生成速度。"
+        }
+      },
+      "gates_peak_mib": 7634.0,
+      "overall_peak_mib": 7634.0,
+      "overall_margin_mib": 46.0,
+      "idle_vram_after_mib": 48.0
+    },
+    {
+      "tag": "r3_bs1_dcg_off_parity",
+      "cfg": {
+        "tag": "r3_bs1_dcg_off_parity",
+        "min_mem_gb": 1.0,
+        "mem_frac": 0.95,
+        "max_total_tokens": 20480,
+        "max_req": 1,
+        "max_mamba": 1,
+        "cg_bs": [
+          1
+        ],
+        "run_gates": true,
+        "cases": [
+          [
+            "bs1_4k_off",
+            1,
+            4,
+            0,
+            512
+          ]
+        ]
+      },
+      "idle_vram_before_mib": 48.0,
+      "rows": [
+        {
+          "tag": "r3_bs1_dcg_off_parity",
+          "case": "bs1_4k_off",
+          "bs": 1,
+          "ctx_k": 4,
+          "think": 0,
+          "prompt_tok": 3935,
+          "gen_tok": 512,
+          "ttft_ms": 610.3,
+          "agg_e2e_tg": 124.74,
+          "agg_decode_tg": 146.26,
+          "sum_slot_tg": 146.26,
+          "mean_accept_len": 2.73,
+          "mean_accept_rate": 0.115,
+          "nvidia_peak_mib": 7432.0,
+          "wddm_margin_mib": 248.0,
+          "status": "OK"
+        }
+      ],
+      "status": "OK",
+      "startup_s": 74.55,
+      "graph_logs": {
+        "target_verify_cg": "Capture target verify CUDA graph end. bs=[1], elapsed=2.20 s, mem usage=0.11 GB, avail mem=0.21 GB.",
+        "draft_verify_cg": "",
+        "draft_greedy_folded": false,
+        "draft_cg_disabled_warn": "Disable DFLASH draft cuda graph because only 0.21 GB GPU memory is available after target backend initialization.",
+        "kv_alloc": [
+          "KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 20480, KV size: 0.07 GB",
+          "KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 20480, K size: 0.20 GB, V size: 0.20 GB"
+        ]
+      },
+      "boot_peak_mib": 7328.0,
+      "quality_gates": {
+        "code_bench_512": {
+          "ct": 512,
+          "ttft_ms": 59.7,
+          "decode_tg": 248.44,
+          "e2e_tg": 241.9,
+          "finish": "length",
+          "mean_accept_len": 3.63,
+          "mean_accept_rate": 0.177
+        },
+        "math_3413": {
+          "pass": true,
+          "ct": 196,
+          "ttft_ms": 45.3,
+          "decode_tg": 511.81,
+          "e2e_tg": 442.88,
+          "mean_accept_len": 5.67,
+          "mean_accept_rate": 0.31
+        },
+        "merge_intervals": {
+          "pass": true,
+          "error": "",
+          "decode_tg": 460.09
+        },
+        "strict_json": {
+          "pass": true,
+          "error": "",
+          "output": "{\"model\":\"ling3\",\"bits\":4,\"hybrid\":true,\"targets\":[4,8,12,16,22]}"
+        },
+        "greedy_zh": {
+          "ct": 65,
+          "ttft_ms": 55.4,
+          "decode_tg": 112.88,
+          "e2e_tg": 101.74,
+          "mean_accept_len": 6.72,
+          "mean_accept_rate": 0.38,
+          "exact_byte_match_ar": true,
+          "output": "投机解码通过利用生成过程中的冗余信息，在无损前提下减少对原始数据的重复解码，从而提升单路生成速度。  \n它通过预测和复用中间结果，避免对同一部分数据进行多次独立解码，显著降低计算开销。  \n这种策略在保持输出质量的同时，通过优化解码路径实现速度提升。"
+        }
+      },
+      "gates_peak_mib": 7434.0,
+      "overall_peak_mib": 7434.0,
+      "overall_margin_mib": 246.0,
+      "idle_vram_after_mib": 48.0
+    },
+    {
+      "tag": "r3_bs4_tightkv_dcg",
+      "cfg": {
+        "tag": "r3_bs4_tightkv_dcg",
+        "min_mem_gb": 0.1,
+        "mem_frac": 0.94,
+        "max_total_tokens": 10240,
+        "max_req": 4,
+        "max_mamba": 4,
+        "cg_bs": [
+          1,
+          2,
+          4
+        ],
+        "run_gates": false,
+        "cases": [
+          [
+            "bs1_4k_off",
+            1,
+            4,
+            0,
+            256
+          ],
+          [
+            "bs2_4k_off",
+            2,
+            4,
+            0,
+            256
+          ],
+          [
+            "bs4_4k_off",
+            4,
+            4,
+            0,
+            256
+          ]
+        ]
+      },
+      "idle_vram_before_mib": 48.0,
+      "rows": [
+        {
+          "tag": "r3_bs4_tightkv_dcg",
+          "case": "bs1_4k_off",
+          "bs": 1,
+          "ctx_k": 4,
+          "think": 0,
+          "prompt_tok": 3935,
+          "gen_tok": 256,
+          "ttft_ms": 638.1,
+          "agg_e2e_tg": 98.1,
+          "agg_decode_tg": 129.38,
+          "sum_slot_tg": 129.38,
+          "mean_accept_len": 2.36,
+          "mean_accept_rate": 0.09,
+          "nvidia_peak_mib": 7540.0,
+          "wddm_margin_mib": 140.0,
+          "status": "OK"
+        },
+        {
+          "tag": "r3_bs4_tightkv_dcg",
+          "case": "bs2_4k_off",
+          "bs": 2,
+          "ctx_k": 4,
+          "think": 0,
+          "prompt_tok": 3935,
+          "gen_tok": 512,
+          "ttft_ms": 1985.5,
+          "agg_e2e_tg": 112.27,
+          "agg_decode_tg": 181.77,
+          "sum_slot_tg": 201.22,
+          "mean_accept_len": 2.607,
+          "mean_accept_rate": 0.11,
+          "nvidia_peak_mib": 7540.0,
+          "wddm_margin_mib": 140.0,
+          "status": "OK"
+        },
+        {
+          "tag": "r3_bs4_tightkv_dcg",
+          "case": "bs4_4k_off",
+          "bs": 4,
+          "ctx_k": 4,
+          "think": 0,
+          "prompt_tok": 3935,
+          "gen_tok": 1024,
+          "ttft_ms": 2440.5,
+          "agg_e2e_tg": 150.92,
+          "agg_decode_tg": 163.55,
+          "sum_slot_tg": 379.35,
+          "mean_accept_len": 2.726,
+          "mean_accept_rate": 0.116,
+          "nvidia_peak_mib": 7540.0,
+          "wddm_margin_mib": 140.0,
+          "status": "OK"
+        }
+      ],
+      "status": "OK",
+      "startup_s": 76.07,
+      "graph_logs": {
+        "target_verify_cg": "Capture target verify CUDA graph end. bs=[1, 2, 4], elapsed=2.43 s, mem usage=0.26 GB, avail mem=0.19 GB.",
+        "draft_verify_cg": "Capture draft verify CUDA graph end. bs=[1, 2, 4], elapsed=1.60 s, mem usage=0.06 GB, avail mem=0.12 GB.",
+        "draft_greedy_folded": true,
+        "draft_cg_disabled_warn": "",
+        "kv_alloc": [
+          "KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 10240, KV size: 0.03 GB",
+          "KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 10240, K size: 0.10 GB, V size: 0.10 GB"
+        ]
+      },
+      "boot_peak_mib": 7536.0,
+      "overall_peak_mib": 7540.0,
+      "overall_margin_mib": 140.0,
+      "idle_vram_after_mib": 48.0
+    }
+  ]
+}
