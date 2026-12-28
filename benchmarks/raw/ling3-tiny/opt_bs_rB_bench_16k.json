@@ -1,0 +1,29 @@
+{
+  "round": "B",
+  "config": "Q4_K_M -ngl 99 -fa on -c 81920 -np 4 -ctk f16 -ctv f16 -b 2048 -ub 512 -bs --threads-http 16",
+  "vram_mib": 5353,
+  "wddm_margin_mib": 2327,
+  "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "mode": "thinking", "seed": 42},
+  "max_tokens": 16384,
+  "total_output_tokens": 426535,
+  "wall_time_min": 18.0,
+  "effective_throughput_tps": 394.9,
+  "tasks": {
+    "gpqa_diamond": {
+      "n": 20, "score_pct": 40.00, "correct": 8, "trunc_pct": 55.00,
+      "completed": 9, "cond_acc_pct": 88.9, "avg_tok": 12074.1, "time_s": 618.4,
+      "r2_4k_score_pct": 5.00, "r2_4k_trunc_pct": 95.00, "gain_pp": 35.00
+    },
+    "logi_qa": {
+      "n": 20, "score_pct": 65.00, "correct": 13, "trunc_pct": 30.00,
+      "completed": 14, "cond_acc_pct": 92.9, "avg_tok": 9252.6, "time_s": 461.7,
+      "r2_4k_score_pct": 30.00, "r2_4k_trunc_pct": 70.00, "gain_pp": 35.00
+    }
+  },
+  "asset_probe": {
+    "ling_iq4_nl_ks": "ASSET_MISSING",
+    "ik_llama_exe": "D:\\ik-llama\\build\\bin\\llama-server.exe",
+    "ik_llama_bailingmoe3_strings": 5,
+    "ik_llama_runtime_status": "BLOCKED_DLL_NOT_FOUND (exit -1073741515 / 0xC0000135)"
+  }
+}

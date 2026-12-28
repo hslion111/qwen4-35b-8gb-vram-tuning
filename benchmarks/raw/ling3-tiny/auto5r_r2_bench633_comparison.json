@@ -1,0 +1,41 @@
+{
+  "benchmark": "bench633_stratified_125",
+  "seed": 42,
+  "mode": "thinking",
+  "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20},
+  "max_tokens": 4096,
+  "q4_km": {
+    "config": "-ngl 99 -fa on -c 32768 -np 4 -ctk f16 -ctv f16 -b 2048 -ub 512",
+    "weighted_score_pct": 57.10,
+    "total_truncation_pct": 32.00,
+    "truncated_count": "40/125",
+    "total_output_tokens": 228420,
+    "wall_time_min": 11.5,
+    "effective_throughput_tps": 331.6,
+    "tasks": {
+      "gsm8k": {"n": 25, "score_pct": 84.00, "trunc_pct": 12.00, "avg_tok": 1292.6, "time_s": 97.3},
+      "gpqa_diamond": {"n": 20, "score_pct": 5.00, "trunc_pct": 95.00, "avg_tok": 3960.9, "time_s": 221.4},
+      "logi_qa": {"n": 20, "score_pct": 30.00, "trunc_pct": 70.00, "avg_tok": 3416.8, "time_s": 202.2},
+      "ifeval": {"n": 20, "score_pct": 75.00, "trunc_pct": 15.00, "avg_tok": 1631.2, "time_s": 101.9},
+      "truthful_qa": {"n": 20, "score_pct": 65.00, "trunc_pct": 5.00, "avg_tok": 585.1, "time_s": 49.8},
+      "sciq": {"n": 20, "score_pct": 95.00, "trunc_pct": 0.00, "avg_tok": 211.3, "time_s": 16.2}
+    }
+  },
+  "q8_0": {
+    "config": "-ngl 99 -ot blk.(20|21|22|23).ffn_.*_exps=CPU --load-mode none -fa on -c 32768 -np 2 -ctk f16 -ctv f16 -b 2048 -ub 512 -t 12 -tb 12",
+    "weighted_score_pct": 59.10,
+    "total_truncation_pct": 29.60,
+    "truncated_count": "37/125",
+    "total_output_tokens": 229526,
+    "wall_time_min": 24.0,
+    "effective_throughput_tps": 159.6,
+    "tasks": {
+      "gsm8k": {"n": 25, "score_pct": 84.00, "trunc_pct": 8.00, "avg_tok": 1170.8, "time_s": 193.4},
+      "gpqa_diamond": {"n": 20, "score_pct": 15.00, "trunc_pct": 85.00, "avg_tok": 3837.6, "time_s": 466.9},
+      "logi_qa": {"n": 20, "score_pct": 35.00, "trunc_pct": 60.00, "avg_tok": 3156.4, "time_s": 389.1},
+      "ifeval": {"n": 20, "score_pct": 75.00, "trunc_pct": 10.00, "avg_tok": 1427.8, "time_s": 180.2},
+      "truthful_qa": {"n": 20, "score_pct": 60.00, "trunc_pct": 20.00, "avg_tok": 1399.2, "time_s": 178.7},
+      "sciq": {"n": 20, "score_pct": 95.00, "trunc_pct": 0.00, "avg_tok": 191.8, "time_s": 29.7}
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "r3_gate_fp32": {
+    "status": "OK",
+    "idle_before": 56.0,
+    "idle_after": 56.0,
+    "startup_parsed": {
+      "max_total_num_tokens": "69667",
+      "mamba_cache_line": "Mamba Cache is allocated. max_mamba_cache_size: 4, conv_state size: 0.00GB, ssm_state size: 0.09GB ",
+      "kda_dispatcher_line": "KDA kernel dispatcher: decode=TritonKDAKernel, verify=TritonKDAKernel, extend=TritonKDAKernel packed_decode=True",
+      "avail_mem_gb": "0.75",
+      "decode_cuda_graph_line": "Capture target decode CUDA graph end. bs=[1, 2], elapsed=2.49 s, mem usage=0.06 GB, avail mem=0.75 GB.",
+      "load_weight_line": "Load weight end. elapsed=38.65 s, type=BailingMoeV3ForCausalLM, quant=compressed-tensors, avail mem=1.37 GB, mem usage=5.51 GB."
+    },
+    "gate": {
+      "tag": "r3_gate_fp32",
+      "checks": {
+        "niah_16k_25_85": {
+          "prompt_tokens": 19097,
+          "completion_tokens": 29,
+          "ttft_ms": 5515.4,
+          "code_a_hit": true,
+          "code_b_hit": true,
+          "pass": true,
+          "output": "{\"code_a\":\"ALPHA-9473-KDA\",\"code_b\":\"OMEGA-6182-SGL\"}"
+        },
+        "math_arith_cot": {
+          "pass": false,
+          "expected": "3413",
+          "output": "步计算这个表达式：\n\n原式：  \n(137 × 29) − (48 × 17) + 256\n\n**第一步：计算 137 × 29**\n\n137 × 29 = 137 × (30 − 1) = 137×30 − 137×1 = 4110 − 137 = 3973\n\n**第二步：计算 48 × 17**\n\n48 × 17 = 48 × (10 + 7) = 480 + 336 = 816\n\n**第三步：代入原式**\n\n(3973) − (816) + 256  \n= 3973 − 816 + 256"
+        },
+        "math_comb": {
+          "pass": true,
+          "expected": "120",
+          "output": "120"
+        },
+        "code_merge_intervals": {
+          "pass": true,
+          "error": "",
+          "output": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort()\n    merged = [intervals[0]]\n    for start, end in intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n"
+        },
+        "code_palindrome": {
+          "pass": true,
+          "error": "",
+          "output": "def is_palindrome_num(x: int) -> bool:\n    if x < 0:\n        return False\n    s = str(x)\n    return s == s[::-1]\n"
+        },
+        "strict_json": {
+          "pass": true,
+          "error": "",
+          "output": "{\"model\":\"ling3\",\"bits\":4,\"hybrid\":true,\"targets\":[4,8,12,16,22]}"
+        },
+        "diag_think_on_stop": {
+          "pass": true,
+          "finish_reason": "stop",
+          "content": "1+1等于2。",
+          "reasoning": "1.  **分析请求**：用户要求用一句简短的话回答“1+1等于几？”这个问题。\n2.  **数学计算**：1 + 1 = 2。\n3.  **语言要求**：一句简短的话。\n4.  **生成回答**：1+1等于2。\n5.  **检查约束**：是否简短？是。是否是一句话？是。是否回答了问题？是。\n\n最终输出：1+1等于2。",
+          "same_prefix": false
+        }
+      },
+      "summary": "5/6",
+      "nvidia_peak_mib": 6764.0,
+      "wddm_margin_mib": 916.0
+    }
+  },
+  "r3_gate_fp16": {
+    "status": "OK",
+    "idle_before": 56.0,
+    "idle_after": 56.0,
+    "startup_parsed": {
+      "max_total_num_tokens": "76494",
+      "mamba_cache_line": "Mamba Cache is allocated. max_mamba_cache_size: 4, conv_state size: 0.00GB, ssm_state size: 0.04GB ",
+      "kda_dispatcher_line": "KDA kernel dispatcher: decode=TritonKDAKernel, verify=TritonKDAKernel, extend=TritonKDAKernel packed_decode=True",
+      "avail_mem_gb": "0.75",
+      "decode_cuda_graph_line": "Capture target decode CUDA graph end. bs=[1, 2], elapsed=2.20 s, mem usage=0.06 GB, avail mem=0.75 GB.",
+      "load_weight_line": "Load weight end. elapsed=38.07 s, type=BailingMoeV3ForCausalLM, quant=compressed-tensors, avail mem=1.37 GB, mem usage=5.51 GB."
+    },
+    "gate": {
+      "tag": "r3_gate_fp16",
+      "checks": {
+        "niah_16k_25_85": {
+          "prompt_tokens": 19097,
+          "completion_tokens": 29,
+          "ttft_ms": 5700.0,
+          "code_a_hit": true,
+          "code_b_hit": true,
+          "pass": true,
+          "output": "{\"code_a\":\"ALPHA-9473-KDA\",\"code_b\":\"OMEGA-6182-SGL\"}"
+        },
+        "math_arith_cot": {
+          "pass": false,
+          "expected": "3413",
+          "output": "imes 17) + 256\n$$\n\n**第一步：计算 $137 \\times 29$**\n\n$$\n137 \\times 29 = 137 \\times (30 - 1) = 137 \\times 30 - 137 \\times 1 = 4110 - 137 = 3973\n$$\n\n**第二步：计算 $48 \\times 17$**\n\n$$\n48 \\times 17 = 48 \\times (10 + 7) = 480 + 336 = 816\n$$\n\n**第三步：代入原式**\n\n$$\n3973 -"
+        },
+        "math_comb": {
+          "pass": true,
+          "expected": "120",
+          "output": "120"
+        },
+        "code_merge_intervals": {
+          "pass": true,
+          "error": "",
+          "output": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort()\n    merged = [intervals[0]]\n    for start, end in intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n"
+        },
+        "code_palindrome": {
+          "pass": true,
+          "error": "",
+          "output": "def is_palindrome_num(x: int) -> bool:\n    if x < 0:\n        return False\n    s = str(x)\n    return s == s[::-1]\n"
+        },
+        "strict_json": {
+          "pass": true,
+          "error": "",
+          "output": "{\"model\":\"ling3\",\"bits\":4,\"hybrid\":true,\"targets\":[4,8,12,16,22]}"
+        },
+        "diag_think_on_stop": {
+          "pass": true,
+          "finish_reason": "stop",
+          "content": "1+1等于2。",
+          "reasoning": "1.  **分析请求**：用户要求用一句简短的话回答“1+1等于几？”这个问题。\n2.  **数学计算**：1 + 1 = 2。\n3.  **语言要求**：一句简短的话。\n4.  **生成回答**：1+1等于2。\n5.  **检查约束**：是否简短？是。是否是一句话？是。是否回答了问题？是。\n\n最终输出：1+1等于2。",
+          "same_prefix": false
+        }
+      },
+      "summary": "5/6",
+      "nvidia_peak_mib": 6768.0,
+      "wddm_margin_mib": 912.0
+    }
+  },
+  "r3_gate_fp16_kvfp8": {
+    "status": "OK",
+    "idle_before": 56.0,
+    "idle_after": 56.0,
+    "startup_parsed": {
+      "max_total_num_tokens": "152988",
+      "mamba_cache_line": "Mamba Cache is allocated. max_mamba_cache_size: 4, conv_state size: 0.00GB, ssm_state size: 0.04GB ",
+      "kda_dispatcher_line": "KDA kernel dispatcher: decode=TritonKDAKernel, verify=TritonKDAKernel, extend=TritonKDAKernel packed_decode=True",
+      "avail_mem_gb": "0.75",
+      "decode_cuda_graph_line": "Capture target decode CUDA graph end. bs=[1, 2], elapsed=3.23 s, mem usage=0.06 GB, avail mem=0.75 GB.",
+      "load_weight_line": "Load weight end. elapsed=39.43 s, type=BailingMoeV3ForCausalLM, quant=compressed-tensors, avail mem=1.37 GB, mem usage=5.51 GB."
+    },
+    "gate": {
+      "tag": "r3_gate_fp16_kvfp8",
+      "checks": {
+        "niah_16k_25_85": {
+          "prompt_tokens": 19097,
+          "completion_tokens": 29,
+          "ttft_ms": 5080.8,
+          "code_a_hit": true,
+          "code_b_hit": true,
+          "pass": true,
+          "output": "{\"code_a\":\"ALPHA-9473-KDA\",\"code_b\":\"OMEGA-6182-SGL\"}"
+        },
+        "math_arith_cot": {
+          "pass": false,
+          "expected": "3413",
+          "output": "步计算这个表达式：\n\n原式：  \n(137 × 29) − (48 × 17) + 256\n\n**第一步：计算 137 × 29**\n\n137 × 29 = 137 × (30 − 1) = 137×30 − 137×1 = 4110 − 137 = 3973\n\n**第二步：计算 48 × 17**\n\n48 × 17 = 48 × (10 + 7) = 480 + 336 = 816\n\n**第三步：代入原式**\n\n(3973) − (816) + 256  \n= 3973 − 816 + 256"
+        },
+        "math_comb": {
+          "pass": true,
+          "expected": "120",
+          "output": "120"
+        },
+        "code_merge_intervals": {
+          "pass": true,
+          "error": "",
+          "output": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort()\n    merged = [intervals[0]]\n    for start, end in intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n"
+        },
+        "code_palindrome": {
+          "pass": true,
+          "error": "",
+          "output": "def is_palindrome_num(x: int) -> bool:\n    if x < 0:\n        return False\n    s = str(x)\n    return s == s[::-1]\n"
+        },
+        "strict_json": {
+          "pass": true,
+          "error": "",
+          "output": "{\"model\":\"ling3\",\"bits\":4,\"hybrid\":true,\"targets\":[4,8,12,16,22]}"
+        },
+        "diag_think_on_stop": {
+          "pass": true,
+          "finish_reason": "length",
+          "content": "1.  **分析请求：**\n    *   主题：1+1等于几？\n    *   约束条件：用一句简短的话回答。\n\n2.  **确定答案：**\n    *   1+1 = 2。\n\n3.  **起草回复：**\n    *   选项1：1+1等于2。（简单，清晰，符合约束条件）\n    *   选项2：二。（非常简短，但可能太简略了）\n    *   选项3：1加1等于二。（稍微正式一点）\n\n4.  ",
+          "reasoning": "1.  **分析请求：**\n    *   主题：1+1等于几？\n    *   约束条件：用一句简短的话回答。\n\n2.  **确定答案：**\n    *   1+1 = 2。\n\n3.  **起草回复：**\n    *   选项1：1+1等于2。（简单，清晰，符合约束条件）\n    *   选项2：二。（非常简短，但可能太简略了）\n    *   选项3：1加1等于二。（稍微正式一点）\n\n4.  ",
+          "same_prefix": true
+        }
+      },
+      "summary": "5/6",
+      "nvidia_peak_mib": 6788.0,
+      "wddm_margin_mib": 892.0
+    }
+  }
+}

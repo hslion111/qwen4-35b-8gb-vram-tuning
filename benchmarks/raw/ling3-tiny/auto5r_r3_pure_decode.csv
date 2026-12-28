@@ -1,0 +1,15 @@
+run_id,exp,np,per_slot_ctx,total_ctx,thinking,ok_reqs,finished_stop,wall_s,mean_cache_n,mean_prompt_n,total_pred_tok,agg_tg_wall,sum_slot_tg,mean_slot_tg,p05_slot_tg,mean_ttft_s,expected_EN,nvidia_ded_peak_mib,wddm_margin_mib,proc_shared_idle_mib,proc_shared_peak_mib,shared_net_delta_mib,ram_peak_mib,status,note
+R3_pure_2K_np1,pure_decode_shared_prefix,1,3072,3072,False,1/1,0/1,2.769,1498.0,520.0,512,194.53,194.74,194.74,194.74,0.137,8.0,4781,2899,86.0,86.0,0.0,5159.8,OK,512tok_zero_pp_interleave
+R3_pure_2K_np4,pure_decode_shared_prefix,4,3072,12288,False,4/4,0/4,5.122,1498.0,520.0,2048,435.5,439.56,109.89,109.88,0.424,29.12,4913,2767,88.0,88.0,0.0,5654.7,OK,512tok_zero_pp_interleave
+R3_pure_2K_np8,pure_decode_shared_prefix,8,3072,24576,False,8/8,0/8,8.355,1498.0,520.0,4096,542.98,555.59,69.45,69.11,0.853,51.62,5071,2609,90.0,90.0,0.0,6218.2,OK,512tok_zero_pp_interleave
+R3_pure_2K_np16,pure_decode_shared_prefix,16,3072,49152,False,16/16,0/16,12.555,1499.4,520.0,8192,701.37,754.11,47.13,44.61,1.49,82.42,5389,2291,94.0,94.0,0.0,7327.4,OK,512tok_zero_pp_interleave
+R3_pure_4K_np1,pure_decode_shared_prefix,1,5120,5120,False,1/1,0/1,2.817,3474.0,520.0,512,191.94,192.38,192.38,192.38,0.15,8.0,4795,2885,88.0,88.0,0.0,5163.1,OK,512tok_zero_pp_interleave
+R3_pure_4K_np4,pure_decode_shared_prefix,4,5120,20480,False,4/4,0/4,5.312,3474.0,520.0,2048,425.81,431.19,107.8,107.79,0.507,29.12,4967,2713,90.0,90.0,0.0,5701.2,OK,512tok_zero_pp_interleave
+R3_pure_4K_np8,pure_decode_shared_prefix,8,5120,40960,False,8/8,0/8,8.768,3474.0,520.0,4096,524.43,534.49,66.81,66.52,0.997,51.62,5179,2501,92.0,111.3,19.3,6309.5,OK,512tok_zero_pp_interleave
+R3_pure_4K_np16,pure_decode_shared_prefix,16,5120,81920,False,16/16,0/16,13.432,3475.4,520.0,8192,660.64,723.07,45.19,42.36,1.783,82.42,5607,2073,96.0,141.6,45.6,7528.6,OK,512tok_zero_pp_interleave
+R3_Bo4_prefix_warm,best_of_4,4,4608,18432,False,4/4,0/4,5.785,876.2,2632.8,1536,266.67,370.16,92.54,67.41,1.454,29.12,4943,2737,90.0,90.0,0.0,5408.9,OK,shared_prefix_warm_np4
+R3_Bo4_cold_seq4,best_of_4,1,4608,18432,False,4/4,0/4,10.68,0.0,3513.0,1536,153.29,770.4,192.6,192.44,0.661,8.0,4943,2737,90.0,90.0,0.0,5545.0,OK,cold_sequential_4x
+R3_think_OFF_np4,think_concurrency,4,4096,16384,False,4/4,3/4,11.945,0.0,62.2,2892,247.33,513.63,128.41,109.91,0.252,29.12,4923,2757,90.0,90.0,0.0,5325.3,OK,finished_per_min=15.1
+R3_think_ON_np4,think_concurrency,4,4096,16384,True,4/4,4/4,8.742,0.0,61.2,2988,351.78,480.11,120.03,110.39,0.249,29.12,4923,2757,90.0,90.0,0.0,5328.8,OK,finished_per_min=27.5
+R3_think_OFF_np8,think_concurrency,8,4096,32768,False,8/8,8/8,11.586,0.0,54.5,3383,299.96,513.38,64.17,55.65,0.399,51.62,5111,2569,92.0,92.0,0.0,5495.1,OK,finished_per_min=41.4
+R3_think_ON_np8,think_concurrency,8,4096,32768,True,8/8,8/8,22.712,0.0,53.5,7507,336.67,555.95,69.49,64.27,0.415,51.62,5111,2569,92.0,92.0,0.0,5499.6,OK,finished_per_min=21.1

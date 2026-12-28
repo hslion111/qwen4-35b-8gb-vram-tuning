@@ -140,6 +140,8 @@ v1.65 报告：[中文 PDF](./docs/zh/v1.65/Qwen4-35B-A3B-8GB-Laptop-Tuning-Repo
 
 原始数据：[v1.65 CSV/JSON 合集](./benchmarks/raw/v1.65/Qwen4-35B-A3B-8GB-Laptop-Tuning-Raw-Data-v1.65.zip)（46 个文件，覆盖 12/16–12/17 的上下文、Basalt、DFlash 2、三权重、INT8/NVFP4、有损路由和 Strata 收尾）。Release 里也带同一份 zip。
 
+- **扩展专题 · Ling-3.0-tiny (7.9B-A1B) 8GB 极限实测**：[`./docs/zh/ling3-tiny/`](./docs/zh/ling3-tiny/README.md) · 含 Windows `llama.cpp`（Q4/Q8 消融、`-bs` 并发、`bench633` 16K 无截断）与 WSL2 `SGLang 1.0.1`（`fp16` KDA 端到端 **`2,115 tok/s`** / 60s 恒定饱和 **`2,068.8 tok/s`**、`DFLASH/UBTree` 单路数学 **`503.7 tok/s`**）、[原始数据](./benchmarks/raw/ling3-tiny/)与[启动脚本](./scripts/ling3-tiny/)
+
 - [v1.65 图表](./charts/v1.65/)：中英文各 `fig01`–`fig08`
 - [v1.5 报告与专项](./docs/zh/v1.5/)：旧版 PDF、参数 A/B、1M 代码长跑和多场景评测
 - [脚本](./scripts/)：Strata 启动模板、[`repack_mtp_q4.py`](./scripts/repack_mtp_q4.py)、`bench/` 压测脚本

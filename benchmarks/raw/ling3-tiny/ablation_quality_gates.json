@@ -1,0 +1,50 @@
+{
+  "Q4_128K_f16": {
+    "startup": true,
+    "niah_ctx": 120000,
+    "niah_ok": true,
+    "niah_info": "found1=True found2=True p1=ALPHA-C0B7-7391 p2=OMEGA-7B8A-4826 out=口令1=ALPHA-C0B7-7391, 口令2=OMEGA-7B8A-4826",
+    "code_t0_ok": true,
+    "code_t0_info": "PASS",
+    "code_t1_ok": true,
+    "code_t1_info": "PASS",
+    "json_t0_ok": true,
+    "json_t0_info": "PASS: {\"name\":\"ling3-tiny\",\"count\":24,\"items\":[\"kda\",\"mla\",\"moe\"],\"ok\":true}",
+    "json_t1_ok": true,
+    "json_t1_info": "PASS: {\"name\":\"ling3-tiny\",\"count\":24,\"items\":[\"kda\",\"mla\",\"moe\"],\"ok\":true}",
+    "nvidia_ded_peak_mib": 5749,
+    "proc_shared_peak_mib": 1019.1
+  },
+  "Q4_128K_q4": {
+    "startup": true,
+    "niah_ctx": 120000,
+    "niah_ok": true,
+    "niah_info": "found1=True found2=True p1=ALPHA-4A1C-7391 p2=OMEGA-9ADD-4826 out=口令1=ALPHA-4A1C-7391, 口令2=OMEGA-9ADD-4826",
+    "code_t0_ok": true,
+    "code_t0_info": "PASS",
+    "code_t1_ok": true,
+    "code_t1_info": "PASS",
+    "json_t0_ok": true,
+    "json_t0_info": "PASS: {\"name\":\"ling3-tiny\",\"count\":24,\"items\":[\"kda\",\"mla\",\"moe\"],\"ok\":true}",
+    "json_t1_ok": true,
+    "json_t1_info": "PASS: {\"name\":\"ling3-tiny\",\"count\":24,\"items\":[\"kda\",\"mla\",\"moe\"],\"ok\":true}",
+    "nvidia_ded_peak_mib": 5257,
+    "proc_shared_peak_mib": 212.0
+  },
+  "Q8_128K_f16_d6L": {
+    "startup": true,
+    "niah_ctx": 120000,
+    "niah_ok": true,
+    "niah_info": "found1=True found2=True p1=ALPHA-9950-7391 p2=OMEGA-2277-4826 out=口令1=ALPHA-9950-7391, 口令2=OMEGA-2277-4826",
+    "code_t0_ok": true,
+    "code_t0_info": "PASS",
+    "code_t1_ok": true,
+    "code_t1_info": "PASS",
+    "json_t0_ok": true,
+    "json_t0_info": "PASS: {\"name\":\"ling3-tiny\",\"count\":24,\"items\":[\"kda\",\"mla\",\"moe\"],\"ok\":true}",
+    "json_t1_ok": true,
+    "json_t1_info": "PASS: {\"name\":\"ling3-tiny\",\"count\":24,\"items\":[\"kda\",\"mla\",\"moe\"],\"ok\":true}",
+    "nvidia_ded_peak_mib": 7275,
+    "proc_shared_peak_mib": 2294.0
+  }
+}

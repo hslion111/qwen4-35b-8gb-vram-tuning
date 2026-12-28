@@ -1,0 +1,5 @@
+run_id,engine,np,per_slot_ctx,total_ctx,ok_reqs,mean_cache_n,agg_tg_wall,sum_slot_tg,mean_slot_tg,p05_slot_tg,mean_tpot_ms,nvidia_ded_peak_mib,wddm_margin_mib,proc_shared_idle_mib,proc_shared_peak_mib,shared_net_delta_mib,ram_peak_mib,status,note
+R1_srv_bs_np16,llama-server -bs,16,512,8192,16/16,8.0,735.57,831.19,51.95,51.9,19.25,5610,2070,122.0,122.0,0.0,6805.4,OK,short_512_gen256
+R1_srv_bs_np32,llama-server -bs,32,512,16384,32/32,11.0,981.9,1134.09,35.44,34.89,28.22,5956,1724,160.0,160.0,0.0,8428.5,OK,short_512_gen256
+R1_srv_bs_np48,llama-server -bs,48,512,24576,48/48,13.9,1092.0,1269.26,26.44,25.11,37.82,6328,1352,198.0,217.3,19.3,10138.4,OK,short_512_gen256
+R1_srv_bs_np64,llama-server -bs,64,512,32768,64/64,10.6,1155.57,1353.92,21.16,19.75,47.27,6712,968,236.0,255.3,19.3,11785.2,OK,short_512_gen256

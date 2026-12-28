@@ -1,0 +1,29 @@
+tag,algo,kv_dtype,draft_attn,case,bs,ctx_k,think,prompt_tok,gen_tok,ttft_ms,agg_e2e_tg,agg_decode_tg,sum_slot_tg,mean_accept_len,mean_accept_rate,nvidia_peak_mib,wddm_margin_mib,status
+r4_v2_ar,NONE,fp8_e4m3,triton,bs1_1k_off,1,1,0,1028,512,114.1,131.29,134.98,134.98,,,6940.0,740.0,OK
+r4_v2_ar,NONE,fp8_e4m3,triton,bs1_1k_on,1,1,1,1027,512,115.8,131.3,135.06,135.06,,,6940.0,740.0,OK
+r4_v2_ar,NONE,fp8_e4m3,triton,bs1_4k_off,1,4,0,3935,512,478.6,118.74,133.32,133.32,,,6940.0,740.0,OK
+r4_v2_ar,NONE,fp8_e4m3,triton,bs1_4k_on,1,4,1,3934,512,468.7,119.01,133.3,133.3,,,6940.0,740.0,OK
+r4_v2_ar,NONE,fp8_e4m3,triton,bs1_16k_off,1,16,0,15563,512,3048.2,72.72,127.99,127.99,,,6940.0,740.0,OK
+r4_v2_ar,NONE,fp8_e4m3,triton,bs1_16k_on,1,16,1,15562,512,2909.2,74.18,127.99,127.99,,,6940.0,740.0,OK
+r4_v2_ar,NONE,fp8_e4m3,triton,bs2_4k_off,2,4,0,3935,512,758.9,160.86,192.45,212.25,,,6940.0,740.0,OK
+r4_v2_ar,NONE,fp8_e4m3,triton,bs4_4k_off,4,4,0,3935,1024,1308.0,225.56,254.1,322.0,,,6940.0,740.0,OK
+r4_v2_dflash_triton_bs4,DFLASH,fp8_e4m3,triton,bs1_1k_off,1,1,0,1028,512,129.8,143.77,148.92,148.92,2.628,0.108,7554.0,126.0,OK
+r4_v2_dflash_triton_bs4,DFLASH,fp8_e4m3,triton,bs1_1k_on,1,1,1,1027,512,119.6,204.85,214.73,214.73,4.083,0.207,7554.0,126.0,OK
+r4_v2_dflash_triton_bs4,DFLASH,fp8_e4m3,triton,bs1_4k_off,1,4,0,3935,512,494.8,133.94,153.56,153.56,2.757,0.117,7554.0,126.0,OK
+r4_v2_dflash_triton_bs4,DFLASH,fp8_e4m3,triton,bs1_4k_on,1,4,1,3934,512,482.5,169.24,200.97,200.97,3.942,0.198,7554.0,126.0,OK
+r4_v2_dflash_triton_bs4,DFLASH,fp8_e4m3,triton,bs1_16k_off,1,16,0,15563,512,3106.9,63.71,103.67,103.67,2.9,0.128,7554.0,126.0,OK
+r4_v2_dflash_triton_bs4,DFLASH,fp8_e4m3,triton,bs1_16k_on,1,16,1,15562,512,2972.4,73.21,127.1,127.1,3.6,0.172,7554.0,126.0,OK
+r4_v2_dflash_triton_bs4,DFLASH,fp8_e4m3,triton,bs2_4k_off,2,4,0,3935,512,1056.3,128.65,149.09,186.14,2.655,0.115,7556.0,124.0,OK
+r4_v2_dflash_triton_bs4,DFLASH,fp8_e4m3,triton,bs4_4k_off,4,4,0,3935,1024,1353.1,192.77,214.17,275.44,2.687,0.113,7556.0,124.0,OK
+r4_v3_dflash_fp8_bs1,DFLASH,fp8_e4m3,triton,bs1_1k_off,1,1,0,1028,512,135.6,139.02,144.05,144.05,2.6,0.106,7332.0,348.0,OK
+r4_v3_dflash_fp8_bs1,DFLASH,fp8_e4m3,triton,bs1_1k_on,1,1,1,1027,512,129.4,166.74,173.74,173.74,2.962,0.13,7332.0,348.0,OK
+r4_v3_dflash_fp8_bs1,DFLASH,fp8_e4m3,triton,bs1_4k_off,1,4,0,3935,512,579.5,126.95,147.97,147.97,2.92,0.128,7438.0,242.0,OK
+r4_v3_dflash_fp8_bs1,DFLASH,fp8_e4m3,triton,bs1_4k_on,1,4,1,3934,512,483.4,155.92,182.49,182.49,3.84,0.188,7438.0,242.0,OK
+r4_v3_dflash_fp8_bs1,DFLASH,fp8_e4m3,triton,bs1_16k_off,1,16,0,15563,512,3111.5,59.05,91.92,91.92,2.576,0.104,7470.0,210.0,OK
+r4_v3_dflash_fp8_bs1,DFLASH,fp8_e4m3,triton,bs1_16k_on,1,16,1,15562,512,2961.2,72.38,124.26,124.26,3.49,0.165,7470.0,210.0,OK
+r4_v3_dflash_fa3_bf16_bs1,DFLASH,auto,fa3,bs1_1k_off,1,1,0,1028,512,130.4,137.47,142.19,142.19,2.644,0.11,7332.0,348.0,OK
+r4_v3_dflash_fa3_bf16_bs1,DFLASH,auto,fa3,bs1_1k_on,1,1,1,1027,512,118.0,210.64,220.96,220.96,4.213,0.213,7332.0,348.0,OK
+r4_v3_dflash_fa3_bf16_bs1,DFLASH,auto,fa3,bs1_4k_off,1,4,0,3935,512,508.5,104.49,116.36,116.36,2.508,0.098,7438.0,242.0,OK
+r4_v3_dflash_fa3_bf16_bs1,DFLASH,auto,fa3,bs1_4k_on,1,4,1,3934,512,515.0,126.12,144.17,144.17,3.525,0.167,7438.0,242.0,OK
+r4_v3_dflash_fa3_bf16_bs1,DFLASH,auto,fa3,bs1_16k_off,1,16,0,,,,,,,,,7438.0,242.0,ERR:HTTP Error 400: Bad Request
+r4_v3_dflash_fa3_bf16_bs1,DFLASH,auto,fa3,bs1_16k_on,1,16,1,,,,,,,,,,,ERR:HTTP Error 400: Bad Request
