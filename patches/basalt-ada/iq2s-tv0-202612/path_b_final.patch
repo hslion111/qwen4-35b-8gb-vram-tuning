@@ -1,0 +1,615 @@
+diff --git a/include/basalt/kernels/gdn_commit.cuh b/include/basalt/kernels/gdn_commit.cuh
+index c7b7658..3ac2d62 100644
+--- a/include/basalt/kernels/gdn_commit.cuh
++++ b/include/basalt/kernels/gdn_commit.cuh
+@@ -5,6 +5,8 @@
+ 
+ #include "basalt/kernels/gdn_window.hpp"
+ 
++#include <cuda_bf16.h>
++#include <cuda_fp8.h>
+ #include <cuda_runtime.h>
+ 
+ #include <cstddef>
+@@ -59,10 +61,10 @@ __device__ __forceinline__ void commit_pre_load(const GdnCommitLayers& a, int pe
+         p.g[t] = gate[(size_t) t * a.h_v + head];
+         p.b[t] = beta[(size_t) t * a.h_v + head];
+     }
+-    const float* base = a.state + (size_t) l * a.state_stride + ((size_t) (threadIdx.y * RPG) * a.h_v + head) * S + col;
++    const __nv_fp8_e4m3* base = reinterpret_cast<const __nv_fp8_e4m3*>(a.state + (size_t) l * a.state_stride) + ((size_t) (threadIdx.y * RPG) * a.h_v + head) * S + col;
+     const size_t row_stride = (size_t) a.h_v * S;
+ #pragma unroll
+-    for (int r = 0; r < RPG; ++r) p.s[r] = base[r * row_stride];
++    for (int r = 0; r < RPG; ++r) p.s[r] = float(base[r * row_stride]);
+ }
+ 
+ // The step-commit math (gdn_step_commit_block) on registers loaded earlier, every token's inputs up front.
+@@ -97,10 +99,10 @@ __device__ __forceinline__ void commit_pre_run(const GdnCommitLayers& a, int per
+ #pragma unroll
+         for (int r = 0; r < RPG; ++r) p.s[r] = fmaf(gt, p.s[r], sk[t][rg * RPG + r] * delta);
+     }
+-    float* base = a.state + (size_t) l * a.state_stride + ((size_t) (rg * RPG) * a.h_v + head) * S + col;
++    __nv_fp8_e4m3* base = reinterpret_cast<__nv_fp8_e4m3*>(a.state + (size_t) l * a.state_stride) + ((size_t) (rg * RPG) * a.h_v + head) * S + col;
+     const size_t row_stride = (size_t) a.h_v * S;
+ #pragma unroll
+-    for (int r = 0; r < RPG; ++r) base[r * row_stride] = p.s[r];
++    for (int r = 0; r < RPG; ++r) base[r * row_stride] = __nv_fp8_e4m3(p.s[r]);
+ }
+ 
+ // The grid-stride items with the next state item's loads issued before the current item runs (n <= MAXT rows).
+@@ -121,7 +123,7 @@ __device__ __forceinline__ void commit_layers_body(const GdnCommitLayers& a, int
+             commit_pre_run(a, per_layer, n, i, cur);
+         } else {
+             const int l = i / per_layer, j = i - l * per_layer;
+-            gdn_conv_commit_n(a.state + (size_t) l * a.state_stride + (size_t) S * a.h_v * S,
++            gdn_conv_commit_n(a.state + (size_t) l * a.state_stride + (size_t) S * a.h_v * S / 4,
+                               a.qkv + (size_t) l * a.h_stride, a.C, n,
+                               (j - per_state) * 32 * RG + threadIdx.y * 32 + threadIdx.x);
+         }
+diff --git a/include/basalt/models/qwen4exp/decode/expert_dispatch.hpp b/include/basalt/models/qwen4exp/decode/expert_dispatch.hpp
+index e932ee6..a9ae104 100644
+--- a/include/basalt/models/qwen4exp/decode/expert_dispatch.hpp
++++ b/include/basalt/models/qwen4exp/decode/expert_dispatch.hpp
+@@ -123,6 +123,10 @@ struct ExpertDispatch {
+     /// uses to swap the most-routed missing experts into the VRAM tier between rounds.
+     std::vector<float> usage;
+     float usage_weight = 1.0f;   ///< routing count per row for this window
++    bool defer_usage = false;  ///< Phase 1: buffer per-row routes and commit only accepted tokens in solo_kept()
++    int32_t route_toks = 0, route_layers = 0, route_k = 0;
++    float route_weight = 1.0f;
++    std::vector<int32_t> route_ids;
+     int64_t multi_misses = 0;      ///< distinct (layer, expert) pairs the CPU computed in verify windows
+     int64_t multi_entries = 0;     ///< routed (token, expert) entries the CPU served in verify windows
+     /// Multi-GPU: the second GPU's tier.  Its experts are computed there instead of on the CPU (kind 2).
+diff --git a/src/kernels/cuda/gdn_prompt.cu b/src/kernels/cuda/gdn_prompt.cu
+index c6b1fb6..b9b4849 100644
+--- a/src/kernels/cuda/gdn_prompt.cu
++++ b/src/kernels/cuda/gdn_prompt.cu
+@@ -388,9 +388,10 @@ __device__ __forceinline__ void consume(ChunkShared<In, DV>& sm, float* __restri
+ #pragma unroll
+     for (int m = 0; m < MT; ++m) {
+         const int key = m * 16 + g, v = head * S + vstart + col;
+-        const float2 a = *reinterpret_cast<const float2*>(state + key * rs + v);
+-        const float2 b = *reinterpret_cast<const float2*>(state + (key + 8) * rs + v);
+-        st[m][0] = a.x; st[m][1] = a.y; st[m][2] = b.x; st[m][3] = b.y;
++        const __nv_fp8x2_e4m3 a = *reinterpret_cast<const __nv_fp8x2_e4m3*>(reinterpret_cast<const __nv_fp8_e4m3*>(state) + key * rs + v);
++        const __nv_fp8x2_e4m3 b = *reinterpret_cast<const __nv_fp8x2_e4m3*>(reinterpret_cast<const __nv_fp8_e4m3*>(state) + (key + 8) * rs + v);
++        const float2 af = __half22float2(static_cast<__half2>(a)), bf = __half22float2(static_cast<__half2>(b));
++        st[m][0] = af.x; st[m][1] = af.y; st[m][2] = bf.x; st[m][3] = bf.y;
+     }
+     const int ch = 2 * HK * S + head * S + vstart + col;
+     float w0[4], w1[4];
+@@ -466,8 +467,8 @@ __device__ __forceinline__ void consume(ChunkShared<In, DV>& sm, float* __restri
+ #pragma unroll
+     for (int m = 0; m < MT; ++m) {
+         const int key = m * 16 + g, v = head * S + vstart + col;
+-        *reinterpret_cast<float2*>(state + key * rs + v) = make_float2(st[m][0], st[m][1]);
+-        *reinterpret_cast<float2*>(state + (key + 8) * rs + v) = make_float2(st[m][2], st[m][3]);
++        *reinterpret_cast<__nv_fp8x2_e4m3*>(reinterpret_cast<__nv_fp8_e4m3*>(state) + key * rs + v) = __nv_fp8x2_e4m3(make_float2(st[m][0], st[m][1]));
++        *reinterpret_cast<__nv_fp8x2_e4m3*>(reinterpret_cast<__nv_fp8_e4m3*>(state) + (key + 8) * rs + v) = __nv_fp8x2_e4m3(make_float2(st[m][2], st[m][3]));
+     }
+ }
+ 
+diff --git a/src/kernels/cuda/gdn_window.cu b/src/kernels/cuda/gdn_window.cu
+index be66aa4..46935bc 100644
+--- a/src/kernels/cuda/gdn_window.cu
++++ b/src/kernels/cuda/gdn_window.cu
+@@ -1,3 +1,4 @@
++#include <cuda_fp8.h>
+ // src/kernels/cuda/gdn_window.cu - see include/basalt/kernels/gdn_window.hpp: the recurrence stage.
+ //
+ // Built with the flags of verify_kernels.cu, whose kernels it fuses: gdn_conv_l2_multi (conv1d + SiLU + q/k L2
+@@ -226,11 +227,11 @@ __device__ __forceinline__ void rec_block(const DecRecArgs& a, int T, int head,
+     const int C = a.C, CL = hm.cl;
+     // ---- constants (the state too: the window does not write it)
+     float s[RPG];
+-    const float* base = a.state + ((size_t) (rg * RPG) * a.h_v + gh) * S + col;
++    const __nv_fp8_e4m3* base = reinterpret_cast<const __nv_fp8_e4m3*>(a.state) + ((size_t) (rg * RPG) * a.h_v + gh) * S + col;
+     const size_t row_stride = (size_t) a.h_v * S;
+ #pragma unroll
+-    for (int r = 0; r < RPG; ++r) s[r] = base[r * row_stride];
+-    const float* hist = a.state + (size_t) S * a.h_v * S;
++    for (int r = 0; r < RPG; ++r) s[r] = float(base[r * row_stride]);
++    const float* hist = a.state + (size_t) S * a.h_v * S / 4;
+     const int cq = qh * S + tid, ck = qk + qh * S + tid, cv = 2 * qk + gh * S + col;
+     const int lcq = hm.lq * S + tid, lck = hm.nkl * S + hm.lq * S + tid, lcv = 2 * hm.nkl * S + head * S + col;
+     float wq[4], wk[4], wv[4], hq[3], hk[3], hv[3];
+@@ -448,17 +449,17 @@ __device__ __forceinline__ void rec_block(const DecRecArgs& a, int T, int head,
+     stamp(a, 6);
+     if constexpr (SPLIT) {
+         if (a.single_in_place && T == 1) {   // this block's slice of the state after the row, where it was read
+-            float* sb = const_cast<float*>(a.state) + ((size_t) (rg * RPG) * a.h_v + gh) * S + col;
++            __nv_fp8_e4m3* sb = reinterpret_cast<__nv_fp8_e4m3*>(const_cast<float*>(a.state)) + ((size_t) (rg * RPG) * a.h_v + gh) * S + col;
+ #pragma unroll
+-            for (int r = 0; r < RPG; ++r) sb[r * row_stride] = s[r];
++            for (int r = 0; r < RPG; ++r) sb[r * row_stride] = __nv_fp8_e4m3(s[r]);
+         }
+     }
+     if constexpr (!SPLIT) {
+         if (a.state_out != nullptr) {   // every row kept: the commit's state and conv history, from registers
+-            float* ob = a.state_out + ((size_t) (rg * RPG) * a.h_v + gh) * S + col;
++            __nv_fp8_e4m3* ob = reinterpret_cast<__nv_fp8_e4m3*>(a.state_out) + ((size_t) (rg * RPG) * a.h_v + gh) * S + col;
+ #pragma unroll
+-            for (int r = 0; r < RPG; ++r) ob[r * row_stride] = s[r];
+-            float* oh = a.state_out + (size_t) S * a.h_v * S;
++            for (int r = 0; r < RPG; ++r) ob[r * row_stride] = __nv_fp8_e4m3(s[r]);
++            float* oh = a.state_out + (size_t) S * a.h_v * S / 4;
+             const auto last3 = [&](const float (&h)[3], const float (&x)[MAXT], int j) {   // of [h | x_0 .. x_{T-1}]
+                 const int src = T + j;
+                 float v = src < 3 ? h[src < 3 ? src : 0] : 0.0f;
+@@ -614,7 +615,7 @@ __global__ void __launch_bounds__(S) seg_conv_kernel(const DecRecArgs a0, const
+     const DecRecArgs a = seg_args(a0, r, state_off, dst, off_c, off_hv);
+     const int T = r.n, tid = threadIdx.x, rg = tid / 32, lane = tid % 32;
+     const int qk = S * a.h_k, C = a.C;
+-    const float* hist = a.state + (size_t) S * a.h_v * S;
++    const float* hist = a.state + (size_t) S * a.h_v * S / 4;
+     const bool is_tree = a.tree_parent != nullptr;
+     const auto conv = [&](const float (&h)[3], const float (&w)[4], const float* xs, int t) {   // conv_silu(_tree)'s sums
+         float v0, v1, v2;
+@@ -718,10 +719,10 @@ __global__ void __launch_bounds__(S, 4) rec_split_seg_kernel(const DecRecArgs a0
+     const int col = rank * 32 + lane, gh = head, qh = head % a.h_k;
+     const int qk = S * a.h_k, value_dim = S * a.h_v, C = a.C;
+     float s[RPG];
+-    const float* base = a.state + ((size_t) (rg * RPG) * a.h_v + gh) * S + col;
++    const __nv_fp8_e4m3* base = reinterpret_cast<const __nv_fp8_e4m3*>(a.state) + ((size_t) (rg * RPG) * a.h_v + gh) * S + col;
+     const size_t row_stride = (size_t) a.h_v * S;
+ #pragma unroll
+-    for (int i = 0; i < RPG; ++i) s[i] = base[i * row_stride];
++    for (int i = 0; i < RPG; ++i) s[i] = float(base[i * row_stride]);
+     if (a.early_trigger) pdl_launch_dependents();   // the norm may launch
+     pdl_wait();
+     const float* ga = gates + (size_t) r.row0 * a.h_v;
+@@ -813,9 +814,9 @@ __global__ void __launch_bounds__(S, 4) rec_split_seg_kernel(const DecRecArgs a0
+                                             rsqrtf((float) S);
+     }
+     if (a.single_in_place && T == 1) {   // this block's slice of the state after the row, where it was read
+-        float* sb = const_cast<float*>(base);
++        __nv_fp8_e4m3* sb = const_cast<__nv_fp8_e4m3*>(base);
+ #pragma unroll
+-        for (int i = 0; i < RPG; ++i) sb[i * row_stride] = s[i];
++        for (int i = 0; i < RPG; ++i) sb[i * row_stride] = __nv_fp8_e4m3(s[i]);
+     }
+ }
+ 
+diff --git a/src/models/qwen4exp/decode/expert_dispatch.cpp b/src/models/qwen4exp/decode/expert_dispatch.cpp
+index 8d64ceb..79c340c 100644
+--- a/src/models/qwen4exp/decode/expert_dispatch.cpp
++++ b/src/models/qwen4exp/decode/expert_dispatch.cpp
+@@ -128,10 +128,24 @@ void expert_pool_dispatch_multi(ExpertDispatch& d, const float* x_f, const int32
+     if ((int64_t) d.fetch_groups.size() <= d.layers) d.fetch_groups.resize((size_t) d.layers + 1, 0);
+     d.fetch_groups[(size_t) d.layers] = 0;
+     const auto c0 = std::chrono::steady_clock::now();
+-    if (!d.usage.empty())
+-        for (int64_t i = 0; i < n_tok * k; ++i)
+-            if (ids[i] >= 0 && ids[i] < d.n_expert)
+-                d.usage[(size_t) d.layers * (size_t) d.n_expert + (size_t) ids[i]] += d.usage_weight;
++    if (!d.usage.empty()) {
++        if (d.defer_usage) {
++            const int32_t l = (int32_t) d.layers;
++            const int32_t tk = (int32_t) n_tok, kk = (int32_t) k;
++            const size_t need = (size_t) (l + 1) * (size_t) tk * (size_t) kk;
++            if (d.route_layers == 0) { d.route_toks = tk; d.route_k = kk; }
++            if (tk == d.route_toks && kk == d.route_k) {
++                if (d.route_ids.size() < need) d.route_ids.resize(need, -1);
++                if (l + 1 > d.route_layers) d.route_layers = l + 1;
++                std::memcpy(d.route_ids.data() + (size_t) l * (size_t) tk * (size_t) kk,
++                            ids, (size_t) tk * (size_t) kk * sizeof(int32_t));
++            }
++        } else {
++            for (int64_t i = 0; i < n_tok * k; ++i)
++                if (ids[i] >= 0 && ids[i] < d.n_expert)
++                    d.usage[(size_t) d.layers * (size_t) d.n_expert + (size_t) ids[i]] += d.usage_weight;
++        }
++    }
+     // ---- the GPU's share, decided and published FIRST so the GPU starts while the CPU works.  Distinct experts in
+     // routing order; resident ones and the last pcie_num/256 of the missed ones go to the GPU.
+     if (n <= kMaxWindowEntries) advise_routed(d, ids, n);
+diff --git a/src/models/qwen4exp/decode/session_internal.hpp b/src/models/qwen4exp/decode/session_internal.hpp
+index 9e2f19f..2959515 100644
+--- a/src/models/qwen4exp/decode/session_internal.hpp
++++ b/src/models/qwen4exp/decode/session_internal.hpp
+@@ -12,7 +12,8 @@ namespace basalt::core {
+ /// `GdnBuffers::state`/`conv_state` point INTO that carve, so a session with 36 GDN layers has to give each one
+ /// its own - they cannot share, because the recurrence is the whole point.
+ inline uint64_t gdn_state_floats(const ModelGeometry& g) {
+-    return (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size +
++    // Phase 3: recurrent matrix S stored as BF16 (half float count); conv_state stays FP32
++    return (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size / 4 +
+            (uint64_t) g.ssm_conv_channels * (g.ssm_d_conv - 1);
+ }
+ 
+@@ -23,7 +24,7 @@ inline void gdn_point_at(const ModelGeometry& g, int64_t layer, SessionState& s)
+     int64_t gdn_index = 0;
+     for (int64_t l = 0; l < layer; ++l) if (!is_qsa_layer(g, l)) ++gdn_index;
+     s.gdn.state = s.gdn_state + (size_t) (gdn_index - s.gdn_ord0) * gdn_state_floats(g);
+-    s.gdn.conv_state = s.gdn.state + (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size;
++    s.gdn.conv_state = s.gdn.state + (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size / 4;
+ }
+ 
+ /// The per-token staging every QSA layer's captured H2D reads FROM.  Must run before each replay: the graphs
+diff --git a/src/models/qwen4exp/decode/session_loop.cpp b/src/models/qwen4exp/decode/session_loop.cpp
+index 517548b..46162a3 100644
+--- a/src/models/qwen4exp/decode/session_loop.cpp
++++ b/src/models/qwen4exp/decode/session_loop.cpp
+@@ -271,7 +271,7 @@ bool session_token(const WeightTable& tables, const ModelGeometry& g, int64_t po
+         // every layer start from the previous layer's recurrence, which produces a perfectly finite answer.
+         if (!is_qsa_layer(g, l)) {
+             s.gdn.state = s.gdn_state + (size_t) gdn_index * gdn_state_floats(g);
+-            s.gdn.conv_state = s.gdn.state + (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size;
++            s.gdn.conv_state = s.gdn.state + (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size / 4;
+             ++gdn_index;
+         }
+ 
+diff --git a/src/models/qwen4exp/decode/verify/batch_capture.cpp b/src/models/qwen4exp/decode/verify/batch_capture.cpp
+index 6f2a15c..613f63f 100644
+--- a/src/models/qwen4exp/decode/verify/batch_capture.cpp
++++ b/src/models/qwen4exp/decode/verify/batch_capture.cpp
+@@ -158,7 +158,7 @@ bool Verifier::capture_commit_gdn_batch(int R, std::string& err) {
+     using namespace basalt::kernels;
+     const ModelGeometry& g = *g_;
+     const int64_t C = g.ssm_conv_channels, HV = g.ssm_v_heads, MT = max_t_;
+-    const uint64_t gdn_floats = (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size +
++    const uint64_t gdn_floats = (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size / 4 +
+                                 (uint64_t) g.ssm_conv_channels * (g.ssm_d_conv - 1);
+     if (cudaStreamBeginCapture(cs_, cudaStreamCaptureModeThreadLocal) != cudaSuccess) {
+         err = "verify: begin batch GDN commit capture failed";
+diff --git a/src/models/qwen4exp/decode/verify/batch_execution.cpp b/src/models/qwen4exp/decode/verify/batch_execution.cpp
+index 04ab984..dce5ed9 100644
+--- a/src/models/qwen4exp/decode/verify/batch_execution.cpp
++++ b/src/models/qwen4exp/decode/verify/batch_execution.cpp
+@@ -84,7 +84,7 @@ bool Verifier::stage_batch(const int* slots, const int* lens, int S, const int32
+     const Clock::time_point t0 = Clock::now();
+     const QsaShapes s = shapes_of(g);
+     const int64_t CB = 2 + max_t_;
+-    const uint64_t gdn_floats = (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size +
++    const uint64_t gdn_floats = (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size / 4 +
+                                 (uint64_t) g.ssm_conv_channels * (g.ssm_d_conv - 1);
+     const bool do_ple = ss_->ple.ready() && ple_stage() && tp_rank_ != 1;
+     uint32_t ple_rows[kVerifyMaxT * PLE_N_HEADS];   // (not `rows`: that is the slots of the window's rows)
+diff --git a/src/models/qwen4exp/decode/verify/commit.cpp b/src/models/qwen4exp/decode/verify/commit.cpp
+index 5f8662d..5a36307 100644
+--- a/src/models/qwen4exp/decode/verify/commit.cpp
++++ b/src/models/qwen4exp/decode/verify/commit.cpp
+@@ -29,7 +29,7 @@ basalt::kernels::GdnCommitLayers Verifier::commit_gdn_layer(int64_t gdn_index) c
+     const ModelGeometry& g = *g_;
+     const SessionState& ss = *ss_;
+     const int64_t C = g.ssm_conv_channels, HV = g.ssm_v_heads, MT = max_t_;
+-    const uint64_t gdn_floats = (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size +
++    const uint64_t gdn_floats = (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size / 4 +
+                                 (uint64_t) g.ssm_conv_channels * (g.ssm_d_conv - 1);
+     GdnCommitLayers ga;
+     ga.state = ss.gdn_state + (size_t) (gdn_index - ss.gdn_ord0) * gdn_floats;
+diff --git a/src/models/qwen4exp/decode/verify/execution.cpp b/src/models/qwen4exp/decode/verify/execution.cpp
+index 17e568c..9fba24c 100644
+--- a/src/models/qwen4exp/decode/verify/execution.cpp
++++ b/src/models/qwen4exp/decode/verify/execution.cpp
+@@ -265,9 +265,12 @@ bool Verifier::run_begin(int T, const int32_t* tokens, int64_t pos0, std::string
+     DecodeGaps& gm = decode_gaps();
+     gm.mark(11);
+     const Clock::time_point t0 = Clock::now();
++    static uint64_t re_n = 0; static double re_stage = 0, re_ple = 0, re_dm = 0, re_hs = 0;
++    const Clock::time_point re_t0 = Clock::now();
+     decode_events().record(DecodeEvents::kRunEntry, cs_, 1);
+     if (!staged_) stage_inputs(T, tokens, pos0);
+     staged_ = false;
++    const Clock::time_point re_t1 = Clock::now();
+     progress_at("verify window: staging work at position", pos0);
+     const bool ple_on = ss.ple.ready() && ple_stage();
+     static const bool ple_check = basalt::core::exp_flag("ple_dev", 0) == 2;   // both gathers, compared at the end
+@@ -293,9 +296,20 @@ bool Verifier::run_begin(int T, const int32_t* tokens, int64_t pos0, std::string
+     gs_split_ = tail && gs_mixl_ != nullptr;
+     if (gs_split_ && !gs_live_ && !gs_move(true, err)) return false;
+     if (!gs_split_ && gs_live_ && !gs_move(false, err)) return false;   // the state comes back to this card
++    const Clock::time_point re_t2 = Clock::now();
+     if (tail) {   // this window's residency, then the peer window ahead of CUDA0's
+         if (!dm_begin(err, &gm)) return false;
+     }
++    const Clock::time_point re_t3 = Clock::now();
++    if (prof_on_) {
++        re_stage += ms_since(re_t0) - ms_since(re_t1);
++        re_ple += ms_since(re_t1) - ms_since(re_t2);
++        re_dm += ms_since(re_t2) - ms_since(re_t3);
++        if (++re_n % 64 == 0) {
++            std::fprintf(stderr, "basalt run_entry breakdown (%llu wins): stage=%.3f ple=%.3f dm_begin=%.3f ms/win\n",
++                         (unsigned long long) re_n, re_stage / re_n, re_ple / re_n, re_dm / re_n);
++        }
++    }
+     ms_host += ms_since(t0);
+     if (prof_on_) {
+         DecodeGaps& dg = decode_gaps();
+diff --git a/src/models/qwen4exp/decode/verify/expert_resources.cpp b/src/models/qwen4exp/decode/verify/expert_resources.cpp
+index 49c692d..19a0df4 100644
+--- a/src/models/qwen4exp/decode/verify/expert_resources.cpp
++++ b/src/models/qwen4exp/decode/verify/expert_resources.cpp
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ #include "basalt/kernels/moe_ffn.hpp"
+ #include "basalt/core/device_copy.hpp"
+ #include "common.hpp"
+@@ -133,7 +134,11 @@ bool Verifier::dm_init(std::string& err) {
+         cudaGetLastError();
+         d->landed_pin = nullptr;
+     }
+-    d->vram = -1;
++    {
++        const char* ev = std::getenv("BASALT_DM_VRAM");
++        d->vram = ev ? std::atoi(ev) : -1;
++        basalt::log::info("basalt dm", "BASALT_DM_VRAM -> d->vram=%d", d->vram);
++    }
+     if (ok && hits_.slot_off != nullptr && hits_.n_slots > 0)
+         ok = cudaMalloc((void**) &d->slot_off, (size_t) hits_.n_slots * 8) == cudaSuccess &&
+              basalt::core::device_copy(d->slot_off, hits_.slot_off, (size_t) hits_.n_slots * 8, cudaMemcpyHostToDevice) == cudaSuccess;
+diff --git a/src/models/qwen4exp/decode/verify/lifecycle.cpp b/src/models/qwen4exp/decode/verify/lifecycle.cpp
+index b9e984f..4b662ad 100644
+--- a/src/models/qwen4exp/decode/verify/lifecycle.cpp
++++ b/src/models/qwen4exp/decode/verify/lifecycle.cpp
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ #include "basalt/core/device_copy.hpp"
+ #include "common.hpp"
+ #include "basalt/models/qwen4exp/shape.hpp"
+@@ -535,6 +536,18 @@ bool Verifier::init(const WeightTable& wt, const ModelGeometry& g, SessionState&
+         int sms = 0, l2 = 0;
+         cudaDeviceGetAttribute(&sms, cudaDevAttrMultiProcessorCount, device_ >= 0 ? device_ : 0);
+         cudaDeviceGetAttribute(&l2, cudaDevAttrL2CacheSize, device_ >= 0 ? device_ : 0);
++        {
++            const char* lp_env = std::getenv("BASALT_L2_PERSIST_MB");
++            const int lp_mb = lp_env ? std::atoi(lp_env) : 0;
++            if (lp_mb > 0) {
++                int max_p = 0;
++                cudaDeviceGetAttribute(&max_p, cudaDevAttrMaxPersistingL2CacheSize, device_ >= 0 ? device_ : 0);
++                const size_t want = std::min<size_t>((size_t) lp_mb << 20, (size_t) max_p);
++                const cudaError_t le = want > 0 ? cudaDeviceSetLimit(cudaLimitPersistingL2CacheSize, want) : cudaSuccess;
++                basalt::log::info("basalt l2", "L2=%d MiB max_persist=%d MiB set=%zu MiB rc=%d",
++                                  l2 >> 20, max_p >> 20, want >> 20, (int) le);
++            }
++        }
+         read_ahead_bytes_ = (uint64_t) l2 / 8 * 7;
+         // Leave SMs free for cm_ (indexer/PLE commit + gdn_commit_layers_dyn): both gdn_commit_finish_kernel and
+         // gdn_commit_layers_dyn_kernel use 168 regs x 256 threads (43,008 / 65,536 regs per SM = 1 block/SM), so
+diff --git a/src/models/qwen4exp/decode/verify/record.hpp b/src/models/qwen4exp/decode/verify/record.hpp
+index 6ab5205..ad63607 100644
+--- a/src/models/qwen4exp/decode/verify/record.hpp
++++ b/src/models/qwen4exp/decode/verify/record.hpp
+@@ -53,7 +53,7 @@ struct Verifier::WindowRecorder {
+     const int64_t IQ = g.idx_q_heads, ID = g.idx_key_dim, NE = g.n_expert, MT = v_.max_t_;
+     const kernels::QsaShapes s = verify_detail::shapes_of(g);
+     const kernels::GrShapes gs{g.n_embd, g.hc, g.hc_lr};
+-    const uint64_t gdn_floats = (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size +
++    const uint64_t gdn_floats = (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size / 4 +
+                                 (uint64_t) g.ssm_conv_channels * (g.ssm_d_conv - 1);
+     const int64_t HS = (int64_t) kernels::NG_HIST * kernels::ple_hc_dim();
+     const int64_t TS = (s.idx_block - 1) * ID;
+diff --git a/src/models/qwen4exp/decode/verify/record_gdn.cpp b/src/models/qwen4exp/decode/verify/record_gdn.cpp
+index f2a6425..d527652 100644
+--- a/src/models/qwen4exp/decode/verify/record_gdn.cpp
++++ b/src/models/qwen4exp/decode/verify/record_gdn.cpp
+@@ -31,7 +31,7 @@ bool Verifier::WindowRecorder::gdn(int64_t l, const LayerView& v, bool read_q8,
+         return false;
+     const int64_t gi = gdn_idx[(size_t) cur_step];
+     float* state = ss.gdn_state + (size_t) (gi - ss.gdn_ord0) * gdn_floats;
+-    float* conv = state + (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size;
++    float* conv = state + (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size / 4;
+     float* qkv = v_.qkv_L_ + (size_t) gi * MT * C;
+     float* hb = v_.h_L_ + (size_t) gi * MT * C;
+     float* gate = v_.gate_L_ + (size_t) gi * MT * HV;
+@@ -232,7 +232,7 @@ bool Verifier::WindowRecorder::gdn(int64_t l, const LayerView& v, bool read_q8,
+     }
+     }
+     if (v_.batch_rec_) {   // each row from its segment's conv history, the slots read from the table
+-        gdn_conv_l2_seg(v_.segb_, (size_t) gi * gdn_floats + (size_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size,
++        gdn_conv_l2_seg(v_.segb_, (size_t) gi * gdn_floats + (size_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size / 4,
+                         qkv, (const float*) wc->data, hb, (int) C, (int) (2 * HK), EPS, n, cs);
+     } else
+     gdn_conv_l2_multi(conv, qkv, (const float*) wc->data, hb, (int) C, (int) (2 * HK), EPS, n, cs, 0);
+diff --git a/src/models/qwen4exp/kernels/mid_chain.cu b/src/models/qwen4exp/kernels/mid_chain.cu
+index 87f792c..3a2e730 100644
+--- a/src/models/qwen4exp/kernels/mid_chain.cu
++++ b/src/models/qwen4exp/kernels/mid_chain.cu
+@@ -315,7 +315,7 @@ __global__ void __launch_bounds__(CT, 1) k_mid(const __grid_constant__ MP p) {
+         const int cq = qh * S + ltid, ck = qk + qh * S + ltid, cv = 2 * qk + head * S + col;
+         float wq[4], wk[4], wv[4], hq[3], hk[3], hv[3];
+         {
+-            const float* hist = a.state + (size_t) S * a.h_v * S;
++            const float* hist = a.state + (size_t) S * a.h_v * S / 4;
+ #pragma unroll
+             for (int j = 0; j < 4; ++j) { wq[j] = __ldg(a.conv_w + cq * 4 + j); wk[j] = __ldg(a.conv_w + ck * 4 + j); wv[j] = __ldg(a.conv_w + cv * 4 + j); }
+ #pragma unroll
+@@ -608,7 +608,7 @@ __global__ void __launch_bounds__(CT, 1) k_mid(const __grid_constant__ MP p) {
+         if (wi >= 0 && wi < nw && wi * CT < P.ra.C) {
+             if (tid == 0) spin_ge(&c[C_REC], R_HV);
+             cbar();
+-            float* hist = const_cast<float*>(P.ra.state) + (size_t) S * P.ra.h_v * S;
++            float* hist = const_cast<float*>(P.ra.state) + (size_t) S * P.ra.h_v * S / 4;
+             for (int ch = wi * CT + tid; ch < P.ra.C; ch += nw * CT) {
+                 const float h1 = hist[ch * 3 + 1], h2 = hist[ch * 3 + 2];
+                 hist[ch * 3] = h1;
+diff --git a/src/models/qwen4exp/kernels/verify_kernels_gdn.cuh b/src/models/qwen4exp/kernels/verify_kernels_gdn.cuh
+index f7ef04e..1863856 100644
+--- a/src/models/qwen4exp/kernels/verify_kernels_gdn.cuh
++++ b/src/models/qwen4exp/kernels/verify_kernels_gdn.cuh
+@@ -196,10 +196,10 @@ __device__ __forceinline__ void gdn_step_commit_block(float* __restrict__ state,
+     const int qh = head % h_k;
+     const int qk = S * h_k;
+     float s[RPG];
+-    float* base = state + ((size_t) (rg * RPG) * h_v + head) * S + col;
++    __nv_fp8_e4m3* base = reinterpret_cast<__nv_fp8_e4m3*>(state) + ((size_t) (rg * RPG) * h_v + head) * S + col;
+     const size_t row_stride = (size_t) h_v * S;
+ #pragma unroll
+-    for (int r = 0; r < RPG; ++r) s[r] = base[r * row_stride];
++    for (int r = 0; r < RPG; ++r) s[r] = float(base[r * row_stride]);
+     for (int t = 0; t < n; ++t) {
+         const float* ht = hbuf + (size_t) t * C;
+         __syncthreads();
+@@ -217,7 +217,7 @@ __device__ __forceinline__ void gdn_step_commit_block(float* __restrict__ state,
+         for (int r = 0; r < RPG; ++r) s[r] = fmaf(g, s[r], sk[rg * RPG + r] * delta);
+     }
+ #pragma unroll
+-    for (int r = 0; r < RPG; ++r) base[r * row_stride] = s[r];
++    for (int r = 0; r < RPG; ++r) base[r * row_stride] = __nv_fp8_e4m3(s[r]);
+ }
+ 
+ __global__ void __launch_bounds__(32 * RG) gdn_step_commit_kernel(float* __restrict__ state,
+@@ -319,7 +319,7 @@ __device__ __forceinline__ void commit_drain(const GdnCommitLayers& a, int n, in
+             commit_pre_run(a, per_layer, n, i, cur);
+         } else if (i % per_layer >= per_state && !in_place_item(a, i, per_layer)) {
+             const int l = i / per_layer, j = i - l * per_layer;
+-            gdn_conv_commit_n(a.state + (size_t) l * a.state_stride + (size_t) S * a.h_v * S,
++            gdn_conv_commit_n(a.state + (size_t) l * a.state_stride + (size_t) S * a.h_v * S / 4,
+                               a.qkv + (size_t) l * a.h_stride, a.C, n,
+                               (j - per_state) * 32 * RG + threadIdx.y * 32 + threadIdx.x);
+         }
+@@ -435,7 +435,7 @@ __global__ void __launch_bounds__(32 * RG) gdn_commit_lazy_kernel(GdnCommitLayer
+             commit_pre_load(a, per_layer, n, i, p);
+             commit_pre_run(a, per_layer, n, i, p);
+         } else {
+-            gdn_conv_commit_n(a.state + (size_t) l * a.state_stride + (size_t) S * a.h_v * S,
++            gdn_conv_commit_n(a.state + (size_t) l * a.state_stride + (size_t) S * a.h_v * S / 4,
+                               a.qkv + (size_t) l * a.h_stride, a.C, n,
+                               (j - per_state) * 32 * RG + threadIdx.y * 32 + threadIdx.x);
+         }
+@@ -579,7 +579,7 @@ __global__ void __launch_bounds__(32 * RG) gdn_commit_layers_seg_kernel(GdnCommi
+             commit_pre_run(cur.a, per_layer, cur.n, cur.i, cur.p);
+         } else {
+             const int l = cur.i / per_layer, j = cur.i - l * per_layer;
+-            gdn_conv_commit_n(cur.a.state + (size_t) l * cur.a.state_stride + (size_t) S * cur.a.h_v * S,
++            gdn_conv_commit_n(cur.a.state + (size_t) l * cur.a.state_stride + (size_t) S * cur.a.h_v * S / 2,
+                               cur.a.qkv + (size_t) l * cur.a.h_stride, cur.a.C, cur.n,
+                               (j - per_state) * 32 * RG + threadIdx.y * 32 + threadIdx.x);
+         }
+@@ -605,10 +605,10 @@ __device__ __forceinline__ void gdn_step_norm_body(float* __restrict__ state, co
+     const int qk = S * h_k;             // q at [0, qk), k at [qk, 2qk), v at [2qk, ...)
+     const int value_dim = S * h_v;
+     float s[RPG];
+-    float* base = state + ((size_t) (rg * RPG) * h_v + head) * S + col;
++    __nv_fp8_e4m3* base = reinterpret_cast<__nv_fp8_e4m3*>(state) + ((size_t) (rg * RPG) * h_v + head) * S + col;
+     const size_t row_stride = (size_t) h_v * S;
+ #pragma unroll
+-    for (int r = 0; r < RPG; ++r) s[r] = base[r * row_stride];
++    for (int r = 0; r < RPG; ++r) s[r] = float(base[r * row_stride]);
+     for (int t = 0; t < n; ++t) {
+         const float* ht = hbuf + (size_t) t * C;
+         const bool need_out = (t >= t_out_begin);
+@@ -657,7 +657,7 @@ __device__ __forceinline__ void gdn_step_norm_body(float* __restrict__ state, co
+     }
+     if (write && n > 0) {
+ #pragma unroll
+-        for (int r = 0; r < RPG; ++r) base[r * row_stride] = s[r];
++        for (int r = 0; r < RPG; ++r) base[r * row_stride] = __nv_fp8_e4m3(s[r]);
+     }
+ }
+ 
+diff --git a/src/models/qwen4exp/prefill/gdn.cpp b/src/models/qwen4exp/prefill/gdn.cpp
+index 1eeaa69..b00f627 100644
+--- a/src/models/qwen4exp/prefill/gdn.cpp
++++ b/src/models/qwen4exp/prefill/gdn.cpp
+@@ -17,7 +17,7 @@ bool Prefill::Run::Chunk::gdn(const core::LayerView& v) {
+                           *wsa = need(v, "ssm_a", err);
+     if (!wqkv || !wg || !wo || !wa || !wb || !wc || !wnm || !wdt || !wsa) return false;
+     float* state = ss.gdn_state + (size_t) (gdn_index - ss.gdn_ord0) * gdn_floats;
+-    float* conv = state + (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size;
++    float* conv = state + (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size / 4;
+     // qkv and z leave the product as BF16 rows (the int8 tensor cores' or, for native Q6_K blocks, the FP16 product's)
+     if (!dense_proj(m.gemm, g.native_dense, v, m.mixed_h, T, {{"attn_qkv.weight", wqkv, m.qkv}, {"attn_gate.weight", wg, m.z}},
+                     err, i8::Epilogue::StoreBF16, m.mixed_bf))
+diff --git a/src/models/qwen4exp/prefill/run.hpp b/src/models/qwen4exp/prefill/run.hpp
+index 7df0c79..6386f66 100644
+--- a/src/models/qwen4exp/prefill/run.hpp
++++ b/src/models/qwen4exp/prefill/run.hpp
+@@ -51,7 +51,7 @@ struct Prefill::Run {
+     // the card the ring's other-card copies come from (--peer-exclusive's peer, or set_ring_remote's card)
+     const int remote_device = m.ring_peer ? m.ring_peer->device() : m.remote_dev;
+     basalt::kernels::QsaShapes s = basalt::kernels::qsa_real_shapes();
+-    const uint64_t gdn_floats = (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size +
++    const uint64_t gdn_floats = (uint64_t) g.ssm_state_size * g.ssm_v_heads * g.ssm_state_size / 4 +
+                                 (uint64_t) g.ssm_conv_channels * (g.ssm_d_conv - 1);
+     int32_t prev[2] = {ss.ple_prev[0], ss.ple_prev[1]};
+     // the first stage embeds the tokens; a later one reads the previous stage's rows (handed on, or in its own buffers)
+diff --git a/src/models/qwen4exp/serve/solo.cpp b/src/models/qwen4exp/serve/solo.cpp
+index 6796d19..fe0a67b 100644
+--- a/src/models/qwen4exp/serve/solo.cpp
++++ b/src/models/qwen4exp/serve/solo.cpp
+@@ -232,7 +232,12 @@ Result Engine::solo_window(const Session& slot, const basalt::model::DecodeReque
+     // entries (kPromoteMargin), and a saved routing profile also counts every row.
+     if (r.n_tokens == ver.series_rows() && !peer.valid() && heat.empty())
+         drive.d.usage_weight = (float) ver.solo_max_t() / (float) r.n_tokens;
++    static const bool acc_only = basalt::core::exp_flag("adapt_accepted_only", 1) != 0;
++    drive.d.defer_usage = acc_only && !drive.d.usage.empty() && r.n_tokens > 1 && r.drawn_drafts;
++    drive.d.route_toks = 0; drive.d.route_layers = 0; drive.d.route_k = 0;
++    drive.d.route_weight = drive.d.usage_weight;
+     const bool ran = ver.run(r.n_tokens, r.tokens, r.pos, win_pool_fn, win_pool_user, solo_out, e);
++    drive.d.defer_usage = false;
+     drive.d.usage_weight = 1.0f;
+     ver.set_taps_hook(nullptr);
+     if (!ran || drive.d.failed) {
+@@ -259,6 +264,22 @@ Result Engine::solo_window(const Session& slot, const basalt::model::DecodeReque
+ Result Engine::solo_kept(int keep) {
+     std::string e;
+     solo_kept_ = keep;
++    if (drive.d.route_toks > 0 && !drive.d.usage.empty()) {
++        const int32_t tk = drive.d.route_toks, kk = drive.d.route_k, acc = std::clamp(keep, 0, tk);
++        const float w = drive.d.route_weight;
++        for (int32_t l = 0; l < drive.d.route_layers; ++l) {
++            const size_t uoff = (size_t) l * (size_t) drive.d.n_expert;
++            const size_t roff = (size_t) l * (size_t) tk * (size_t) kk;
++            for (int32_t ti = 0; ti < acc; ++ti) {
++                for (int32_t ki = 0; ki < kk; ++ki) {
++                    const int32_t ex = drive.d.route_ids[roff + (size_t) ti * (size_t) kk + (size_t) ki];
++                    if (ex >= 0 && ex < drive.d.n_expert) drive.d.usage[uoff + (size_t) ex] += w;
++                }
++            }
++        }
++        drive.d.route_toks = 0;
++        drive.d.route_layers = 0;
++    }
+     if (solo_T_ > 1 && solo_own_) solo_cum_.observe(solo_conf_, solo_T_ - 1, keep - 1);
+     if (solo_rule_on_) solo_rule_.observe(solo_own_ ? solo_T_ - 1 : 0, solo_own_ ? keep - 1 : 0);
+     if (solo_rule_on_ && solo_rule_.use_top1 && solo_T_ == 1) {   // a window without drafts: the target's confidence
+diff --git a/src/models/qwen4exp/serve/tier_rank.hpp b/src/models/qwen4exp/serve/tier_rank.hpp
+index d7e1d7d..2c488c7 100644
+--- a/src/models/qwen4exp/serve/tier_rank.hpp
++++ b/src/models/qwen4exp/serve/tier_rank.hpp
+@@ -7,6 +7,7 @@
+ #include <span>
+ #include <tuple>
+ #include <utility>
++#include <cstdlib>
+ #include <vector>
+ 
+ namespace basalt::models::qwen4exp::serve {
+@@ -61,8 +62,16 @@ class SwapRanker {
+ public:
+     // The cap covers the base share; saturation counts main pairs, not the once fill.
+     bool across(const SwapRankInput& input, size_t base, size_t cap, size_t saturation, std::vector<Swap>& swaps) {
++        static const float adapt_margin = []() {
++            const char* s = std::getenv("BASALT_ADAPT_MARGIN");
++            return s ? std::max(1.5f, (float) std::atof(s)) : 1.5f;
++        }();
++        static const bool no_once = []() {
++            const char* s = std::getenv("BASALT_ADAPT_NO_ONCE");
++            return s && std::atoi(s) != 0;
++        }();
+         constexpr float once_bar = 1.0f;
+-        constexpr size_t once_cap = 16;
++        const size_t once_cap = no_once ? 0u : 16u;
+         swaps.clear();
+         swaps.reserve(std::min(std::max(base, cap), input.usage.size() / 2));
+         cand_.clear();
+@@ -78,7 +87,7 @@ public:
+                 if (input.reserved(i)) continue;
+                 const float u = input.usage[i];
+                 if (input.res[i] >= 0) vict_.push_back({u, input.profile[i], l, e});
+-                else if (u >= 1.5f)
++                else if (u >= adapt_margin)
+                     cand_.push_back({input.on_peer(i) ? u - kPromoteMargin : u, input.profile[i], l, e});
+                 else if (u >= once_bar && !input.on_peer(i)) once_.push_back({u, input.profile[i], l, e});
+             }
+@@ -93,7 +102,7 @@ public:
+         for (; ranked < pairs; ++ranked) {
+             const Entry& c = cand_[ranked];
+             const Entry& v = vict_[ranked];
+-            if (c.usage < v.usage + 1.5f) break;
++            if (c.usage < v.usage + adapt_margin) break;
+             if (ranked < cap) swaps.push_back({c.usage - v.usage, c.layer, c.expert, v.expert, v.layer});
+         }
+         if (swaps.size() < base) {
