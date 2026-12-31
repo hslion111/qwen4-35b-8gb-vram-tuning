@@ -1,0 +1,39 @@
+{
+  "tag": "p3_knc8_unprof",
+  "profile": false,
+  "p50_tps": 182.93,
+  "peak_tps": 183.64,
+  "spread_pct": 0.7,
+  "steady_decode_tps_p50": 362,
+  "ttft_p50_s": 19.517,
+  "runs": [
+    [
+      183.64,
+      8192,
+      44.61,
+      19.517
+    ],
+    [
+      182.36,
+      8192,
+      44.92,
+      19.431
+    ],
+    [
+      182.93,
+      8192,
+      44.78,
+      19.638
+    ]
+  ],
+  "vram_peak_mib": 7275,
+  "min_free_mib": 682,
+  "spill_pct": 0.0,
+  "err1450": false,
+  "stages": [],
+  "timings": [],
+  "hits": [
+    "12-30 21:01:03 basalt serve: decode expert cache hit rate: 100.0% (1309440 hits / 1309440 lookups)",
+    "12-30 21:01:03 basalt serve: decode expert cache hit rate: 100.0% (1309440 hits / 1309440 lookups)"
+  ]
+}

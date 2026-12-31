@@ -1,0 +1,49 @@
+{
+  "json": {
+    "pn": 13771,
+    "pred_n": 512,
+    "pred_ms": 2953.4,
+    "dec": 173.4,
+    "pp": 2396.1,
+    "ttft_s": 5.747,
+    "draft_n": 508,
+    "draft_acc": 414,
+    "avg_acc": 4.224,
+    "ms_per_win": 30.137,
+    "finish": "length"
+  },
+  "qa": {
+    "pn": 13741,
+    "pred_n": 57,
+    "pred_ms": 369.8,
+    "dec": 154.1,
+    "pp": 2174.4,
+    "ttft_s": 6.319,
+    "draft_n": 73,
+    "draft_acc": 44,
+    "avg_acc": 3.385,
+    "ms_per_win": 28.446,
+    "finish": "stop",
+    "ok1": true,
+    "ok2": true,
+    "recall_pct": 100.0
+  },
+  "tel": {
+    "vram_peak": 7434,
+    "min_free": 523,
+    "pl_min_w": 105.0,
+    "pw_p95_w": 88.72,
+    "gr_max_mhz": 2775,
+    "mem_max_mhz": 8575,
+    "samples": 196,
+    "err1450": false
+  },
+  "caps": [
+    "12-31 19:04:05 basalt generate: elastic KV: 4096 cells backed per session, the other 0.09 GiB of KV are the expert cache's last 105 slots until a request needs them",
+    "12-31 19:04:15 basalt serve: elastic KV: 14196 cells backed (+78 MiB), the expert cache 5022 -> 4407 slots, in 104.7 ms",
+    "12-31 19:04:22 basalt serve: elastic KV: 16384 cells backed (+20 MiB), the expert cache 4407 -> 3302 slots, in 10.9 ms",
+    "12-31 19:04:23 basalt serve: elastic KV: 16384 -> 14196 cells backed, the expert cache 3302 -> 3302 slots, in 0.7 ms"
+  ],
+  "hits_last": "12-31 19:04:30 basalt serve: decode expert cache hit rate: 72.6% (20220 hits / 27840 lookups)",
+  "init_slots": "12-31 19:04:05 basalt generate: expert cache 5076 slots, 4.61 GiB of VRAM; policy is PROFILE, ranked by routing frequency, no eviction."
+}

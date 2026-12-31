@@ -1,0 +1,72 @@
+[
+  {
+    "arm": "t1_c20_ec4400",
+    "conc": 20,
+    "ec": 4400,
+    "agg_p50": 183.19,
+    "peak": 183.55,
+    "spread_pct": 0.31,
+    "ttft_p50_s": 1.095,
+    "vram_peak_mib": 7475,
+    "min_free_mib": 482,
+    "hit_rate_p50": 100.0,
+    "spill_pct": 0.0,
+    "err1450": false,
+    "tier_line": "12-30 18:31:23 basalt generate: experts live in VRAM 4.1 GiB (44%), peer GPU 0.0 GiB (0%), RAM 5.3 GiB (56%), file (SSD) 0.0 GiB (0%); 9.4 GiB in all",
+    "runs": [
+      [
+        183.19,
+        10240,
+        55.9,
+        1.102
+      ],
+      [
+        182.99,
+        10240,
+        55.96,
+        1.095
+      ],
+      [
+        183.55,
+        10240,
+        55.79,
+        1.095
+      ]
+    ]
+  },
+  {
+    "arm": "t1_c24_ec4200",
+    "conc": 24,
+    "ec": 4200,
+    "agg_p50": 191.25,
+    "peak": 191.41,
+    "spread_pct": 0.09,
+    "ttft_p50_s": 1.108,
+    "vram_peak_mib": 7506,
+    "min_free_mib": 451,
+    "hit_rate_p50": 100.0,
+    "spill_pct": 0.0,
+    "err1450": false,
+    "tier_line": "12-30 18:37:51 basalt generate: experts live in VRAM 3.9 GiB (42%), peer GPU 0.0 GiB (0%), RAM 5.5 GiB (58%), file (SSD) 0.0 GiB (0%); 9.4 GiB in all",
+    "runs": [
+      [
+        191.25,
+        12288,
+        64.25,
+        1.112
+      ],
+      [
+        191.23,
+        12288,
+        64.26,
+        1.108
+      ],
+      [
+        191.41,
+        12288,
+        64.2,
+        1.107
+      ]
+    ]
+  }
+]

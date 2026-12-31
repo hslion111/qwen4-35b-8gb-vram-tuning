@@ -1,0 +1,77 @@
+{
+  "tag": "p1_ec5050",
+  "ec_asked": 5050,
+  "p50": 155.5,
+  "peak": 157.4,
+  "spread_pct": 14.02,
+  "acc_p50": 1.926,
+  "http_ovh_p50_ms": 110.2,
+  "vram_peak": 7126,
+  "min_free": 831,
+  "clocks": [
+    [
+      "P0",
+      "2745",
+      "8575",
+      "91.87"
+    ],
+    [
+      "P0",
+      "2745",
+      "8575",
+      "84.85"
+    ],
+    [
+      "P0",
+      "2745",
+      "8575",
+      "90.46"
+    ],
+    [
+      "P0",
+      "2745",
+      "8575",
+      "91.18"
+    ],
+    [
+      "P0",
+      "2760",
+      "8575",
+      "25.34"
+    ]
+  ],
+  "err1450": false,
+  "cap_log": "12-31 11:01:54 basalt serve: elastic KV: 3544 cells backed (+2 MiB), the expert cache 4997 -> 4603 slots, in 22.2 ms",
+  "hit_log": "12-31 11:02:09 basalt serve: decode expert cache hit rate: 88.0% (80217 hits / 91200 lookups)",
+  "timing": "12-31 11:02:09 basalt decode timing: 67 windows, slot 0, avg T 4.22, 3.81 tokens/window, 20.99 ms/window: shared verify 19.32",
+  "stage": "12-31 11:02:09 basalt batch GPU stages (ms/window): GDN layers: hc-read0 1.49 q8+qkv/q-idx gemv 1.85 conv 0.57 ab 0.02 z 0.02 rec 0.10 out-proj 0.89 hc-read1+router 1.78 shared+quant 0.68 waitA 0.02 VRAM hits 4.73 waitB 0.02 PCIe grp 0.02 waitCPU 0.50 copy+combine 0.23 (gap) 0.02 head 1.59 | QSA layers: hc-read0 0.42 q8+kv-idx 0.72 k/v+norm-rope 0.01 kv+idx append 0.01 q+q-idx 0.07 scores+topk 0.01 kv-resolve 0.01 attention 0.16 gate 0.01 out-proj 0.30 hc-read1+router 0.60 shared+quant 0.22 waitA 0.01 VRAM hits 1.60 waitB 0.01 PCIe grp 0.01 waitCPU 0.12 copy+combine 0.07 (gap) 0.01 | total 18.86 ms/window over 68 windows | graph launch 0.091 ms/window | GPU idle verify->draft 0.229, draft GPU 1.515, idle draft->verify 0.487 ms | host ms/window: peer/copy sync 0.007 profile read 0.082 host sample 0.000 run tail 0.000 commit 0.041 emit 0.000 draft stage 0.029 draft launch 0.024 draft wait 1.313 draft sync 0.000 draft prof read 0.062 run entry 0.188 stage+ple 0.005 dm_sync 0.002 peer launch 0.000 graph launch 0.102 adapt join 0.000 observe 0.000 apply_pending 0.000 window/penalty 0.000 adapt thread 0.000 commit GPU 0.347 commit>draft 0.304 verify>commit 1.561 | graph start->layer0 0.010 ms",
+  "runs": [
+    {
+      "client_decode_tps": 157.4,
+      "pred_n": 512,
+      "pred_ms": 3252.3,
+      "prompt_ms": 251.4,
+      "wall_s": 3.55,
+      "avg_acc": 2.261,
+      "http_overhead_ms": 41.4
+    },
+    {
+      "client_decode_tps": 155.5,
+      "pred_n": 512,
+      "pred_ms": 3190.5,
+      "prompt_ms": 252.7,
+      "wall_s": 3.55,
+      "avg_acc": 1.926,
+      "http_overhead_ms": 110.2
+    },
+    {
+      "client_decode_tps": 135.6,
+      "pred_n": 512,
+      "pred_ms": 3657.1,
+      "prompt_ms": 254.8,
+      "wall_s": 4.02,
+      "avg_acc": 1.45,
+      "http_overhead_ms": 112.2
+    }
+  ]
+}

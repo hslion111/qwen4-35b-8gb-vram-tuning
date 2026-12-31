@@ -1,0 +1,32 @@
+{
+  "tag": "s2f_bf16_sp5_ec4800",
+  "gdn_dtype": "bf16",
+  "spec": 5,
+  "ec": 4800,
+  "workers": 14,
+  "steady_decode_p50": 132.5,
+  "peak": 137.9,
+  "spread_pct": 5.28,
+  "avg_accepted_p50": 1.236,
+  "vram_peak_mib": 7109,
+  "min_free_mib": 848,
+  "err1450": false,
+  "gdn_log": "12-31 00:43:49 basalt gdn: recurrent state S dtype=bf16 (30.0 MiB/slot)",
+  "runs": [
+    {
+      "steady_decode_tps": 132.5,
+      "avg_accepted": 1.236,
+      "pred_n": 512
+    },
+    {
+      "steady_decode_tps": 130.9,
+      "avg_accepted": 1.207,
+      "pred_n": 512
+    },
+    {
+      "steady_decode_tps": 137.9,
+      "avg_accepted": 1.415,
+      "pred_n": 512
+    }
+  ]
+}

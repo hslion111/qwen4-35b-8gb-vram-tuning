@@ -1,0 +1,191 @@
+{
+  "arm": "c2_proxy2048_t1_unprof",
+  "mode": "suite",
+  "temp": 1.0,
+  "profile": false,
+  "ec": 5200,
+  "sfx": 2,
+  "spec": 10,
+  "gdn": "bf16",
+  "items": {
+    "json": {
+      "p50_tps": 151.6,
+      "peak_tps": 161.8,
+      "min_tps": 144.5,
+      "all_tps": [
+        151.6,
+        144.5,
+        161.8
+      ],
+      "p50_ms_win": 18.913,
+      "p50_avg_acc": 1.96,
+      "runs": [
+        {
+          "pn": 4,
+          "pred_n": 512,
+          "pred_ms": 3271.9,
+          "dec": 151.6,
+          "pp": 163.9,
+          "ttft_s": 0.024,
+          "draft_n": 486,
+          "draft_acc": 339,
+          "avg_acc": 1.96,
+          "ms_per_win": 18.913,
+          "finish": "length"
+        },
+        {
+          "pn": 1,
+          "pred_n": 512,
+          "pred_ms": 3432.0,
+          "dec": 144.5,
+          "pp": 144.9,
+          "ttft_s": 0.007,
+          "draft_n": 455,
+          "draft_acc": 324,
+          "avg_acc": 1.723,
+          "ms_per_win": 18.255,
+          "finish": "length"
+        },
+        {
+          "pn": 1,
+          "pred_n": 512,
+          "pred_ms": 3164.5,
+          "dec": 161.8,
+          "pp": 149.3,
+          "ttft_s": 0.007,
+          "draft_n": 475,
+          "draft_acc": 370,
+          "avg_acc": 2.606,
+          "ms_per_win": 22.285,
+          "finish": "length"
+        }
+      ]
+    },
+    "code": {
+      "p50_tps": 155.6,
+      "peak_tps": 158.3,
+      "min_tps": 139.2,
+      "all_tps": [
+        155.6,
+        139.2,
+        158.3
+      ],
+      "p50_ms_win": 19.672,
+      "p50_avg_acc": 2.16,
+      "runs": [
+        {
+          "pn": 315,
+          "pred_n": 512,
+          "pred_ms": 3186.8,
+          "dec": 155.6,
+          "pp": 727.0,
+          "ttft_s": 0.433,
+          "draft_n": 474,
+          "draft_acc": 350,
+          "avg_acc": 2.16,
+          "ms_per_win": 19.672,
+          "finish": "length"
+        },
+        {
+          "pn": 4,
+          "pred_n": 512,
+          "pred_ms": 3563.4,
+          "dec": 139.2,
+          "pp": 168.1,
+          "ttft_s": 0.024,
+          "draft_n": 475,
+          "draft_acc": 314,
+          "avg_acc": 1.586,
+          "ms_per_win": 17.997,
+          "finish": "length"
+        },
+        {
+          "pn": 1,
+          "pred_n": 512,
+          "pred_ms": 3133.2,
+          "dec": 158.3,
+          "pp": 147.1,
+          "ttft_s": 0.007,
+          "draft_n": 473,
+          "draft_acc": 354,
+          "avg_acc": 2.241,
+          "ms_per_win": 19.83,
+          "finish": "length"
+        }
+      ]
+    },
+    "prose": {
+      "p50_tps": 109.7,
+      "peak_tps": 110.0,
+      "min_tps": 108.9,
+      "all_tps": [
+        108.9,
+        110.0,
+        109.7
+      ],
+      "p50_ms_win": 15.128,
+      "p50_avg_acc": 0.701,
+      "runs": [
+        {
+          "pn": 66,
+          "pred_n": 512,
+          "pred_ms": 4553.4,
+          "dec": 108.9,
+          "pp": 270.5,
+          "ttft_s": 0.244,
+          "draft_n": 375,
+          "draft_acc": 211,
+          "avg_acc": 0.701,
+          "ms_per_win": 15.128,
+          "finish": "length"
+        },
+        {
+          "pn": 4,
+          "pred_n": 512,
+          "pred_ms": 4507.8,
+          "dec": 110.0,
+          "pp": 155.0,
+          "ttft_s": 0.026,
+          "draft_n": 368,
+          "draft_acc": 211,
+          "avg_acc": 0.701,
+          "ms_per_win": 14.976,
+          "finish": "length"
+        },
+        {
+          "pn": 1,
+          "pred_n": 512,
+          "pred_ms": 4520.5,
+          "dec": 109.7,
+          "pp": 151.5,
+          "ttft_s": 0.007,
+          "draft_n": 396,
+          "draft_acc": 216,
+          "avg_acc": 0.73,
+          "ms_per_win": 15.272,
+          "finish": "length"
+        }
+      ]
+    }
+  },
+  "tel": {
+    "vram_peak": 7434,
+    "min_free": 523,
+    "pl_min_w": 105.0,
+    "pw_p95_w": 97.16,
+    "gr_max_mhz": 2760,
+    "mem_max_mhz": 8575,
+    "samples": 359,
+    "err1450": false
+  },
+  "metrics": {
+    "hit_line": "12-31 18:20:57 basalt serve: decode expert cache hit rate: 95.9% (107446 hits / 112000 lookups)",
+    "cap_line": "12-31 18:20:18 basalt serve: elastic KV: 3520 cells backed (+2 MiB), the expert cache 5022 -> 4745 slots, in 53.3 ms",
+    "draft_head_lines": [
+      "12-31 18:20:17 basalt mtp: draft head over 24512 tokens (32.9 MiB)",
+      "12-31 18:20:17 basalt mtp: draft head context rows: 512"
+    ],
+    "cond_failed": false
+  },
+  "engine_log": "C:\\Users\\admin\\.cache\\basalt\\b2cbe951654f766b\\engine.log"
+}

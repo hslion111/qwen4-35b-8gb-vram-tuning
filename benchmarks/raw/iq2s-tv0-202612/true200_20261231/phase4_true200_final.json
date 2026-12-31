@@ -1,0 +1,82 @@
+{
+  "p4_sfx3_sp10": {
+    "json_p50": 180.1,
+    "json_pk": 181.5,
+    "json_acc": 4.224,
+    "code_p50": 134.3,
+    "code_pk": 139.2,
+    "prose_p50": 106.9,
+    "prose_pk": 113.0,
+    "qa": {},
+    "vram": 7360,
+    "free": 597,
+    "err1450": false,
+    "hit": "12-31 11:09:42 basalt serve: decode expert cache hit rate: 91.8% (100131 hits / 109120 lookups)",
+    "timing": "12-31 11:09:42 basalt decode timing: 148 windows, slot 0, avg T 2.29, 1.72 tokens/window, 16.29 ms/window: shared verify 14.88"
+  },
+  "p4_sfx3_sp12": {
+    "json_p50": 145.0,
+    "json_pk": 149.0,
+    "json_acc": 2.241,
+    "code_p50": 125.3,
+    "code_pk": 134.9,
+    "prose_p50": 107.8,
+    "prose_pk": 107.8,
+    "qa": {
+      "strict_json": {
+        "fin": "stop",
+        "tok": 149,
+        "dec": 152.9
+      },
+      "sched_5t2m": {
+        "fin": "stop",
+        "tok": 454,
+        "dec": 155.0
+      },
+      "ttl_lru": {
+        "fin": "stop",
+        "tok": 1843,
+        "dec": 157.6
+      }
+    },
+    "vram": 7442,
+    "free": 515,
+    "err1450": false,
+    "hit": "12-31 11:11:01 basalt serve: decode expert cache hit rate: 80.8% (267107 hits / 330560 lookups)",
+    "timing": "12-31 11:11:01 basalt decode timing: 177 windows, slot 0, avg T 5.82, 4.53 tokens/window, 26.65 ms/window: shared verify 23.77"
+  },
+  "niah_128k": {
+    "recall": 100.0,
+    "n1": true,
+    "n2": true,
+    "fin": "stop",
+    "dec": 127.0,
+    "vram": 6976,
+    "free": 981,
+    "err1450": false
+  },
+  "reg_ar_fp32": {
+    "p50": 79.05,
+    "vram": 6516,
+    "free": 1441,
+    "err1450": false
+  },
+  "reg_c16_fp8": {
+    "steady_decode_p50": 362,
+    "wall_runs": [
+      [
+        184.28,
+        44.46
+      ],
+      [
+        184.4,
+        44.42
+      ]
+    ],
+    "vram": 7042,
+    "free": 915,
+    "err1450": false,
+    "spill": 0.0,
+    "hit": "12-31 11:15:00 basalt serve: decode expert cache hit rate: 100.0% (1305600 hits / 1305600 lookups)"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "arm": "r1_iq2s_df2_sp4_w14_pcie055",
+  "error": "EXIT_2: [server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe\n[server] ready    http://127.0.0.1:8080/v1  openai+anthropic  stats http://127.0.0.1:8080/\n[server] stopped\n | [server] error: model 'qwen4-probe': --config D:\\Basalt_Eval\\results\\round12_20261229\\cfg_r1_iq2s_df2_sp4_w14_pcie055.json: --pcie-frac is not an engine flag\n[server] error: no model passed its checks: --config D:\\Basalt_Eval\\results\\round12_20261229\\cfg_r1_iq2s_df2_sp4_w14_pcie055.json: --pcie-frac is not an engine flag\n",
+  "purge_status": "0x00000000"
+}

@@ -1,0 +1,47 @@
+{
+  "arm": "final_niah128k",
+  "mode": "niah",
+  "temp": 1.0,
+  "profile": false,
+  "ec": 5200,
+  "sfx": 2,
+  "spec": 10,
+  "gdn": "bf16",
+  "niah": {
+    "pn": 129809,
+    "pred_n": 58,
+    "pred_ms": 418.3,
+    "dec": 138.7,
+    "pp": 2519.9,
+    "ttft_s": 51.514,
+    "draft_n": 65,
+    "draft_acc": 43,
+    "avg_acc": 2.867,
+    "ms_per_win": 27.887,
+    "finish": "stop",
+    "text_tail": "OMEGA-ALPHA-7391, ZETA-DELTA-4826The user wants the two archive key values separated by a comma.\n\nOMEGA-ALPHA-7391, ZETA-DELTA-4826",
+    "ok1": true,
+    "ok2": true,
+    "recall_pct": 100.0
+  },
+  "tel": {
+    "vram_peak": 7442,
+    "min_free": 515,
+    "pl_min_w": 105.0,
+    "pw_p95_w": 90.44,
+    "gr_max_mhz": 2775,
+    "mem_max_mhz": 8575,
+    "samples": 443,
+    "err1450": false
+  },
+  "metrics": {
+    "hit_line": "12-31 18:29:02 basalt serve: decode expert cache hit rate: 54.8% (14192 hits / 25920 lookups)",
+    "cap_line": "12-31 18:28:10 basalt serve: elastic KV: 131064 cells backed (+220 MiB), the expert cache 4858 -> 3302 slots, in 128.3 ms",
+    "draft_head_lines": [
+      "12-31 18:28:08 basalt mtp: draft head over 24512 tokens (32.9 MiB)",
+      "12-31 18:28:08 basalt mtp: draft head context rows: 512"
+    ],
+    "cond_failed": false
+  },
+  "engine_log": "C:\\Users\\admin\\.cache\\basalt\\b2cbe951654f766b\\engine.log"
+}

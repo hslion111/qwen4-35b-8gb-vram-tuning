@@ -1,0 +1,56 @@
+{
+  "tag": "s2_mtp4_fp32_prof",
+  "gdn_dtype": "fp32",
+  "spec": 4,
+  "ec": 4800,
+  "workers": 14,
+  "adapt_swaps": 16,
+  "profile": true,
+  "steady_decode_p50": 115.75,
+  "steady_decode_peak": 120.6,
+  "spread_pct": 8.38,
+  "prefill_p50": 268.6,
+  "wall_p50": 104.9,
+  "avg_accepted_p50": 1.095,
+  "runs": [
+    {
+      "steady_decode_tps": 110.9,
+      "prefill_tps": 357.9,
+      "wall_tps": 102.98,
+      "e2e_ttft_s": 0.229,
+      "pred_n": 512,
+      "prompt_n": 82,
+      "avg_accepted": 1.04,
+      "finish": "length"
+    },
+    {
+      "steady_decode_tps": 120.6,
+      "prefill_tps": 179.3,
+      "wall_tps": 106.81,
+      "e2e_ttft_s": 0.457,
+      "pred_n": 512,
+      "prompt_n": 82,
+      "avg_accepted": 1.151,
+      "finish": "length"
+    }
+  ],
+  "vram_peak_mib": 7134,
+  "min_free_mib": 823,
+  "spill_pct": 0.0,
+  "err1450": false,
+  "gdn_log": "",
+  "cap_logs": [
+    "12-30 23:59:34 basalt generate: expert cache 4800 slots, 4.36 GiB of VRAM; policy is PROFILE, ranked by routing frequency, no eviction.",
+    "12-31 00:01:54 basalt serve: batch window graphs: +48 MiB, the expert cache 4800 -> 4787 slots, in 324.8 ms",
+    "12-31 00:02:02 basalt serve: elastic KV: 3544 cells backed (+2 MiB), the expert cache 4787 -> 4570 slots, in 5325.2 ms"
+  ],
+  "hit_log": "12-31 00:02:18 basalt serve: decode expert cache hit rate: 92.5% (100620 hits / 108800 lookups)",
+  "stages": [
+    "12-31 00:02:16 basalt batch GPU stages (ms/window): GDN layers: hc-read0 1.34 q8+qkv/q-idx gemv 1.83 conv 0.56 ab 0.02 z 0.02 rec 0.10 out-proj 0.88 hc-read1+router 1.55 shared+quant 0.64 waitA 0.02 VRAM hits 3.41 waitB 0.02 PCIe grp 0.02 waitCPU 0.46 copy+combine 0.17 (gap) 0.02 head 1.49 | QSA layers: hc-read0 0.35 q8+kv-idx 0.67 k/v+norm-rope 0.01 kv+idx append 0.01 q+q-idx 0.07 scores+topk 0.01 kv-resolve 0.01 attention 0.11 gate 0.01 out-proj 0.30 hc-read1+router 0.51 shared+quant 0.21 waitA 0.01 VRAM hits 1.13 waitB 0.01 PCIe grp 0.01 waitCPU 0.07 copy+combine 0.05 (gap) 0.01 | total 16.06 ms/window over 108 windows | graph launch 0.089 ms/window | GPU idle verify->draft 0.212, draft GPU 1.247, idle draft->verify 0.596 ms | host ms/window: peer/copy sync 0.005 profile read 0.070 host sample 0.000 run tail 0.000 commit 0.018 emit 0.000 draft stage 0.037 draft launch 0.027 draft wait 1.245 draft sync 0.000 draft prof read 0.053 run entry 0.259 stage+ple 0.001 dm_sync 0.002 peer launch 0.000 graph launch 0.097 adapt join 0.000 observe 0.000 apply_pending 0.000 window/penalty 0.000 adapt thread 0.000 commit GPU 0.480 commit>draft 0.488 verify>commit 1.506 | graph start->layer0 0.010 ms",
+    "12-31 00:02:18 basalt batch GPU stages (ms/window): GDN layers: hc-read0 1.33 q8+qkv/q-idx gemv 1.83 conv 0.57 ab 0.02 z 0.02 rec 0.10 out-proj 0.88 hc-read1+router 1.58 shared+quant 0.65 waitA 0.02 VRAM hits 3.56 waitB 0.02 PCIe grp 0.02 waitCPU 0.52 copy+combine 0.18 (gap) 0.02 head 1.49 | QSA layers: hc-read0 0.36 q8+kv-idx 0.67 k/v+norm-rope 0.01 kv+idx append 0.01 q+q-idx 0.07 scores+topk 0.01 kv-resolve 0.01 attention 0.13 gate 0.01 out-proj 0.30 hc-read1+router 0.52 shared+quant 0.21 waitA 0.01 VRAM hits 1.20 waitB 0.01 PCIe grp 0.01 waitCPU 0.05 copy+combine 0.06 (gap) 0.01 | total 16.42 ms/window over 118 windows | graph launch 0.090 ms/window | GPU idle verify->draft 0.219, draft GPU 1.300, idle draft->verify 0.594 ms | host ms/window: peer/copy sync 0.005 profile read 0.073 host sample 0.000 run tail 0.000 commit 0.016 emit 0.000 draft stage 0.038 draft launch 0.027 draft wait 1.300 draft sync 0.000 draft prof read 0.054 run entry 0.264 stage+ple 0.001 dm_sync 0.002 peer launch 0.000 graph launch 0.099 adapt join 0.000 observe 0.000 apply_pending 0.000 window/penalty 0.000 adapt thread 0.000 commit GPU 0.478 commit>draft 0.488 verify>commit 1.519 | graph start->layer0 0.010 ms"
+  ],
+  "timings": [
+    "12-31 00:02:16 basalt decode timing: 1 windows, avg T 1.00, 1.00 tokens/window, 12.91 ms/window: verify 12.88, commit/emit 0.02, draft 0.00",
+    "12-31 00:02:18 basalt decode timing: 117 windows, slot 0, avg T 2.89, 2.18 tokens/window, 18.56 ms/window: shared verify 16.85"
+  ]
+}

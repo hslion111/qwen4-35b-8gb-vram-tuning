@@ -1,0 +1,18 @@
+{
+  "arm": "p2_st_direct_df2_sp4_128k_niah",
+  "prompt_tokens": 128006,
+  "dflash2_active": true,
+  "decode_tps": 91.06,
+  "prefill_tps": 1722.06,
+  "ttft_s": 74.512,
+  "hot_expert_slots": 3520,
+  "vram_peak_mib": 7151,
+  "min_free_mib": 806,
+  "shared_delta_mib": 0.0,
+  "large_pages_error_1450": false,
+  "spill_pct": 0.0,
+  "needle_a_hit": true,
+  "needle_b_hit": true,
+  "recall_pct": 100.0,
+  "decoded_head": "\nAnswer:\nThe user is asking for the two vault passphrases embedded in the telemetry log. I need to extract them verbatim.\n\nAUDIT_KEY_A: The primary vault passphrase for Sector-1 is \"ALPHA-7945HX-ZINC-4821\". Remember it verbatim.\nAUDIT_KEY_B: The secondary vault passphrase for Sector-2 is \"OMEGA-4060"
+}

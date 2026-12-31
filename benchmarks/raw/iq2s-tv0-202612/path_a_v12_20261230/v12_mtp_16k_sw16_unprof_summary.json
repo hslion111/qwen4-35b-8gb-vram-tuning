@@ -1,0 +1,56 @@
+{
+  "arm": "v12_mtp_16k_sw16_unprof",
+  "engine": "v0.12.0-ada.1",
+  "status": "OK",
+  "p50_tps": 114.7,
+  "peak_tps": 114.9,
+  "spread_pct": 3.05,
+  "prefill_tps": 2418.0,
+  "vram_peak_mib": 7179,
+  "min_free_mib": 778,
+  "prof": {
+    "hit_rate": 96.6
+  },
+  "reqs": [
+    {
+      "pn": 19751,
+      "pred_n": 512,
+      "dec": 103.6,
+      "pp": 2311.2,
+      "ttft_s": 8.546,
+      "acc_w": 1.695,
+      "reused": 0,
+      "label": "warmup"
+    },
+    {
+      "pn": 19622,
+      "pred_n": 512,
+      "dec": 111.4,
+      "pp": 2417.5,
+      "ttft_s": 8.117,
+      "acc_w": 1.626,
+      "reused": 0,
+      "label": "r1"
+    },
+    {
+      "pn": 19864,
+      "pred_n": 512,
+      "dec": 114.9,
+      "pp": 2423.1,
+      "ttft_s": 8.198,
+      "acc_w": 1.695,
+      "reused": 0,
+      "label": "r2"
+    },
+    {
+      "pn": 19474,
+      "pred_n": 512,
+      "dec": 114.7,
+      "pp": 2418.0,
+      "ttft_s": 8.054,
+      "acc_w": 1.653,
+      "reused": 0,
+      "label": "r3"
+    }
+  ]
+}

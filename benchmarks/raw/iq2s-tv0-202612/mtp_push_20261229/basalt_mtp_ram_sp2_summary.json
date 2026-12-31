@@ -1,0 +1,8 @@
+{
+  "arm": "basalt_mtp_ram_sp2",
+  "status": "HEALTH_TIMEOUT",
+  "server_tail": "[server] error: --config: Basalt requires v2 config, please upgrade: python3 D:\\Basalt_Eval\\basalt\\basalt-v0.11.0-ada.4-windows-x64\\tools\\migrations\\config_v1_to_v2.py D:\\Basalt_Eval\\results\\mtp_push_20261229\\basalt_mtp_ram_sp2\\config.json -o D:\\Basalt_Eval\\results\\mtp_push_20261229\\basalt_mtp_ram_sp2\\config.v2.json\n",
+  "engine_log": {},
+  "vram_peak_mib": 36,
+  "min_free_mib": 7921
+}

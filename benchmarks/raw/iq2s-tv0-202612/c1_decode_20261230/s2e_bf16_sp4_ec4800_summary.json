@@ -1,0 +1,48 @@
+{
+  "tag": "s2e_bf16_sp4_ec4800",
+  "gdn_dtype": "bf16",
+  "spec": 4,
+  "ec": 4800,
+  "workers": 14,
+  "steady_decode_p50": 136.1,
+  "steady_decode_peak": 146.0,
+  "spread_pct": 9.99,
+  "avg_accepted_p50": 1.276,
+  "vram_peak_mib": 7096,
+  "min_free_mib": 861,
+  "err1450": false,
+  "gdn_log": "12-31 00:29:53 basalt gdn: recurrent state S dtype=bf16 (30.0 MiB/slot)",
+  "hit_log": "12-31 00:33:17 basalt serve: decode expert cache hit rate: 94.3% (99599 hits / 105600 lookups)",
+  "runs": [
+    {
+      "steady_decode_tps": 136.1,
+      "prefill_tps": 156.0,
+      "wall_tps": 116.39,
+      "e2e_ttft_s": 0.647,
+      "pred_n": 512,
+      "prompt_n": 101,
+      "avg_accepted": 1.276,
+      "finish": "length"
+    },
+    {
+      "steady_decode_tps": 132.4,
+      "prefill_tps": 468.9,
+      "wall_tps": 125.36,
+      "e2e_ttft_s": 0.215,
+      "pred_n": 512,
+      "prompt_n": 101,
+      "avg_accepted": 1.226,
+      "finish": "length"
+    },
+    {
+      "steady_decode_tps": 146.0,
+      "prefill_tps": 458.0,
+      "wall_tps": 137.08,
+      "e2e_ttft_s": 0.221,
+      "pred_n": 512,
+      "prompt_n": 101,
+      "avg_accepted": 1.498,
+      "finish": "length"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "arm": "base_t0_seg64_prof",
+  "mode": "suite",
+  "temp": 0.0,
+  "profile": true,
+  "ec": 5200,
+  "sfx": 2,
+  "spec": 10,
+  "gdn": "bf16",
+  "items": {
+    "json": {
+      "p50_tps": 153.4,
+      "peak_tps": 157.5,
+      "min_tps": 149.3,
+      "all_tps": [
+        149.3,
+        157.5
+      ],
+      "p50_ms_win": 26.636,
+      "p50_avg_acc": 3.082,
+      "runs": [
+        {
+          "pn": 4,
+          "pred_n": 512,
+          "pred_ms": 3429.3,
+          "dec": 149.3,
+          "pp": 132.5,
+          "ttft_s": 0.03,
+          "draft_n": 565,
+          "draft_acc": 389,
+          "avg_acc": 3.163,
+          "ms_per_win": 27.88,
+          "finish": "length"
+        },
+        {
+          "pn": 1,
+          "pred_n": 512,
+          "pred_ms": 3250.1,
+          "dec": 157.5,
+          "pp": 161.3,
+          "ttft_s": 0.006,
+          "draft_n": 511,
+          "draft_acc": 384,
+          "avg_acc": 3.0,
+          "ms_per_win": 25.391,
+          "finish": "length"
+        }
+      ]
+    },
+    "code": {
+      "p50_tps": 149.15,
+      "peak_tps": 150.6,
+      "min_tps": 147.7,
+      "all_tps": [
+        150.6,
+        147.7
+      ],
+      "p50_ms_win": 23.745,
+      "p50_avg_acc": 2.657,
+      "runs": [
+        {
+          "pn": 315,
+          "pred_n": 512,
+          "pred_ms": 3293.2,
+          "dec": 150.6,
+          "pp": 390.1,
+          "ttft_s": 0.807,
+          "draft_n": 490,
+          "draft_acc": 380,
+          "avg_acc": 2.879,
+          "ms_per_win": 24.948,
+          "finish": "length"
+        },
+        {
+          "pn": 4,
+          "pred_n": 512,
+          "pred_ms": 3358.6,
+          "dec": 147.7,
+          "pp": 130.7,
+          "ttft_s": 0.031,
+          "draft_n": 511,
+          "draft_acc": 363,
+          "avg_acc": 2.436,
+          "ms_per_win": 22.541,
+          "finish": "length"
+        }
+      ]
+    },
+    "prose": {
+      "p50_tps": 107.4,
+      "peak_tps": 107.7,
+      "min_tps": 107.1,
+      "all_tps": [
+        107.1,
+        107.7
+      ],
+      "p50_ms_win": 17.309,
+      "p50_avg_acc": 0.918,
+      "runs": [
+        {
+          "pn": 66,
+          "pred_n": 512,
+          "pred_ms": 4631.9,
+          "dec": 107.1,
+          "pp": 224.3,
+          "ttft_s": 0.294,
+          "draft_n": 426,
+          "draft_acc": 250,
+          "avg_acc": 0.954,
+          "ms_per_win": 17.679,
+          "finish": "length"
+        },
+        {
+          "pn": 4,
+          "pred_n": 512,
+          "pred_ms": 4607.3,
+          "dec": 107.7,
+          "pp": 126.6,
+          "ttft_s": 0.032,
+          "draft_n": 391,
+          "draft_acc": 240,
+          "avg_acc": 0.882,
+          "ms_per_win": 16.939,
+          "finish": "length"
+        }
+      ]
+    }
+  },
+  "tel": {
+    "vram_peak": 7532,
+    "min_free": 425,
+    "pl_min_w": 105.0,
+    "pw_p95_w": 89.5,
+    "gr_max_mhz": 2775,
+    "mem_max_mhz": 8575,
+    "samples": 286,
+    "err1450": false
+  },
+  "metrics": {
+    "stage_line": "12-31 18:11:38 basalt batch GPU stages (ms/window): GDN layers: hc-read0 1.28 q8+qkv/q-idx gemv 1.85 conv 0.48 ab 0.02 z 0.02 rec 0.10 out-proj 0.88 hc-read1+router 1.59 shared+quant 0.65 waitA 0.02 VRAM hits 3.21 waitB 0.02 PCIe grp 0.02 waitCPU 0.95 copy+combine 0.20 (gap) 0.02 head 1.51 | QSA layers: hc-read0 0.35 q8+kv-idx 0.70 k/v+norm-rope 0.01 kv+idx append 0.01 q+q-idx 0.07 scores+topk 0.01 kv-resolve 0.01 attention 0.12 gate 0.01 out-proj 0.30 hc-read1+router 0.53 shared+quant 0.22 waitA 0.01 VRAM hits 1.06 waitB 0.01 PCIe grp 0.01 waitCPU 0.18 copy+combine 0.06 (gap) 0.01 | total 16.47 ms/window over 127 windows | graph launch 0.081 ms/window | GPU idle verify->draft 0.193, draft GPU 1.393, idle draft->verify 0.445 ms | host ms/window: peer/copy sync 0.009 profile read 0.084 host sample 0.000 run tail 0.000 commit 0.014 emit 0.000 draft stage 0.028 draft launch 0.038 draft wait 1.419 draft sync 0.000 draft prof read 0.052 run entry 0.176 stage+ple 0.001 dm_sync 0.002 peer launch 0.000 graph launch 0.089 adapt join 0.000 observe 0.000 apply_pending 0.000 window/penalty 0.000 adapt thread 0.000 commit GPU 0.313 commit>draft 0.344 verify>commit 1.604 | graph start->layer0 0.010 ms",
+    "total_gpu_ms": 16.47,
+    "verify_to_draft_ms": 0.193,
+    "draft_gpu_ms": 1.393,
+    "idle_d2v_ms": 0.445,
+    "verify_to_commit_ms": 1.604,
+    "commit_gpu_ms": 0.313,
+    "commit_to_draft_ms": 0.344,
+    "draft_wait_ms": 1.419,
+    "draft_stage_ms": 0.028,
+    "draft_launch_ms": 0.038,
+    "draft_prof_read_ms": 0.052,
+    "prof_read_ms": 0.084,
+    "run_entry_ms": 0.176,
+    "graph_launch_ms": 0.081,
+    "head_ms": 1.51,
+    "waitCPU_gdn_ms": 0.95,
+    "waitCPU_qsa_ms": 0.18,
+    "vram_hits_gdn_ms": 3.21,
+    "vram_hits_qsa_ms": 1.06,
+    "hc_r0_gdn": 1.28,
+    "hc_r1_gdn": 1.59,
+    "hc_r0_qsa": 0.35,
+    "hc_r1_qsa": 0.53,
+    "out_proj_gdn": 0.88,
+    "out_proj_qsa": 0.3,
+    "hit_line": "12-31 18:11:38 basalt serve: decode expert cache hit rate: 88.6% (96139 hits / 108480 lookups)",
+    "cap_line": "12-31 18:11:09 basalt serve: elastic KV: 3520 cells backed (+2 MiB), the expert cache 5022 -> 3302 slots, in 59.1 ms",
+    "draft_head_lines": [
+      "12-31 18:11:08 basalt mtp: draft head over 24512 tokens (32.9 MiB)",
+      "12-31 18:11:08 basalt mtp: draft head context rows: 512"
+    ],
+    "cond_failed": false
+  },
+  "engine_log": "C:\\Users\\admin\\.cache\\basalt\\b2cbe951654f766b\\engine.log"
+}

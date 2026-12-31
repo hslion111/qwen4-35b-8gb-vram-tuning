@@ -1,0 +1,103 @@
+[
+  {
+    "arm": "p2b_ar_prof",
+    "p50_tps": 69.8,
+    "peak_tps": 70.1,
+    "spread_pct": 0.86,
+    "vram_peak_mib": 7194,
+    "min_free_mib": 763,
+    "runs": [
+      {
+        "dec": 69.5,
+        "pp": 2510.8,
+        "pred_n": 512,
+        "acc_w": 0.0,
+        "finish": "length",
+        "content_len": 657
+      },
+      {
+        "dec": 70.1,
+        "pp": 2652.5,
+        "pred_n": 512,
+        "acc_w": 0.0,
+        "finish": "length",
+        "content_len": 701
+      }
+    ],
+    "stages": [
+      "12-30 16:18:01 basalt solo GPU stages (ms/window): GDN layers: hc-read0 1.11 q8+qkv/q-idx gemv 1.96 conv 0.42 ab 0.02 z 0.02 rec 0.11 out-proj 0.90 hc-read1+router 1.41 shared+quant 0.69 waitA 0.02 VRAM hits 1.81 waitB 0.02 PCIe grp 0.02 waitCPU 0.18 copy+combine 0.15 (gap) 0.02 head 1.51 | QSA layers: hc-read0 0.29 q8+kv-idx 0.71 k/v+norm-rope 0.01 kv+idx append 0.01 q+q-idx 0.26 scores+topk 0.01 kv-resolve 0.08 attention 0.12 gate 0.01 out-proj 0.30 hc-read1+router 0.48 shared+quant 0.22 waitA 0.01 VRAM hits 0.62 waitB 0.01 PCIe grp 0.01 waitCPU 0.05 copy+combine 0.05 (gap) 0.01 | total 13.63 ms/window over 256 windows | graph launch 0.111 ms/window | host ms/window: peer/copy sync 0.013 profile read 0.101 host sample 0.000 run tail 0.000 commit 0.153 emit 0.000 draft stage 0.000 draft launch 0.000 draft wait 0.000 draft sync 0.000 draft prof read 0.000 run entry 0.001 stage+ple 0.009 dm_sync 0.003 peer launch 0.000 graph launch 0.122 adapt join 0.000 observe 0.000 apply_pending 0.000 window/penalty 0.000 adapt thread 0.000 commit GPU 0.487 commit>draft 0.000 verify>commit 0.298 | graph start->layer0 0.010 ms",
+      "12-30 16:18:12 basalt batch GPU stages (ms/window): GDN layers: hc-read0 1.10 q8+qkv/q-idx gemv 1.91 conv 0.43 ab 0.02 z 0.02 rec 0.10 out-proj 0.89 hc-read1+router 1.40 shared+quant 0.69 waitA 0.02 VRAM hits 1.81 waitB 0.02 PCIe grp 0.02 waitCPU 0.15 copy+combine 0.14 (gap) 0.02 head 1.51 | QSA layers: hc-read0 0.30 q8+kv-idx 0.72 k/v+norm-rope 0.01 kv+idx append 0.01 q+q-idx 0.25 scores+topk 0.01 kv-resolve 0.10 attention 0.12 gate 0.01 out-proj 0.30 hc-read1+router 0.48 shared+quant 0.22 waitA 0.01 VRAM hits 0.61 waitB 0.01 PCIe grp 0.01 waitCPU 0.05 copy+combine 0.04 (gap) 0.01 | total 13.51 ms/window over 240 windows | graph launch 0.108 ms/window | host ms/window: peer/copy sync 0.007 profile read 0.093 host sample 0.000 run tail 0.000 commit 0.140 emit 0.000 draft stage 0.000 draft launch 0.000 draft wait 0.000 draft sync 0.000 draft prof read 0.000 run entry 0.001 stage+ple 0.007 dm_sync 0.002 peer launch 0.000 graph launch 0.118 adapt join 0.000 observe 0.000 apply_pending 0.000 window/penalty 0.000 adapt thread 0.000 commit GPU 0.494 commit>draft 0.000 verify>commit 0.275 | graph start->layer0 0.010 ms",
+      "12-30 16:18:16 basalt solo GPU stages (ms/window): GDN layers: hc-read0 1.13 q8+qkv/q-idx gemv 1.92 conv 0.42 ab 0.02 z 0.02 rec 0.11 out-proj 0.89 hc-read1+router 1.40 shared+quant 0.67 waitA 0.02 VRAM hits 1.77 waitB 0.02 PCIe grp 0.02 waitCPU 0.20 copy+combine 0.14 (gap) 0.02 head 1.51 | QSA layers: hc-read0 0.29 q8+kv-idx 0.71 k/v+norm-rope 0.01 kv+idx append 0.01 q+q-idx 0.26 scores+topk 0.01 kv-resolve 0.08 attention 0.12 gate 0.01 out-proj 0.30 hc-read1+router 0.48 shared+quant 0.22 waitA 0.01 VRAM hits 0.59 waitB 0.01 PCIe grp 0.01 waitCPU 0.06 copy+combine 0.05 (gap) 0.01 | total 13.47 ms/window over 256 windows | graph launch 0.112 ms/window | host ms/window: peer/copy sync 0.014 profile read 0.101 host sample 0.000 run tail 0.000 commit 0.157 emit 0.000 draft stage 0.000 draft launch 0.000 draft wait 0.000 draft sync 0.000 draft prof read 0.000 run entry 0.001 stage+ple 0.009 dm_sync 0.003 peer launch 0.000 graph launch 0.124 adapt join 0.000 observe 0.000 apply_pending 0.000 window/penalty 0.000 adapt thread 0.000 commit GPU 0.499 commit>draft 0.000 verify>commit 0.304 | graph start->layer0 0.010 ms"
+    ]
+  },
+  {
+    "arm": "p2b_mtp_unprof",
+    "p50_tps": 71.1,
+    "peak_tps": 71.1,
+    "spread_pct": 0.56,
+    "vram_peak_mib": 6990,
+    "min_free_mib": 967,
+    "runs": [
+      {
+        "dec": 70.7,
+        "pp": 2593.7,
+        "pred_n": 512,
+        "acc_w": 0.0,
+        "finish": "length",
+        "content_len": 611
+      },
+      {
+        "dec": 71.1,
+        "pp": 2610.9,
+        "pred_n": 512,
+        "acc_w": 0.0,
+        "finish": "length",
+        "content_len": 569
+      },
+      {
+        "dec": 71.1,
+        "pp": 2649.4,
+        "pred_n": 512,
+        "acc_w": 0.0,
+        "finish": "length",
+        "content_len": 652
+      }
+    ],
+    "stages": [
+      "12-30 16:19:27 basalt solo GPU stages (ms/window): GDN layers: hc-read0 1.11 q8+qkv/q-idx gemv 1.89 conv 0.42 ab 0.02 z 0.02 rec 0.10 out-proj 0.89 hc-read1+router 1.38 shared+quant 0.70 waitA 0.02 VRAM hits 1.77 waitB 0.02 PCIe grp 0.02 waitCPU 0.18 copy+combine 0.14 (gap) 0.02 head 1.48 | QSA layers: hc-read0 0.30 q8+kv-idx 0.71 k/v+norm-rope 0.01 kv+idx append 0.01 q+q-idx 0.25 scores+topk 0.01 kv-resolve 0.08 attention 0.12 gate 0.01 out-proj 0.30 hc-read1+router 0.48 shared+quant 0.22 waitA 0.01 VRAM hits 0.60 waitB 0.01 PCIe grp 0.01 waitCPU 0.05 copy+combine 0.05 (gap) 0.01 | total 13.37 ms/window over 256 windows | graph launch 0.099 ms/window | host ms/window: peer/copy sync 0.008 profile read 0.093 host sample 0.000 run tail 0.000 commit 0.144 emit 0.000 draft stage 0.000 draft launch 0.000 draft wait 0.000 draft sync 0.000 draft prof read 0.000 run entry 0.001 stage+ple 0.007 dm_sync 0.002 peer launch 0.000 graph launch 0.108 adapt join 0.000 observe 0.000 apply_pending 0.000 window/penalty 0.000 adapt thread 0.000 commit GPU 0.482 commit>draft 0.000 verify>commit 0.271 | graph start->layer0 0.010 ms",
+      "12-30 16:19:38 basalt batch GPU stages (ms/window): GDN layers: hc-read0 1.08 q8+qkv/q-idx gemv 1.88 conv 0.41 ab 0.02 z 0.02 rec 0.11 out-proj 0.89 hc-read1+router 1.37 shared+quant 0.69 waitA 0.02 VRAM hits 1.77 waitB 0.02 PCIe grp 0.02 waitCPU 0.15 copy+combine 0.13 (gap) 0.02 head 1.48 | QSA layers: hc-read0 0.30 q8+kv-idx 0.71 k/v+norm-rope 0.01 kv+idx append 0.01 q+q-idx 0.25 scores+topk 0.01 kv-resolve 0.10 attention 0.12 gate 0.01 out-proj 0.30 hc-read1+router 0.48 shared+quant 0.22 waitA 0.01 VRAM hits 0.60 waitB 0.01 PCIe grp 0.01 waitCPU 0.05 copy+combine 0.04 (gap) 0.01 | total 13.28 ms/window over 240 windows | graph launch 0.095 ms/window | host ms/window: peer/copy sync 0.012 profile read 0.095 host sample 0.000 run tail 0.000 commit 0.139 emit 0.000 draft stage 0.000 draft launch 0.000 draft wait 0.000 draft sync 0.000 draft prof read 0.000 run entry 0.001 stage+ple 0.007 dm_sync 0.002 peer launch 0.000 graph launch 0.105 adapt join 0.000 observe 0.000 apply_pending 0.000 window/penalty 0.000 adapt thread 0.000 commit GPU 0.484 commit>draft 0.000 verify>commit 0.272 | graph start->layer0 0.010 ms",
+      "12-30 16:19:42 basalt solo GPU stages (ms/window): GDN layers: hc-read0 1.11 q8+qkv/q-idx gemv 1.88 conv 0.42 ab 0.02 z 0.02 rec 0.10 out-proj 0.90 hc-read1+router 1.39 shared+quant 0.68 waitA 0.02 VRAM hits 1.73 waitB 0.02 PCIe grp 0.02 waitCPU 0.20 copy+combine 0.14 (gap) 0.02 head 1.49 | QSA layers: hc-read0 0.30 q8+kv-idx 0.70 k/v+norm-rope 0.01 kv+idx append 0.01 q+q-idx 0.25 scores+topk 0.01 kv-resolve 0.07 attention 0.12 gate 0.01 out-proj 0.31 hc-read1+router 0.47 shared+quant 0.22 waitA 0.01 VRAM hits 0.60 waitB 0.01 PCIe grp 0.01 waitCPU 0.06 copy+combine 0.05 (gap) 0.01 | total 13.34 ms/window over 256 windows | graph launch 0.104 ms/window | host ms/window: peer/copy sync 0.012 profile read 0.097 host sample 0.000 run tail 0.000 commit 0.147 emit 0.000 draft stage 0.000 draft launch 0.000 draft wait 0.000 draft sync 0.000 draft prof read 0.000 run entry 0.001 stage+ple 0.007 dm_sync 0.002 peer launch 0.000 graph launch 0.114 adapt join 0.000 observe 0.000 apply_pending 0.000 window/penalty 0.000 adapt thread 0.000 commit GPU 0.483 commit>draft 0.000 verify>commit 0.283 | graph start->layer0 0.010 ms"
+    ]
+  },
+  {
+    "arm": "p2b_qa",
+    "qa": {
+      "strict_json": {
+        "dec": 66.4,
+        "pp": 83.4,
+        "pred_n": 182,
+        "acc_w": 0.0,
+        "finish": "stop",
+        "content_len": 149
+      },
+      "sched_5t2m": {
+        "dec": 72.6,
+        "pp": 306.1,
+        "pred_n": 1586,
+        "acc_w": 0.0,
+        "finish": "stop",
+        "content_len": 1621
+      },
+      "ttl_lru": {
+        "dec": 72.9,
+        "pp": 65.0,
+        "pred_n": 4096,
+        "acc_w": 0.0,
+        "finish": "length",
+        "content_len": 3691
+      }
+    },
+    "vram_peak_mib": 7018,
+    "min_free_mib": 939
+  }
+]

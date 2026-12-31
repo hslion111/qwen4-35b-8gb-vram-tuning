@@ -1,0 +1,49 @@
+{
+  "tag": "s2d_bf16_sp4_ec4800",
+  "gdn_dtype": "bf16",
+  "spec": 4,
+  "ec": 4800,
+  "workers": 14,
+  "adapt_swaps": 16,
+  "temp": 1.0,
+  "steady_decode_p50": 70.1,
+  "steady_decode_peak": 71.0,
+  "spread_pct": 3.42,
+  "avg_accepted_p50": 0.0,
+  "vram_peak_mib": 7036,
+  "min_free_mib": 921,
+  "err1450": false,
+  "hit_log": "12-31 00:25:57 basalt serve: decode expert cache hit rate: 88.1% (102323 hits / 116160 lookups)",
+  "runs": [
+    {
+      "steady_decode_tps": 68.6,
+      "prefill_tps": 21.4,
+      "wall_tps": 42.2,
+      "e2e_ttft_s": 4.713,
+      "pred_n": 512,
+      "prompt_n": 101,
+      "avg_accepted": 0.0,
+      "finish": "length"
+    },
+    {
+      "steady_decode_tps": 71.0,
+      "prefill_tps": 380.0,
+      "wall_tps": 69.03,
+      "e2e_ttft_s": 0.266,
+      "pred_n": 512,
+      "prompt_n": 101,
+      "avg_accepted": 0.0,
+      "finish": "length"
+    },
+    {
+      "steady_decode_tps": 70.1,
+      "prefill_tps": 384.5,
+      "wall_tps": 68.63,
+      "e2e_ttft_s": 0.263,
+      "pred_n": 512,
+      "prompt_n": 101,
+      "avg_accepted": 0.0,
+      "finish": "length"
+    }
+  ]
+}

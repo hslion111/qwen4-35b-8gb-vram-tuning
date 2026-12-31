@@ -1,0 +1,18 @@
+{
+  "arm": "b_c8_mtp_sp4_ec4800",
+  "status": "LOAD_FAIL",
+  "config": {
+    "arm": "b_c8_mtp_sp4_ec4800",
+    "conc": 8,
+    "spec": 4,
+    "drafter": "mtp",
+    "ple_io": "direct",
+    "expert_cache": "4800",
+    "pool_workers": 14,
+    "max_ctx": 4096,
+    "max_tokens": 512,
+    "warmup_tokens": 128,
+    "repeats": 1
+  },
+  "error": "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe\n[server] ready    http://127.0.0.1:8080/v1  openai+anthropic  stats http://127.0.0.1:8080/\n[server] qwen4-probe  kv=nvfp4 ctx=4096 ple-io=direct prefill=4096 pool=14 reserve=256MiB ram-reserve=512MiB release-vram-commit ram-cache=0MiB drafter=mtp expert-cache=4800 max-running=8 verify-window=6 requested-spec=4 temp=1.0 top_p=0.95 top_k=20\n[server] engine log: C:\\Users\\admin\\.cache\\basalt\\b2cbe951654f766b\\engine.log\n[server] planning weight allocation\n[server] kv       0.7GiB cuda0 slots=8x4096 draft=0.0GiB\n[server] error: qwen4-probe did not load: --expert-cache 4800: only 4326 fit (4.18 GiB free, 256 MiB reserve); use a smaller value or auto\n[server] engine log: C:\\Users\\admin\\.cache\\basalt\\b2cbe951654f766b\\engine.log\n[server] stopped\n"
+}

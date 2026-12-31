@@ -1,0 +1,79 @@
+{
+  "runs_t1": [
+    {
+      "pn": 4,
+      "pred_n": 128,
+      "pred_ms": 773.7,
+      "dec": 165.4,
+      "pp": 159.4,
+      "ttft_s": 0.025,
+      "draft_n": 128,
+      "draft_acc": 104,
+      "avg_acc": 4.333,
+      "ms_per_win": 32.238,
+      "finish": "stop"
+    },
+    {
+      "pn": 1,
+      "pred_n": 106,
+      "pred_ms": 703.4,
+      "dec": 150.7,
+      "pp": 149.3,
+      "ttft_s": 0.007,
+      "draft_n": 113,
+      "draft_acc": 81,
+      "avg_acc": 3.24,
+      "ms_per_win": 28.136,
+      "finish": "stop"
+    },
+    {
+      "pn": 1,
+      "pred_n": 139,
+      "pred_ms": 727.7,
+      "dec": 191.0,
+      "pp": 144.9,
+      "ttft_s": 0.007,
+      "draft_n": 137,
+      "draft_acc": 115,
+      "avg_acc": 4.792,
+      "ms_per_win": 30.321,
+      "finish": "stop"
+    }
+  ],
+  "run_t0": {
+    "pn": 1,
+    "pred_n": 100,
+    "pred_ms": 621.2,
+    "dec": 161.0,
+    "pp": 144.9,
+    "ttft_s": 0.007,
+    "draft_n": 96,
+    "draft_acc": 78,
+    "avg_acc": 3.545,
+    "ms_per_win": 28.236,
+    "finish": "stop"
+  },
+  "p50_t1": 165.4,
+  "peak_t1": 191.0,
+  "min_t1": 150.7,
+  "tel": {
+    "vram_peak": 7196,
+    "min_free": 761,
+    "pl_min_w": 105.0,
+    "pw_p95_w": 98.18,
+    "gr_max_mhz": 2760,
+    "mem_max_mhz": 8575,
+    "samples": 99,
+    "err1450": false
+  },
+  "caps": [
+    "12-31 19:47:03 basalt generate: elastic KV: 4096 cells backed per session, the other 0.08 GiB of KV are the expert cache's last 72 slots until a request needs them"
+  ],
+  "shrinks": [],
+  "hits_last": "12-31 19:47:14 basalt serve: decode expert cache hit rate: 92.4% (35794 hits / 38720 lookups)",
+  "init_slots": "12-31 19:47:03 basalt generate: expert cache 3916 slots, 4.27 GiB of VRAM; policy is PROFILE, ranked by routing frequency, no eviction.",
+  "drafter_lines": [
+    "12-31 19:47:03 basalt dflash2: lane 0: 8 tap rows (8 scratch, device taps), 2.1 MiB on the device",
+    "12-31 19:47:03 basalt dflash2: lane 1: 2048 tap rows (256 scratch, mapped host taps), 15.5 MiB on the device"
+  ]
+}

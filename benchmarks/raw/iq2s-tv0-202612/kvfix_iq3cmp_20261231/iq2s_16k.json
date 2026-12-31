@@ -1,0 +1,58 @@
+{
+  "json": {
+    "pn": 13773,
+    "pred_n": 512,
+    "pred_ms": 2926.9,
+    "dec": 169.5,
+    "pp": 2457.8,
+    "ttft_s": 5.604,
+    "draft_n": 498,
+    "draft_acc": 387,
+    "avg_acc": 3.096,
+    "ms_per_win": 23.415,
+    "finish": "length"
+  },
+  "qa": {
+    "pn": 13743,
+    "pred_n": 59,
+    "pred_ms": 351.2,
+    "dec": 168.0,
+    "pp": 2478.0,
+    "ttft_s": 5.546,
+    "draft_n": 70,
+    "draft_acc": 46,
+    "avg_acc": 3.538,
+    "ms_per_win": 27.015,
+    "finish": "stop",
+    "ok1": true,
+    "ok2": true,
+    "recall_pct": 100.0
+  },
+  "tel": {
+    "vram_peak": 7434,
+    "min_free": 523,
+    "pl_min_w": 105.0,
+    "pw_p95_w": 89.6,
+    "gr_max_mhz": 2775,
+    "mem_max_mhz": 8575,
+    "samples": 191,
+    "err1450": false
+  },
+  "caps": [
+    "12-31 19:43:34 basalt generate: elastic KV: 4096 cells backed per session, the other 0.09 GiB of KV are the expert cache's last 105 slots until a request needs them",
+    "12-31 19:43:44 basalt serve: elastic KV: 14196 cells backed (+78 MiB), the expert cache 5022 -> 4617 slots, in 103.0 ms",
+    "12-31 19:43:51 basalt serve: elastic KV: 16384 cells backed (+20 MiB), the expert cache 4617 -> 4337 slots, in 32.2 ms",
+    "12-31 19:43:52 basalt serve: elastic KV: 16384 -> 14196 cells backed, the expert cache 4337 -> 4337 slots, in 4.9 ms"
+  ],
+  "shrinks": [
+    "12-31 19:43:43 basalt serve: elastic KV shrink pass 0: add=78 MiB room=-256 MiB freed=316 MiB (total=316 MiB) slots=5022 -> 4684",
+    "12-31 19:43:44 basalt serve: elastic KV shrink pass 1: add=78 MiB room=60 MiB freed=64 MiB (total=380 MiB) slots=5022 -> 4617",
+    "12-31 19:43:51 basalt serve: elastic KV shrink pass 0: add=20 MiB room=-204 MiB freed=192 MiB (total=192 MiB) slots=4617 -> 4407",
+    "12-31 19:43:51 basalt serve: elastic KV shrink pass 1: add=20 MiB room=-12 MiB freed=64 MiB (total=256 MiB) slots=4617 -> 4337"
+  ],
+  "hits_last": "12-31 19:43:58 basalt serve: decode expert cache hit rate: 85.9% (23077 hits / 26880 lookups)",
+  "init_slots": "12-31 19:43:34 basalt generate: expert cache 5076 slots, 4.61 GiB of VRAM; policy is PROFILE, ranked by routing frequency, no eviction.",
+  "drafter_lines": [
+    "12-31 19:43:34 basalt mtp: draft layer loaded, 289 MiB of VRAM (experts 216, dense 41), files read in 0.02 s (10395 MiB/s)"
+  ]
+}

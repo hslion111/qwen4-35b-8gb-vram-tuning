@@ -1,0 +1,44 @@
+{
+  "arm": "p1_mtp_sw0_e0",
+  "spec": 4,
+  "adapt_swaps": 0,
+  "adapt_every": 0,
+  "p50_tps": 117.8,
+  "peak_tps": 122.5,
+  "spread_pct": 6.88,
+  "ms_per_win": 22.86,
+  "draft_gpu_ms": 1.46,
+  "idle_dv_ms": 1.78,
+  "run_entry_ms": 1.26,
+  "swap_in_mib": 0.0,
+  "swap_out_mib": 0.0,
+  "hit_rate": 54.9,
+  "vram_peak_mib": 7357,
+  "min_free_mib": 600,
+  "reqs": [
+    {
+      "label": "warmup",
+      "dec": 117.9,
+      "pp": 2344.4,
+      "acc_w": 1.573
+    },
+    {
+      "label": "r1",
+      "dec": 117.8,
+      "pp": 2474.6,
+      "acc_w": 1.738
+    },
+    {
+      "label": "r2",
+      "dec": 114.4,
+      "pp": 2483.6,
+      "acc_w": 1.522
+    },
+    {
+      "label": "r3",
+      "dec": 122.5,
+      "pp": 2489.3,
+      "acc_w": 1.681
+    }
+  ]
+}

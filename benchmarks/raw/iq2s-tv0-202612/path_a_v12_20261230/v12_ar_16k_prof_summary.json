@@ -1,0 +1,59 @@
+{
+  "arm": "v12_ar_16k_prof",
+  "engine": "v0.12.0-ada.1",
+  "status": "OK",
+  "p50_tps": 60.3,
+  "peak_tps": 60.3,
+  "spread_pct": 0.33,
+  "prefill_tps": 2487.4,
+  "vram_peak_mib": 6803,
+  "min_free_mib": 1154,
+  "prof": {
+    "swap_in_mib": 1963.1,
+    "swap_out_mib": 1321.3,
+    "ms_per_win": 16.74,
+    "hit_rate": 97.7
+  },
+  "reqs": [
+    {
+      "pn": 19520,
+      "pred_n": 512,
+      "dec": 59.2,
+      "pp": 2384.7,
+      "ttft_s": 8.185,
+      "acc_w": 0.0,
+      "reused": 0,
+      "label": "warmup"
+    },
+    {
+      "pn": 19561,
+      "pred_n": 512,
+      "dec": 60.3,
+      "pp": 2476.1,
+      "ttft_s": 7.9,
+      "acc_w": 0.0,
+      "reused": 0,
+      "label": "r1"
+    },
+    {
+      "pn": 20167,
+      "pred_n": 512,
+      "dec": 60.1,
+      "pp": 2487.4,
+      "ttft_s": 8.108,
+      "acc_w": 0.0,
+      "reused": 0,
+      "label": "r2"
+    },
+    {
+      "pn": 19923,
+      "pred_n": 512,
+      "dec": 60.3,
+      "pp": 2491.1,
+      "ttft_s": 7.998,
+      "acc_w": 0.0,
+      "reused": 0,
+      "label": "r3"
+    }
+  ]
+}

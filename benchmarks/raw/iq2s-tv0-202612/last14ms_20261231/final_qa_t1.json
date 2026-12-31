@@ -1,0 +1,74 @@
+{
+  "arm": "final_qa_t1",
+  "mode": "qa",
+  "temp": 1.0,
+  "profile": false,
+  "ec": 5200,
+  "sfx": 2,
+  "spec": 10,
+  "gdn": "bf16",
+  "items": {
+    "strict_json": {
+      "pn": 4,
+      "pred_n": 154,
+      "pred_ms": 763.7,
+      "dec": 201.6,
+      "pp": 137.9,
+      "ttft_s": 0.029,
+      "draft_n": 157,
+      "draft_acc": 130,
+      "avg_acc": 5.417,
+      "ms_per_win": 31.821,
+      "finish": "stop",
+      "text_tail": "estamp string, level ERROR, service auth, request_id ab91c, latency_ms 412 (number), status_code 503 (number), retry true (boolean), message \"upstream timeout\"."
+    },
+    "sched_5t2m": {
+      "pn": 113,
+      "pred_n": 1487,
+      "pred_ms": 10533.6,
+      "dec": 139.6,
+      "pp": 513.2,
+      "ttft_s": 0.22,
+      "draft_n": 1515,
+      "draft_acc": 952,
+      "avg_acc": 1.779,
+      "ms_per_win": 19.689,
+      "finish": "stop",
+      "text_tail": "tal 20. M_A = {J1,J4} = 9, M_B = {J2,J3} = 9, that's 18, missing J5=2. So M_B = {J2, J3, J5} = 1\n\nI have thought about this long enough; time to give my answer."
+    },
+    "ttl_lru": {
+      "pn": 73,
+      "pred_n": 3941,
+      "pred_ms": 24308.8,
+      "dec": 161.5,
+      "pp": 330.9,
+      "ttft_s": 0.221,
+      "draft_n": 4220,
+      "draft_acc": 2944,
+      "avg_acc": 2.953,
+      "ms_per_win": 24.382,
+      "finish": "stop",
+      "text_tail": "    self._expired += len(dead)\n        return len(dead)\n```\n\nstats:\n```python\ndef stats(self) ->\n\nI have thought about this long enough; time to give my answer."
+    }
+  },
+  "tel": {
+    "vram_peak": 7434,
+    "min_free": 523,
+    "pl_min_w": 105.0,
+    "pw_p95_w": 99.69,
+    "gr_max_mhz": 2760,
+    "mem_max_mhz": 8575,
+    "samples": 349,
+    "err1450": false
+  },
+  "metrics": {
+    "hit_line": "12-31 18:25:37 basalt serve: decode expert cache hit rate: 92.3% (1141662 hits / 1237440 lookups)",
+    "cap_line": "12-31 18:25:33 basalt serve: elastic KV: 7160 cells backed (+22 MiB), the expert cache 4745 -> 4407 slots, in 41.9 ms",
+    "draft_head_lines": [
+      "12-31 18:24:58 basalt mtp: draft head over 24512 tokens (32.9 MiB)",
+      "12-31 18:24:58 basalt mtp: draft head context rows: 512"
+    ],
+    "cond_failed": false
+  },
+  "engine_log": "C:\\Users\\admin\\.cache\\basalt\\b2cbe951654f766b\\engine.log"
+}

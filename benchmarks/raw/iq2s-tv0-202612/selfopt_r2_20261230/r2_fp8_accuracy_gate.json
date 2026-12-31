@@ -1,0 +1,36 @@
+{
+  "niah": {
+    "pn": 130467,
+    "dec": 115.6,
+    "pp": 2196.8,
+    "hit1": true,
+    "hit2": true,
+    "recall_pct": 100.0,
+    "finish": "stop"
+  },
+  "qa": {
+    "strict_json": {
+      "pred_n": 227,
+      "dec": 178.2,
+      "finish": "stop",
+      "len": 135,
+      "preview": "{\"timestamp\": \"2026-12-30T10:11:12Z\", \"level\": \"WARN\", \"host\": \"node-7\", \"err_code\": 503, \"latency_ms\": 412, \"msg\": \"upstream_timeout\"}"
+    },
+    "sched_5t2m": {
+      "pred_n": 2858,
+      "dec": 131.2,
+      "finish": "stop",
+      "len": 2759,
+      "preview": "## Problem Setup\n\nJobs and precedence:\n\n- **Chain 1:** A \u2192 B \u2192 E (4 + 3 + 4 = **11**)\n- **Chain 2:** C \u2192 D (5 + 2 = **7**)\n\nFree jobs initially: A and C. After A finishes, B becomes available; after B, E; after C, D.\n\n##"
+    },
+    "ttl_lru": {
+      "pred_n": 4096,
+      "dec": 156.0,
+      "finish": "length",
+      "len": 3666,
+      "preview": "## Implementation\n\n```python\n# ttl_lru.py\nimport threading\nimport time\nfrom collections import OrderedDict\nfrom typing import Any, Hashable\n\n_MISSING = object()          # sentinel, so None is a legal cached value\n\n\nclas"
+    }
+  },
+  "vram_peak_mib": 7335,
+  "min_free_mib": 622
+}

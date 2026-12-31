@@ -1,0 +1,5 @@
+{
+  "arm": "p2_st_mtpq4_sp4_r200_ov1",
+  "error": "er in VRAM, the K/V in 0.18 GiB of pinned RAM\nstrata generate: PLE on, table 160003584 rows of D:\\AI_Models\\models\\Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00002-of-00002.gguf\nstrata mtp: --mtp-q4: 9 projections as Q4_0 (20.8 MiB)\nstrata generate: mtp: cannot open Q4S MTP.strata (D:\\AI_Models\\strata_prepared_iq4xs\\ab_bench\\l4_mtp_eval\\models\\Qwen4-35B-A3B-MTP-ptq-e45bb9529f2e.strata): Failed to open .strata file: D:\\AI_Models\\strata_prepared_iq4xs\\mtp-rt-1207/D:\\AI_Models\\strata_prepared_iq4xs\\ab_bench\\l4_mtp_eval\\models\\Qwen4-35B-A3B-MTP-ptq-e45bb9529f2e.strata (4156 MiB of 8187 MiB VRAM free on this GPU)",
+  "rc": 1
+}

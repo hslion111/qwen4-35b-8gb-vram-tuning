@@ -1,0 +1,116 @@
+{
+  "tag": "d5530ae_sfx3_sp8_55w",
+  "vram_peak": 7246,
+  "min_free": 711,
+  "err1450": false,
+  "results": {
+    "json": {
+      "p50": 140.1,
+      "peak": 143.2,
+      "min": 131.1,
+      "runs": [
+        {
+          "tps": 143.2,
+          "pred_n": 512,
+          "pred_ms": 3575.8,
+          "acc": 0.74,
+          "dn": 497,
+          "da": 368
+        },
+        {
+          "tps": 140.1,
+          "pred_n": 512,
+          "pred_ms": 3653.4,
+          "acc": 0.726,
+          "dn": 496,
+          "da": 360
+        },
+        {
+          "tps": 131.1,
+          "pred_n": 512,
+          "pred_ms": 3905.4,
+          "acc": 0.674,
+          "dn": 516,
+          "da": 348
+        }
+      ]
+    },
+    "code": {
+      "p50": 126.2,
+      "peak": 127.5,
+      "min": 116.3,
+      "runs": [
+        {
+          "tps": 116.3,
+          "pred_n": 512,
+          "pred_ms": 4402.2,
+          "acc": 0.64,
+          "dn": 486,
+          "da": 311
+        },
+        {
+          "tps": 126.2,
+          "pred_n": 512,
+          "pred_ms": 4058.6,
+          "acc": 0.67,
+          "dn": 506,
+          "da": 339
+        },
+        {
+          "tps": 127.5,
+          "pred_n": 512,
+          "pred_ms": 4014.8,
+          "acc": 0.709,
+          "dn": 467,
+          "da": 331
+        }
+      ]
+    },
+    "prose": {
+      "p50": 97.6,
+      "peak": 101.1,
+      "min": 96.7,
+      "runs": [
+        {
+          "tps": 101.1,
+          "pred_n": 512,
+          "pred_ms": 5065.8,
+          "acc": 0.623,
+          "dn": 400,
+          "da": 249
+        },
+        {
+          "tps": 96.7,
+          "pred_n": 512,
+          "pred_ms": 5293.0,
+          "acc": 0.586,
+          "dn": 403,
+          "da": 236
+        },
+        {
+          "tps": 97.6,
+          "pred_n": 512,
+          "pred_ms": 5246.2,
+          "acc": 0.581,
+          "dn": 415,
+          "da": 241
+        }
+      ]
+    }
+  },
+  "draft_log_stats": {
+    "total_lines": 1863,
+    "k_lines": 4,
+    "sample": [
+      "R temp=1 S=8",
+      "W 1 0 0 0.007 14.614 0.018",
+      "W 1 0 0 0.001 14.339 3.205",
+      "W 5 4 0 0.001 22.871 3.880 0.9983 0.8984 0.9012 0.9978",
+      "W 6 4 0 0.000 25.586 2.658 1.0000 1.0000 1.0000 0.9763 0.7733"
+    ]
+  },
+  "cap_logs": [
+    "12-31 14:17:34 basalt serve: elastic KV: about 16384 cells fit in the 1 session (16384 at full context) before the expert cache reaches its 475-slot floor",
+    "12-31 14:17:34 basalt serve: elastic KV: 3536 cells backed (+2 MiB), the expert cache 5024 -> 4407 slots, in 52.6 ms"
+  ]
+}
