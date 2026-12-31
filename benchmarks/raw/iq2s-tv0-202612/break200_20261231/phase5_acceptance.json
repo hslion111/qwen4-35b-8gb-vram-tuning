@@ -1,0 +1,55 @@
+{
+  "qa_4096": {
+    "vram_peak": 7246,
+    "min_free": 711,
+    "err1450": false,
+    "items": {
+      "strict_json": {
+        "tps": 146.1,
+        "pred_n": 133,
+        "finish": "stop",
+        "ok": true
+      },
+      "sched_5t2m": {
+        "tps": 120.3,
+        "pred_n": 1481,
+        "finish": "stop",
+        "ok": true
+      },
+      "ttl_lru": {
+        "tps": 131.2,
+        "pred_n": 1094,
+        "finish": "stop",
+        "ok": true
+      }
+    }
+  },
+  "niah_128k": {
+    "recall_pct": 100.0,
+    "tps": 104.0,
+    "finish": "stop",
+    "vram_peak": 7118,
+    "min_free": 839,
+    "err1450": false
+  },
+  "c1_ar_fp32": {
+    "p50": 72.2,
+    "peak": 72.3,
+    "all": [
+      72.2,
+      72.2,
+      72.3
+    ],
+    "vram_peak": 6516,
+    "min_free": 1441,
+    "err1450": false
+  },
+  "c16_fp8": {
+    "steady_decode_agg_tps": 212.6,
+    "tot_tok": 8192,
+    "vram_peak": 7034,
+    "min_free": 923,
+    "err1450": false,
+    "hit_log": "12-31 14:30:06 basalt serve: decode expert cache hit rate: 100.0% (1310385 hits / 1310400 lookups)"
+  }
+}

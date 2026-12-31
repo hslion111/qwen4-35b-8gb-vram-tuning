@@ -1,0 +1,44 @@
+{
+  "arm": "p1_mtp_sw32_e2",
+  "spec": 4,
+  "adapt_swaps": 32,
+  "adapt_every": 2,
+  "p50_tps": 134.7,
+  "peak_tps": 138.4,
+  "spread_pct": 13.14,
+  "ms_per_win": 22.8,
+  "draft_gpu_ms": 1.685,
+  "idle_dv_ms": 1.771,
+  "run_entry_ms": 1.507,
+  "swap_in_mib": 2187.9,
+  "swap_out_mib": 1596.4,
+  "hit_rate": 89.9,
+  "vram_peak_mib": 7359,
+  "min_free_mib": 598,
+  "reqs": [
+    {
+      "label": "warmup",
+      "dec": 129.0,
+      "pp": 2314.4,
+      "acc_w": 1.798
+    },
+    {
+      "label": "r1",
+      "dec": 120.7,
+      "pp": 2421.4,
+      "acc_w": 1.455
+    },
+    {
+      "label": "r2",
+      "dec": 134.7,
+      "pp": 2420.2,
+      "acc_w": 1.798
+    },
+    {
+      "label": "r3",
+      "dec": 138.4,
+      "pp": 2433.2,
+      "acc_w": 1.909
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "json": {
+    "pn": 13772,
+    "pred_n": 512,
+    "pred_ms": 3473.8,
+    "dec": 142.8,
+    "pp": 2333.7,
+    "ttft_s": 5.901,
+    "draft_n": 445,
+    "draft_acc": 363,
+    "avg_acc": 2.436,
+    "ms_per_win": 23.314,
+    "finish": "length"
+  },
+  "qa": {
+    "pn": 13742,
+    "pred_n": 90,
+    "pred_ms": 779.3,
+    "dec": 115.5,
+    "pp": 2373.3,
+    "ttft_s": 5.79,
+    "draft_n": 91,
+    "draft_acc": 59,
+    "avg_acc": 1.903,
+    "ms_per_win": 25.139,
+    "finish": "stop",
+    "ok1": true,
+    "ok2": true,
+    "recall_pct": 100.0
+  },
+  "tel": {
+    "vram_peak": 7188,
+    "min_free": 769,
+    "pl_min_w": 105.0,
+    "pw_p95_w": 98.88,
+    "gr_max_mhz": 2760,
+    "mem_max_mhz": 8575,
+    "samples": 181,
+    "err1450": false
+  },
+  "caps": [
+    "12-31 19:47:23 basalt generate: elastic KV: 4096 cells backed per session, the other 0.08 GiB of KV are the expert cache's last 72 slots until a request needs them",
+    "12-31 19:47:30 basalt serve: elastic KV: 14196 cells backed (+66 MiB), the expert cache 3875 -> 3547 slots, in 45.3 ms",
+    "12-31 19:47:39 basalt serve: elastic KV: 16384 cells backed (+16 MiB), the expert cache 3547 -> 3547 slots, in 5.6 ms",
+    "12-31 19:47:40 basalt serve: elastic KV: 16384 -> 14196 cells backed, the expert cache 3547 -> 3547 slots, in 6.0 ms"
+  ],
+  "shrinks": [
+    "12-31 19:47:30 basalt serve: elastic KV shrink pass 0: add=66 MiB room=-254 MiB freed=298 MiB (total=298 MiB) slots=3875 -> 3605",
+    "12-31 19:47:30 basalt serve: elastic KV shrink pass 1: add=66 MiB room=44 MiB freed=64 MiB (total=362 MiB) slots=3875 -> 3547"
+  ],
+  "hits_last": "12-31 19:47:46 basalt serve: decode expert cache hit rate: 83.0% (32680 hits / 39360 lookups)",
+  "init_slots": "12-31 19:47:23 basalt generate: expert cache 3916 slots, 4.27 GiB of VRAM; policy is PROFILE, ranked by routing frequency, no eviction.",
+  "drafter_lines": [
+    "12-31 19:47:23 basalt dflash2: lane 0: 8 tap rows (8 scratch, device taps), 2.1 MiB on the device",
+    "12-31 19:47:23 basalt dflash2: lane 1: 2048 tap rows (256 scratch, mapped host taps), 15.5 MiB on the device"
+  ]
+}

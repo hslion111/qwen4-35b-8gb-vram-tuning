@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "model": "C:\\basalt_tmp\\Qwen4-35B-A3B-GSQ-RCO-IQ2_S-MTP.basalt",
+      "alias": "qwen4-probe",
+      "gpu": 0,
+      "kv": "nvfp4",
+      "max-context": 4096,
+      "max-running": 16,
+      "ple-io": "direct",
+      "prefill": 4096,
+      "spec": 0,
+      "pool-workers": 16,
+      "expert-cache": 3800,
+      "vram-reserve-mib": 256,
+      "ram-reserve-mib": 512,
+      "release-vram-commit": true,
+      "conversation-cache-mib": 0
+    }
+  ],
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8080
+  }
+}

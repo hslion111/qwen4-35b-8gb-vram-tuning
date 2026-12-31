@@ -1,0 +1,18 @@
+{
+  "arm": "a2_c16_ec4100",
+  "status": "LOAD_FAIL",
+  "config": {
+    "arm": "a2_c16_ec4100",
+    "conc": 16,
+    "spec": 0,
+    "drafter": "none",
+    "ple_io": "direct",
+    "expert_cache": "4100",
+    "pool_workers": 14,
+    "max_ctx": 4096,
+    "max_tokens": 512,
+    "warmup_tokens": 128,
+    "repeats": 1
+  },
+  "error": "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe\n[server] ready    http://127.0.0.1:8080/v1  openai+anthropic  stats http://127.0.0.1:8080/\n[server] qwen4-probe  kv=nvfp4 ctx=4096 ple-io=direct prefill=4096 pool=14 reserve=256MiB ram-reserve=512MiB release-vram-commit ram-cache=0MiB expert-cache=4100 max-running=16 verify-window=0 temp=1.0 top_p=0.95 top_k=20\n[server] engine log: C:\\Users\\admin\\.cache\\basalt\\b2cbe951654f766b\\engine.log\n[server] planning weight allocation\n[server] kv       1.4GiB cuda0 slots=16x4096\n[server] error: qwen4-probe did not load: --expert-cache 4100: only 3934 fit (3.82 GiB free, 256 MiB reserve); use a smaller value or auto\n[server] engine log: C:\\Users\\admin\\.cache\\basalt\\b2cbe951654f766b\\engine.log\n[server] stopped\n"
+}

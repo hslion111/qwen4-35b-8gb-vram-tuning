@@ -1,0 +1,252 @@
+{
+  "test_a": {
+    "runs_t1": [
+      {
+        "pn": 4,
+        "pred_n": 240,
+        "pred_ms": 1225.0,
+        "dec": 195.9,
+        "pp": 138.4,
+        "ttft_s": 0.029,
+        "draft_n": 262,
+        "draft_acc": 204,
+        "avg_acc": 5.667,
+        "ms_per_win": 34.028,
+        "finish": "stop"
+      },
+      {
+        "pn": 1,
+        "pred_n": 156,
+        "pred_ms": 792.8,
+        "dec": 196.8,
+        "pp": 147.1,
+        "ttft_s": 0.007,
+        "draft_n": 158,
+        "draft_acc": 131,
+        "avg_acc": 5.24,
+        "ms_per_win": 31.712,
+        "finish": "stop"
+      },
+      {
+        "pn": 1,
+        "pred_n": 115,
+        "pred_ms": 680.6,
+        "dec": 169.0,
+        "pp": 151.5,
+        "ttft_s": 0.007,
+        "draft_n": 117,
+        "draft_acc": 89,
+        "avg_acc": 3.423,
+        "ms_per_win": 26.177,
+        "finish": "stop"
+      },
+      {
+        "pn": 1,
+        "pred_n": 243,
+        "pred_ms": 1138.8,
+        "dec": 213.4,
+        "pp": 151.5,
+        "ttft_s": 0.007,
+        "draft_n": 238,
+        "draft_acc": 211,
+        "avg_acc": 6.594,
+        "ms_per_win": 35.587,
+        "finish": "stop"
+      },
+      {
+        "pn": 1,
+        "pred_n": 90,
+        "pred_ms": 485.1,
+        "dec": 185.5,
+        "pp": 153.8,
+        "ttft_s": 0.006,
+        "draft_n": 92,
+        "draft_acc": 75,
+        "avg_acc": 5.0,
+        "ms_per_win": 32.34,
+        "finish": "stop"
+      }
+    ],
+    "run_t0": {
+      "pn": 1,
+      "pred_n": 180,
+      "pred_ms": 826.1,
+      "dec": 217.9,
+      "pp": 151.5,
+      "ttft_s": 0.007,
+      "draft_n": 166,
+      "draft_acc": 153,
+      "avg_acc": 5.667,
+      "ms_per_win": 30.596,
+      "finish": "stop"
+    },
+    "stats_t1": {
+      "min": 169.0,
+      "p50": 195.9,
+      "mean": 192.12,
+      "max": 213.4,
+      "spread_pct": 22.66
+    },
+    "tel": {
+      "vram_peak": 7434,
+      "min_free": 523,
+      "pl_min_w": 105.0,
+      "pw_p95_w": 92.02,
+      "gr_max_mhz": 2775,
+      "mem_max_mhz": 8575,
+      "samples": 135,
+      "err1450": false
+    },
+    "caps": [
+      "12-31 19:03:40 basalt generate: elastic KV: 4096 cells backed per session, the other 0.09 GiB of KV are the expert cache's last 105 slots until a request needs them",
+      "12-31 19:03:50 basalt serve: elastic KV: 3520 cells backed (+2 MiB), the expert cache 5022 -> 4745 slots, in 43.8 ms"
+    ],
+    "hits_last": "12-31 19:03:56 basalt serve: decode expert cache hit rate: 95.2% (59404 hits / 62400 lookups)",
+    "init_slots": "12-31 19:03:40 basalt generate: expert cache 5076 slots, 4.61 GiB of VRAM; policy is PROFILE, ranked by routing frequency, no eviction."
+  },
+  "test_b": {
+    "ctx_16k": {
+      "json": {
+        "pn": 13771,
+        "pred_n": 512,
+        "pred_ms": 2953.4,
+        "dec": 173.4,
+        "pp": 2396.1,
+        "ttft_s": 5.747,
+        "draft_n": 508,
+        "draft_acc": 414,
+        "avg_acc": 4.224,
+        "ms_per_win": 30.137,
+        "finish": "length"
+      },
+      "qa": {
+        "pn": 13741,
+        "pred_n": 57,
+        "pred_ms": 369.8,
+        "dec": 154.1,
+        "pp": 2174.4,
+        "ttft_s": 6.319,
+        "draft_n": 73,
+        "draft_acc": 44,
+        "avg_acc": 3.385,
+        "ms_per_win": 28.446,
+        "finish": "stop",
+        "ok1": true,
+        "ok2": true,
+        "recall_pct": 100.0
+      },
+      "tel": {
+        "vram_peak": 7434,
+        "min_free": 523,
+        "pl_min_w": 105.0,
+        "pw_p95_w": 88.72,
+        "gr_max_mhz": 2775,
+        "mem_max_mhz": 8575,
+        "samples": 196,
+        "err1450": false
+      },
+      "caps": [
+        "12-31 19:04:05 basalt generate: elastic KV: 4096 cells backed per session, the other 0.09 GiB of KV are the expert cache's last 105 slots until a request needs them",
+        "12-31 19:04:15 basalt serve: elastic KV: 14196 cells backed (+78 MiB), the expert cache 5022 -> 4407 slots, in 104.7 ms",
+        "12-31 19:04:22 basalt serve: elastic KV: 16384 cells backed (+20 MiB), the expert cache 4407 -> 3302 slots, in 10.9 ms",
+        "12-31 19:04:23 basalt serve: elastic KV: 16384 -> 14196 cells backed, the expert cache 3302 -> 3302 slots, in 0.7 ms"
+      ],
+      "hits_last": "12-31 19:04:30 basalt serve: decode expert cache hit rate: 72.6% (20220 hits / 27840 lookups)",
+      "init_slots": "12-31 19:04:05 basalt generate: expert cache 5076 slots, 4.61 GiB of VRAM; policy is PROFILE, ranked by routing frequency, no eviction."
+    },
+    "ctx_64k": {
+      "json": {
+        "pn": 58010,
+        "pred_n": 512,
+        "pred_ms": 3093.8,
+        "dec": 160.3,
+        "pp": 2693.3,
+        "ttft_s": 21.538,
+        "draft_n": 470,
+        "draft_acc": 369,
+        "avg_acc": 2.58,
+        "ms_per_win": 21.635,
+        "finish": "length"
+      },
+      "qa": {
+        "pn": 57980,
+        "pred_n": 36,
+        "pred_ms": 248.7,
+        "dec": 144.8,
+        "pp": 2686.8,
+        "ttft_s": 21.58,
+        "draft_n": 41,
+        "draft_acc": 25,
+        "avg_acc": 2.273,
+        "ms_per_win": 22.609,
+        "finish": "stop",
+        "ok1": true,
+        "ok2": true,
+        "recall_pct": 100.0
+      },
+      "tel": {
+        "vram_peak": 7442,
+        "min_free": 515,
+        "pl_min_w": 105.0,
+        "pw_p95_w": 94.83,
+        "gr_max_mhz": 2775,
+        "mem_max_mhz": 8575,
+        "samples": 411,
+        "err1450": false
+      },
+      "caps": [
+        "12-31 19:04:39 basalt generate: elastic KV: 4096 cells backed per session, the other 0.14 GiB of KV are the expert cache's last 149 slots until a request needs them",
+        "12-31 19:04:48 basalt serve: elastic KV: 65528 cells backed (+124 MiB), the expert cache 4861 -> 4407 slots, in 142.5 ms"
+      ],
+      "hits_last": "12-31 19:05:35 basalt serve: decode expert cache hit rate: 84.0% (14253 hits / 16960 lookups)",
+      "init_slots": "12-31 19:04:39 basalt generate: expert cache 4912 slots, 4.46 GiB of VRAM; policy is PROFILE, ranked by routing frequency, no eviction."
+    },
+    "ctx_128k": {
+      "json": {
+        "pn": 118970,
+        "pred_n": 512,
+        "pred_ms": 3240.3,
+        "dec": 158.0,
+        "pp": 2500.2,
+        "ttft_s": 47.585,
+        "draft_n": 507,
+        "draft_acc": 390,
+        "avg_acc": 3.197,
+        "ms_per_win": 26.56,
+        "finish": "length"
+      },
+      "qa": {
+        "pn": 118940,
+        "pred_n": 65,
+        "pred_ms": 336.9,
+        "dec": 192.9,
+        "pp": 2474.5,
+        "ttft_s": 48.066,
+        "draft_n": 57,
+        "draft_acc": 52,
+        "avg_acc": 4.0,
+        "ms_per_win": 25.915,
+        "finish": "stop",
+        "ok1": true,
+        "ok2": true,
+        "recall_pct": 100.0
+      },
+      "tel": {
+        "vram_peak": 7442,
+        "min_free": 515,
+        "pl_min_w": 105.0,
+        "pw_p95_w": 92.31,
+        "gr_max_mhz": 2760,
+        "mem_max_mhz": 8575,
+        "samples": 772,
+        "err1450": false
+      },
+      "caps": [
+        "12-31 19:05:44 basalt generate: elastic KV: 4096 cells backed per session, the other 0.23 GiB of KV are the expert cache's last 250 slots until a request needs them",
+        "12-31 19:05:54 basalt serve: elastic KV: 131064 cells backed (+220 MiB), the expert cache 4858 -> 3302 slots, in 118.2 ms"
+      ],
+      "hits_last": "12-31 19:07:33 basalt serve: decode expert cache hit rate: 74.1% (16828 hits / 22720 lookups)",
+      "init_slots": "12-31 19:05:44 basalt generate: expert cache 4910 slots, 4.46 GiB of VRAM; policy is PROFILE, ranked by routing frequency, no eviction."
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "s4d_16k_bf16": {
+    "scene_b_json_p50": 152.2,
+    "scene_b_json_peak": 156.8,
+    "scene_b_acc_p50": 1.573,
+    "qa_4096": {
+      "strict_json": {
+        "finish": "stop",
+        "tokens": 141,
+        "dec_tps": 182.6,
+        "head": "{\"timestamp\": \"2026-12-30T10:00:01Z\", \"level\": \"WARN\", \"service\": \"auth\", \"user\": \"alice\", \"code\": 429, \"retry_ms\": 1500}"
+      },
+      "sched_5t2m": {
+        "finish": "stop",
+        "tokens": 487,
+        "dec_tps": 149.3,
+        "head": "## Optimal Makespan: **11**\n\n**Lower bound:** Chain B\u2192D\u2192E = 3+2+6 = 11, so makespan \u2265 11. Achieved below.\n\n**Schedule**\n\n| Machine | Task | Start | End |\n|---|---|---|---|\n| M1 | A"
+      },
+      "ttl_lru": {
+        "finish": "stop",
+        "tokens": 2408,
+        "dec_tps": 156.8,
+        "head": "# TTLLRUCache\n\n```python\nimport threading\nimport time\nfrom collections import OrderedDict\nfrom typing import Any, Hashable, Optional\n\n\nclass TTLLRUCache:\n    \"\"\"Thread-safe cache w"
+      }
+    },
+    "vram_peak_mib": 6936,
+    "min_free_mib": 1021,
+    "err1450": false,
+    "spill_pct": 0.0,
+    "gdn_log": "12-31 01:49:47 basalt gdn: recurrent state S dtype=bf16 (30.0 MiB/slot)",
+    "hit_log": "12-31 01:52:43 basalt serve: decode expert cache hit rate: 90.8% (462667 hits / 509760 lookups)"
+  },
+  "s4d_niah128k_bf16": {
+    "recall_pct": 100.0,
+    "n1": true,
+    "n2": true,
+    "finish": "stop",
+    "dec_tps": 133.7,
+    "vram_peak_mib": 6884,
+    "min_free_mib": 1073,
+    "err1450": false,
+    "spill_pct": 0.0,
+    "gdn_log": "12-31 01:53:10 basalt gdn: recurrent state S dtype=bf16 (30.0 MiB/slot)",
+    "hit_log": "12-31 01:54:31 basalt serve: decode expert cache hit rate: 87.7% (82191 hits / 93760 lookups)"
+  },
+  "s4d_c16_fp8": {
+    "steady_decode_tps_p50": 363,
+    "wall_runs": [
+      [
+        183.09,
+        8192,
+        44.74
+      ],
+      [
+        182.64,
+        8192,
+        44.85
+      ]
+    ],
+    "vram_peak_mib": 7050,
+    "min_free_mib": 907,
+    "err1450": false,
+    "spill_pct": 0.0,
+    "gdn_log": "12-31 01:54:46 basalt gdn: recurrent state S dtype=fp8 (15.0 MiB/slot)",
+    "hit_log": "12-31 01:57:23 basalt serve: decode expert cache hit rate: 100.0% (1307840 hits / 1307840 lookups)"
+  }
+}

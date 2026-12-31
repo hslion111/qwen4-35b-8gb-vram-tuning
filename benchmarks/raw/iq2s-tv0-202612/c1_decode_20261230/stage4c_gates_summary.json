@@ -1,0 +1,11 @@
+{
+  "s4c_16k_bf16": {
+    "error": "HTTP Error 500: Internal Server Error"
+  },
+  "s4c_niah128k_bf16": {
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  "s4c_c16_fp8": {
+    "error": "HTTP Error 503: Service Unavailable"
+  }
+}

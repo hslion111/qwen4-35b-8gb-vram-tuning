@@ -1,0 +1,6 @@
+{
+  "arm": "ec_dir_16k_5200",
+  "expert_cache_req": 5200,
+  "status": "LOAD_FAIL",
+  "error": "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe\n[server] ready    http://127.0.0.1:8080/v1  openai+anthropic  stats http://127.0.0.1:8080/\n[server] qwen4-probe  kv=nvfp4 ctx=131072 kv-resident=16384 ple-io=direct prefill=4096 drafter=mtp pool=14 expert-cache=5200 reserve=256MiB ram-reserve=512MiB release-vram-commit ram-cache=0MiB verify-window=6 requested-spec=4 temp=1.0 top_p=0.95 top_k=20\n[server] engine log: C:\\Users\\admin\\.cache\\basalt\\b2cbe951654f766b\\engine.log\n[server] planning weight allocation\n[server] kv       0.2GiB cuda0 slots=1x131072 draft=0.0GiB\n[server] error: qwen4-probe did not load: --expert-cache 5200: only 4908 fit (4.71 GiB free, 256 MiB reserve); use a smaller value or auto\n[server] engine log: C:\\Users\\admin\\.cache\\basalt\\b2cbe951654f766b\\engine.log\n[server] stopped\n"
+}

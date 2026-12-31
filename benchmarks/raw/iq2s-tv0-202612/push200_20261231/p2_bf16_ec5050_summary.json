@@ -1,0 +1,42 @@
+{
+  "tag": "p2_bf16_ec5050",
+  "ec_asked": 5050,
+  "p50": 139.8,
+  "peak": 155.7,
+  "spread_pct": 12.3,
+  "acc_p50": 1.723,
+  "vram_peak": 7018,
+  "min_free": 939,
+  "err1450": false,
+  "hit_log": "12-31 02:25:24 basalt serve: decode expert cache hit rate: 84.3% (76839 hits / 91200 lookups)",
+  "timing": "12-31 02:25:24 basalt decode timing: 78 windows, slot 0, avg T 3.63, 3.27 tokens/window, 20.11 ms/window: shared verify 18.50",
+  "stage": "12-31 02:25:24 basalt batch GPU stages (ms/window): GDN layers: hc-read0 1.41 q8+qkv/q-idx gemv 1.85 conv 0.53 ab 0.02 z 0.02 rec 0.10 out-proj 0.89 hc-read1+router 1.69 shared+quant 0.66 waitA 0.02 VRAM hits 4.08 waitB 0.02 PCIe grp 0.02 waitCPU 0.86 copy+combine 0.24 (gap) 0.02 head 1.55 | QSA layers: hc-read0 0.38 q8+kv-idx 0.70 k/v+norm-rope 0.01 kv+idx append 0.01 q+q-idx 0.07 scores+topk 0.01 kv-resolve 0.01 attention 0.14 gate 0.01 out-proj 0.30 hc-read1+router 0.57 shared+quant 0.22 waitA 0.01 VRAM hits 1.39 waitB 0.01 PCIe grp 0.01 waitCPU 0.19 copy+combine 0.08 (gap) 0.01 | total 18.07 ms/window over 79 windows | graph launch 0.088 ms/window | GPU idle verify->draft 0.228, draft GPU 1.435, idle draft->verify 0.448 ms | host ms/window: peer/copy sync 0.007 profile read 0.081 host sample 0.000 run tail 0.000 commit 0.033 emit 0.000 draft stage 0.030 draft launch 0.025 draft wait 1.289 draft sync 0.001 draft prof read 0.055 run entry 0.169 stage+ple 0.003 dm_sync 0.003 peer launch 0.000 graph launch 0.096 adapt join 0.000 observe 0.000 apply_pending 0.000 window/penalty 0.000 adapt thread 0.000 commit GPU 0.336 commit>draft 0.308 verify>commit 1.530 | graph start->layer0 0.010 ms",
+  "caps": [
+    "12-31 02:24:15 basalt generate: expert cache 4883 slots, 4.44 GiB of VRAM; policy is PROFILE, ranked by routing frequency, no eviction.",
+    "12-31 02:24:55 basalt serve: batch window graphs: +48 MiB, the expert cache 4883 -> 4832 slots, in 2062.9 ms",
+    "12-31 02:25:07 basalt serve: elastic KV: 3544 cells backed (+2 MiB), the expert cache 4832 -> 4603 slots, in 11037.8 ms"
+  ],
+  "runs": [
+    {
+      "dec_tps": 139.8,
+      "acc": 1.723,
+      "pred_n": 512,
+      "pred_ms": 3661.1,
+      "wall_s": 4.16
+    },
+    {
+      "dec_tps": 155.7,
+      "acc": 1.844,
+      "pred_n": 512,
+      "pred_ms": 3185.5,
+      "wall_s": 3.89
+    },
+    {
+      "dec_tps": 138.5,
+      "acc": 1.51,
+      "pred_n": 512,
+      "pred_ms": 3582.0,
+      "wall_s": 4.04
+    }
+  ]
+}

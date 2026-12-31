@@ -1,0 +1,182 @@
+{
+  "track_a_sp4": {
+    "json_p50": 163.2,
+    "json_peak": 172.1,
+    "json_runs": [
+      {
+        "dec_tps": 163.2,
+        "acc": 2.18,
+        "pred_n": 512,
+        "wall_s": 3.51,
+        "finish": "length",
+        "content": "[\n  {\"id\": 1, \"service\": \"worker-01\", \"region\": \"us-west-2\", \"status\": \"healthy\", \"cpu_pct\": 12.5, \"mem_mib\": 1024, \"latency_ms\": 4.2, \"retries\": 0},\n  {\"id\": 2, \"service\": \"worker-02\", \"region\": \"us-west-2\", \"status\": \"healthy\", \"cpu_pct\": 18.3, \"mem_mib\": 1180, \"latency_ms\": 5.1, \"retries\": 0},\n  {\"id\": 3, \"service\": \"worker-03\", \"region\": \"us-west-2\", \"status\": \"degraded\", \"cpu_pct\": 63.9, \"mem_mib\": 1536, \"latency_ms\": 41.7, \"retries\": 0},\n  {\"id\": 4, \"service\": \"worker-04\", \"region\": \"us-east-1\", \"status\": \"healthy\", \"cpu_pct\": 9.8, \"mem_mib\": 980, \"latency_ms\": 3.6, \"retries\": 0},\n  {\"id\": 5, \"service\": \"worker-05\", \"region\": \"us-east-1\", \"status\": \"healthy\", \"cpu_pct\": 22.4, \"mem_mib\": 1310, \"latency_ms\": 6.9, \"retries\": 0},\n  {\"id\": 6, \"service\": \"worker-06\", \"region\": \"us-east-1\", \"status\": \"down"
+      },
+      {
+        "dec_tps": 172.1,
+        "acc": 2.048,
+        "pred_n": 512,
+        "wall_s": 3.34,
+        "finish": "length",
+        "content": "[\n  {\"id\": 1, \"service\": \"worker-01\", \"region\": \"us-west-2\", \"status\": \"healthy\", \"cpu_pct\": 12.5, \"mem_mib\": 1024, \"latency_ms\": 4.2, \"retries\": 0},\n  {\"id\": 2, \"service\": \"worker-02\", \"region\": \"us-west-2\", \"status\": \"healthy\", \"cpu_pct\": 18.3, \"mem_mib\": 1152, \"latency_ms\": 5.1, \"retries\": 0},\n  {\"id\": 3, \"service\": \"worker-03\", \"region\": \"us-east-1\", \"status\": \"healthy\", \"cpu_pct\": 22.7, \"mem_mib\": 1280, \"latency_ms\": 6.4, \"retries\": 1},\n  {\"id\": 4, \"service\": \"worker-04\", \"region\": \"us-east-1\", \"status\": \"degraded\", \"cpu_pct\": 64.9, \"mem"
+      },
+      {
+        "dec_tps": 149.9,
+        "acc": 1.599,
+        "pred_n": 512,
+        "wall_s": 3.79,
+        "finish": "length",
+        "content": "[\"worker-01\" through \"worker-25\" \u2014 note: your instruction ends with \"Set 2.\", which appears truncated. I've assumed id=2 should mirror id=1's baseline values and that the rest increment naturally. Let me know if you meant something specific for id=2.]\n\n[\n  {\"id\": 1, \"service\": \"worker-01\", \"region\": \"us-west-2\", \"status\": \"healthy\", \"cpu_pct\": 12.5, \"mem_mib\": 1024, \"latency_ms\": 4.2, \"retries\": 0},\n  {\"id\": 2, \"service\": \"worker-02\", \"region\": \"us-west-2\", \"status\": \"healthy\", \"cpu_pct\": 12.5, \"mem_mib\": 1024, \"latency_ms\": 4.2, \"retries\": 0},\n  {\"id\": 3, \"service\": \"worker-03\", \"region\": \"us-west-2\", \"status\": \"healthy\", \"cpu_pct\": 18.3, \"mem_mib\": 128"
+      }
+    ],
+    "code_p50": 130.4,
+    "code_peak": 143.2,
+    "code_runs": [
+      {
+        "dec_tps": 129.0,
+        "acc": 1.276,
+        "pred_n": 512,
+        "wall_s": 4.19,
+        "finish": "length",
+        "content": "# TTL + LRU Cache\n\nBelow is a complete, documented, thread\u2011safe implementation followed by pytest tests.\n\n> **Note:** I interpreted the trailing `Var 0.` as ambiguous (it isn't valid Python syntax and appears to be a truncated placeholder). If you meant a specific variable name or initial value, let me know and I'll adjust.\n\n---\n\n## `ttllru_cache.py`\n\n```python\n\"\"\"\nttllru_cache.py\n\nA thread-safe TTL (Time-To-Live) + LRU (Least-Recently-Used) cache.\n\nDesign:\n    * Backed by collections.OrderedDict, whose iteration order (oldest -> newest)\n      naturally models LRU eviction when combined with move_to_end().\n    * All state mutation is guarded by a threading.RLock (re-entrant, so public\n      methods may safely call other public methods internally).\n    * Expiration is measured with time.monotonic(), which is immune to\n      wall-clock adjustments (NTP steps, DST, manual clock changes).\n\nComplexity: get/put/delete are O(1) amortized. evict_expired is O(n) in the\nnumber of stored entries.\n\nExample:\n    cache"
+      },
+      {
+        "dec_tps": 143.2,
+        "acc": 1.473,
+        "pred_n": 512,
+        "wall_s": 3.86,
+        "finish": "length",
+        "content": "Here's a complete, thread-safe implementation with comprehensive documentation and tests.\n\n### Implementation (`ttllru_cache.py`)\n\n```python\nimport time\nimport threading\nfrom collections import OrderedDict\nfrom dataclasses import dataclass, field\nfrom typing import Any, Optional, Tuple\n\n\n@dataclass\nclass CacheEntry:\n    \"\"\"Internal storage structure for a cache item.\"\"\"\n    value: Any\n    expires_at: float  # Monotonic timestamp when this entry becomes invalid\n\n    def is_expired(self) -> bool:\n        \"\"\"Check if the entry has exceeded its TTL.\"\"\"\n        return time.monotonic() >= self.expires_at\n\n\n@dataclass\nclass CacheStats:\n    \"\"\"Snapshot of cache performance metrics.\"\"\"\n    hits: int = 0\n    misses: int = 0\n    evictions: int = 0  # Removals due to TTL expiration or LRU capacity\n    deletes: int = 0    # Manual removals via .delete()\n    size: int = 0\n    maxsize: int = 0\n    ttl_seconds: float = 0.0\n\n\nclass TTLLRUCache:\n    \"\"\"\n    A Thread-Safe Time-To-Live (TTL"
+      },
+      {
+        "dec_tps": 130.4,
+        "acc": 1.16,
+        "pred_n": 512,
+        "wall_s": 4.27,
+        "finish": "length",
+        "content": "# `TTLLRUCache` \u2014 Thread\u2011Safe TTL + LRU Cache (Variant 2)\n\n## Implementation\n\n```python\n\"\"\"\nttllru.py \u2014 A thread-safe TTL (time-to-live) LRU cache.\n\nBehaviour summary\n-----------------\n* Capacity bound  : at most `maxsize` live entries; the least-recently-used entry\n                    is evicted when capacity is exceeded.\n* Time bound      : every entry expires `ttl_s` seconds after it was written.\n                    Expired entries are treated as absent and removed lazily.\n* Recency         : `get()` and a successful `put()` on an existing key mark the\n                    key as most-recently-used; the oldest key sits at the front\n                    of the OrderedDict and is evicted first.\n* Statistics      : `hits`, `misses`, `evictions`, `size` (always *live* size).\n* Concurrency     : every public method takes the re-entrant lock, so the cache is\n                    safe to share across threads. The lock protects the dict, the\n                    counters and all timestamp bookkeeping.\n\nNotes / limitations\n-------------------\n* No background sweeper thread: expiration is"
+      }
+    ],
+    "qa": {
+      "strict_json": {
+        "finish": "stop",
+        "tok": 77,
+        "dec": 171.2
+      },
+      "sched_5t2m": {
+        "finish": "stop",
+        "tok": 444,
+        "dec": 156.3
+      },
+      "ttl_lru": {
+        "finish": "stop",
+        "tok": 1861,
+        "dec": 164.0
+      }
+    },
+    "vram": 6986,
+    "free": 971,
+    "err1450": false,
+    "hit": "12-31 02:31:47 basalt serve: decode expert cache hit rate: 89.1% (261926 hits / 294080 lookups)",
+    "timing": "12-31 02:31:47 basalt decode timing: 220 windows, slot 0, avg T 4.17, 3.73 tokens/window, 19.96 ms/window: shared verify 18.50"
+  },
+  "track_a_sp6": {
+    "json_p50": 156.4,
+    "json_peak": 158.9,
+    "json_runs": [
+      {
+        "dec_tps": 154.8,
+        "acc": 1.943,
+        "pred_n": 512,
+        "wall_s": 3.86,
+        "finish": "length",
+        "content": "[\n  {\"id\": 1, \"service\": \"worker-01\", \"region\": \"us-west-2\", \"status\": \"healthy\", \"cpu_pct\": 12.5, \"mem_mib\": 1024, \"latency_ms\": 4.2, \"retries\": 0},\n  {\"id\": 2, \"service\": \"worker-02\", \"region\": \"us-west-2\", \"status\": \"healthy\", \"cpu_pct\": 34.1, \"mem_mib\": 1536, \"latency_ms\": 6.8, \"retries\": 0},\n  {\"id\": 3, \"service\": \"worker-03\", \"region\": \"us-east-1\", \"status\": \"healthy\", \"cpu_pct\": 48.7, \"mem_mib\": 2048, \"latency_ms\": 9.3, \"retries\": 1},\n  {\"id\": 4, \"service\": \"worker-04\", \"region\": \"us-east-1\", \"status\": \"degraded\", \"cpu_pct\": 78.2, \"mem"
+      },
+      {
+        "dec_tps": 158.9,
+        "acc": 2.048,
+        "pred_n": 512,
+        "wall_s": 3.54,
+        "finish": "length",
+        "content": "[\n  {\"id\": 1, \"service\": \"worker-01\", \"region\": \"us-west-2\", \"status\": \"healthy\", \"cpu_pct\": 12.5, \"mem_mib\": 1024, \"latency_ms\": 4.2, \"retries\": 0},\n  {\"id\": 2, \"service\": \"worker-02\", \"region\": \"us-west-2\", \"status\": \"healthy\", \"cpu_pct\": 18.3, \"mem_mib\": 1180, \"latency_ms\": 5.1, \"retries\": 0},\n  {\"id\": 3, \"service\": \"worker-03\", \"region\": \"us-east-1\", \"status\": \"healthy\", \"cpu_pct\": 9.7, \"mem_mib\": 860, \"latency_ms\": 3.8, \"retries\": 0},\n  {\"id\": 4, \"service\": \"worker-04\", \"region\": \"us-east-1\", \"status\": \"degraded\", \"cpu_pct\": 74.2, \"mem_mib"
+      },
+      {
+        "dec_tps": 156.4,
+        "acc": 2.012,
+        "pred_n": 512,
+        "wall_s": 3.65,
+        "finish": "length",
+        "content": "```json\n[\n  {\"id\": 1, \"service\": \"worker-01\", \"region\": \"us-west-2\", \"status\": \"healthy\", \"cpu_pct\": 12.5, \"mem_mib\": 1024, \"latency_ms\": 4.2, \"retries\": 0},\n  {\"id\": 2, \"service\": \"worker-02\", \"region\": \"us-east-1\", \"status\": \"healthy\", \"cpu_pct\": 34.1, \"mem_mib\": 2048, \"latency_ms\": 8.7, \"retries\": 1},\n  {\"id\": 3, \"service\": \"worker-03\", \"region\": \"eu-central-1\", \"status\": \"healthy\", \"cpu_pct\": 22.8, \"mem_mib\": 1536, \"latency_ms\": 6.3, \"retries\": 0},\n  {\"id\": 4, \"service\": \"worker-04\", \"region\": \"ap-southeast-1\", \"status\": \"degraded\", \"cpu_pct\": 78"
+      }
+    ],
+    "code_p50": 133.1,
+    "code_peak": 134.3,
+    "code_runs": [
+      {
+        "dec_tps": 133.1,
+        "acc": 1.485,
+        "pred_n": 512,
+        "wall_s": 4.14,
+        "finish": "length",
+        "content": "# TTL + LRU Cache\n\n```python\n\"\"\"\nttllrucache.py\n==============\n\nA thread-safe, fixed-size cache that combines:\n\n  * **LRU eviction**  -- when the cache is full, the least-recently-used\n    entry is dropped.\n  * **TTL expiry**    -- every entry lives for at most ``ttl_s`` seconds and\n    is removed (lazily) once it goes stale.\n\nThe implementation is built on :class:`collections.OrderedDict` (insertion\norder == recency order, oldest at the front) and guarded by a\n:class:`threading.RLock` so that all public methods are safe to call from\nmultiple threads concurrently.\n\nTypical usage::\n\n    cache = TTLLRUCache(maxsize=128, ttl_s=60.0)\n    cache.put(\"user:42\", {\"name\": \"Ada\"})\n    user = cache.get(\"user:42\")          # -> {\"name\": \"Ada\"} or None\n\"\"\"\n\nfrom __future__ import annotations\n\nimport threading\nimport time\nfrom collections import OrderedDict\nfrom dataclasses import dataclass\nfrom typing import Any, Optional\n\n__all__ ="
+      },
+      {
+        "dec_tps": 134.3,
+        "acc": 1.37,
+        "pred_n": 512,
+        "wall_s": 4.01,
+        "finish": "length",
+        "content": "# `TTLLRUCache` \u2014 Thread-Safe TTL + LRU Cache\n\n## Design notes\n\n| Concern | Approach |\n|---|---|\n| Ordering | `OrderedDict` \u2014 most-recently-used item is moved to the end; eviction takes from the front. |\n| TTL | Absolute deadline computed with `time.monotonic()` (immune to wall-clock/NTP jumps). |\n| Thread safety | Every public method takes the `RLock`. Callers may pass a `callable` factory into `get()`, which is invoked **while holding the lock** (documented caveat + `RLock` makes re-entrant use from the same thread safe). |\n| Expiry policy | Lazy: entries are dropped on read; `evict_expired()` proactively sweeps the whole cache. |\n| Stats | Atomic snapshot of `hits / misses / evictions / size` under the lock. |\n\n---\n\n## `ttl_lru_cache.py`\n\n```python\n\"\"\"\nttl_lru_cache.py\n================\n\nA thread-safe, in-memory cache that combines two eviction policies:\n\n  1. **TTL (time-to-live)**  -- entries expire `ttl_s` seconds after insertion.\n"
+      },
+      {
+        "dec_tps": 130.3,
+        "acc": 1.256,
+        "pred_n": 512,
+        "wall_s": 4.13,
+        "finish": "length",
+        "content": "# `TTLLRUCache` \u2014 Thread-Safe TTL + LRU Cache (Variant 2)\n\nA thread-safe cache that combines **Least-Recently-Used** eviction with **per-entry Time-To-Live** expiration.\n\n**Design notes**\n\n* `collections.OrderedDict` gives O(1) insertion and O(1) removal of the least-recently-used item (`popitem(last=False)`).\n* A `threading.RLock` (re-entrant) guards *all* state mutation **and** the counter reads, so `get()` can safely call the internal `_evict_expired_locked()` helper without deadlocking.\n* Expiration is handled **lazily**: stale entries are discarded on access and opportunistically swept by `evict_expired()`. There is no background timer thread (deliberate, to avoid surprising side effects and to keep the class embeddable).\n* Values are stored together with their absolute expiry timestamp (`time.monotonic()`, which is immune to wall-clock adjustments).\n\n---\n\n## Implementation \u2014 `ttllru_cache.py`\n\n```python\n\"\"\"\nttllru_cache.py\n================\n\nA thread-safe, fixed-capacity cache that evicts the least-recent"
+      }
+    ],
+    "qa": {},
+    "vram": 7046,
+    "free": 911,
+    "err1450": false,
+    "hit": "12-31 02:33:23 basalt serve: decode expert cache hit rate: 93.8% (105711 hits / 112640 lookups)",
+    "timing": "12-31 02:33:23 basalt decode timing: 122 windows, slot 0, avg T 2.87, 2.09 tokens/window, 17.56 ms/window: shared verify 15.89"
+  },
+  "track_b_lossy_rd05": {
+    "prose_p50": 120.7,
+    "prose_peak": 122.6,
+    "json_p50": 148.6,
+    "json_peak": 171.4,
+    "code_p50": 139.0,
+    "code_peak": 139.5,
+    "qa": {
+      "strict_json": {
+        "finish": "stop",
+        "tok": 176,
+        "dec": 190.8
+      },
+      "sched_5t2m": {
+        "finish": "stop",
+        "tok": 643,
+        "dec": 146.5
+      },
+      "ttl_lru": {
+        "finish": "stop",
+        "tok": 1916,
+        "dec": 160.8
+      }
+    },
+    "vram": 6978,
+    "free": 979,
+    "err1450": false,
+    "hit": "12-31 02:35:29 basalt serve: decode expert cache hit rate: 90.1% (285436 hits / 316800 lookups)",
+    "timing": "12-31 02:35:29 basalt decode timing: 254 windows, slot 0, avg T 3.89, 3.44 tokens/window, 19.49 ms/window: shared verify 17.89"
+  },
+  "reg_ar_fp32": {
+    "p50": 79.0,
+    "vram": 6516,
+    "free": 1441,
+    "err1450": false
+  }
+}

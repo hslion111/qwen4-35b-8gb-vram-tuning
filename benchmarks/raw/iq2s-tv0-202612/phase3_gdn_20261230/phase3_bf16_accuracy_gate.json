@@ -1,0 +1,36 @@
+{
+  "niah": {
+    "pn": 130467,
+    "dec": 121.2,
+    "pp": 2203.2,
+    "hit1": true,
+    "hit2": true,
+    "recall_pct": 100.0,
+    "finish": "stop"
+  },
+  "qa": {
+    "strict_json": {
+      "pred_n": 465,
+      "dec": 128.1,
+      "finish": "stop",
+      "len": 135,
+      "preview": "{\"timestamp\": \"2026-12-30T10:11:12Z\", \"level\": \"WARN\", \"host\": \"node-7\", \"err_code\": 503, \"latency_ms\": 412, \"msg\": \"upstream_timeout\"}"
+    },
+    "sched_5t2m": {
+      "pred_n": 1233,
+      "dec": 137.1,
+      "finish": "stop",
+      "len": 1903,
+      "preview": "## Setup\n\nJobs and durations:\n\n| Job | A | B | C | D | E |\n|---|---|---|---|---|---|\n| p | 4 | 3 | 5 | 2 | 4 |\n\nPrecedence constraints: A \u2192 B \u2192 E, and C \u2192 D.\n\nSo there are two independent chains:\n- Chain 1: A \u2192 B \u2192 E, le"
+    },
+    "ttl_lru": {
+      "pred_n": 1979,
+      "dec": 148.1,
+      "finish": "stop",
+      "len": 4060,
+      "preview": "## Implementation\n\n```python\n\"\"\"Thread-safe LRU cache with per-entry TTL.\"\"\"\nimport threading\nimport time\nfrom collections import OrderedDict\n\n\nclass TTLCache:\n    \"\"\"\n    LRU eviction (maxsize) + per-entry expiry (ttl s"
+    }
+  },
+  "vram_peak_mib": 7281,
+  "min_free_mib": 676
+}

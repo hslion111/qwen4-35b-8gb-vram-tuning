@@ -1,0 +1,39 @@
+{
+  "tag": "p2_res3_unprof",
+  "reserve_sm": 3,
+  "profile": false,
+  "p50_tps": 183.12,
+  "peak_tps": 183.35,
+  "spread_pct": 0.23,
+  "ttft_p50_s": 19.586,
+  "runs": [
+    [
+      183.35,
+      8192,
+      44.68,
+      19.439
+    ],
+    [
+      182.92,
+      8192,
+      44.78,
+      19.586
+    ],
+    [
+      183.12,
+      8192,
+      44.74,
+      19.635
+    ]
+  ],
+  "vram_peak_mib": 7468,
+  "min_free_mib": 489,
+  "spill_pct": 0.0,
+  "err1450": false,
+  "stages": [],
+  "timings": [],
+  "hits": [
+    "12-30 20:43:18 basalt serve: decode expert cache hit rate: 100.0% (1309760 hits / 1309760 lookups)",
+    "12-30 20:43:18 basalt serve: decode expert cache hit rate: 100.0% (1309760 hits / 1309760 lookups)"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "qa_4096": {
+    "tel": {
+      "vram_peak": 7360,
+      "min_free": 597,
+      "pl_min_w": 105.0,
+      "pw_p95_w": 97.7,
+      "gr_max_mhz": 2775,
+      "err1450": false
+    },
+    "items": {
+      "strict_json": {
+        "tps": 185.4,
+        "pred_n": 170,
+        "finish": "stop",
+        "ok": true
+      },
+      "sched_5t2m": {
+        "tps": 150.9,
+        "pred_n": 2010,
+        "finish": "stop",
+        "ok": true
+      },
+      "ttl_lru": {
+        "tps": 156.7,
+        "pred_n": 1901,
+        "finish": "stop",
+        "ok": true
+      }
+    }
+  },
+  "niah_128k": {
+    "recall_pct": 100.0,
+    "tps": 112.0,
+    "finish": "stop",
+    "tel": {
+      "vram_peak": 7272,
+      "min_free": 685,
+      "pl_min_w": 105.0,
+      "pw_p95_w": 96.2,
+      "gr_max_mhz": 2760,
+      "err1450": false
+    }
+  },
+  "c1_ar_fp32": {
+    "p50": 84.0,
+    "peak": 84.0,
+    "all": [
+      83.9,
+      84.0,
+      84.0
+    ],
+    "tel": {
+      "vram_peak": 6516,
+      "min_free": 1441,
+      "pl_min_w": 105.0,
+      "pw_p95_w": 90.3,
+      "gr_max_mhz": 2760,
+      "err1450": false
+    }
+  },
+  "c16_fp8": {
+    "steady_decode_agg_tps": 244.1,
+    "tot_tok": 8192,
+    "tel": {
+      "vram_peak": 7034,
+      "min_free": 923,
+      "pl_min_w": 105.0,
+      "pw_p95_w": 90.5,
+      "gr_max_mhz": 2760,
+      "err1450": false
+    },
+    "hit_log": "12-31 16:28:17 basalt serve: decode expert cache hit rate: 100.0% (1310385 hits / 1310400 lookups)"
+  }
+}

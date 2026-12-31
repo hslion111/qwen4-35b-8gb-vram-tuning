@@ -1,0 +1,74 @@
+[
+  {
+    "arm": "unprof_16k_sw96_e1",
+    "swaps": 96,
+    "every": 1,
+    "p50_tps": 134.0,
+    "peak_tps": 136.0,
+    "spread_pct": 3.06,
+    "vram_peak_mib": 7277,
+    "min_free_mib": 680,
+    "reqs": [
+      {
+        "label": "warmup",
+        "dec": 133.3,
+        "pp": 2347.3,
+        "acc_w": 1.626
+      },
+      {
+        "label": "r1",
+        "dec": 136.0,
+        "pp": 2431.7,
+        "acc_w": 1.653
+      },
+      {
+        "label": "r2",
+        "dec": 131.9,
+        "pp": 2438.4,
+        "acc_w": 1.681
+      },
+      {
+        "label": "r3",
+        "dec": 134.0,
+        "pp": 2455.6,
+        "acc_w": 1.667
+      }
+    ]
+  },
+  {
+    "arm": "unprof_16k_sw16_e4",
+    "swaps": 16,
+    "every": 4,
+    "p50_tps": 138.3,
+    "peak_tps": 139.0,
+    "spread_pct": 9.04,
+    "vram_peak_mib": 7287,
+    "min_free_mib": 670,
+    "reqs": [
+      {
+        "label": "warmup",
+        "dec": 136.9,
+        "pp": 2364.9,
+        "acc_w": 1.626
+      },
+      {
+        "label": "r1",
+        "dec": 139.0,
+        "pp": 2451.2,
+        "acc_w": 1.768
+      },
+      {
+        "label": "r2",
+        "dec": 126.5,
+        "pp": 2480.3,
+        "acc_w": 1.485
+      },
+      {
+        "label": "r3",
+        "dec": 138.3,
+        "pp": 2469.4,
+        "acc_w": 1.738
+      }
+    ]
+  }
+]

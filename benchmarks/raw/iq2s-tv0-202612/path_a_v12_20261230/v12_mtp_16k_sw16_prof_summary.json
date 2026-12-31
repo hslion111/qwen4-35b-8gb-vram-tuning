@@ -1,0 +1,62 @@
+{
+  "arm": "v12_mtp_16k_sw16_prof",
+  "engine": "v0.12.0-ada.1",
+  "status": "OK",
+  "p50_tps": 112.6,
+  "peak_tps": 112.8,
+  "spread_pct": 3.2,
+  "prefill_tps": 2405.9,
+  "vram_peak_mib": 7233,
+  "min_free_mib": 724,
+  "prof": {
+    "swap_in_mib": 1269.8,
+    "swap_out_mib": 926.5,
+    "ms_per_win": 26.18,
+    "hit_rate": 96.4,
+    "idle_dv_ms": 0.795,
+    "draft_gpu_ms": 1.625,
+    "run_entry_ms": 0.349
+  },
+  "reqs": [
+    {
+      "pn": 19875,
+      "pred_n": 512,
+      "dec": 98.2,
+      "pp": 2273.1,
+      "ttft_s": 8.744,
+      "acc_w": 1.681,
+      "reused": 0,
+      "label": "warmup"
+    },
+    {
+      "pn": 19927,
+      "pred_n": 512,
+      "dec": 112.8,
+      "pp": 2406.2,
+      "ttft_s": 8.281,
+      "acc_w": 1.723,
+      "reused": 0,
+      "label": "r1"
+    },
+    {
+      "pn": 19603,
+      "pred_n": 512,
+      "dec": 109.2,
+      "pp": 2389.4,
+      "ttft_s": 8.204,
+      "acc_w": 1.653,
+      "reused": 0,
+      "label": "r2"
+    },
+    {
+      "pn": 19922,
+      "pred_n": 512,
+      "dec": 112.6,
+      "pp": 2405.9,
+      "ttft_s": 8.28,
+      "acc_w": 1.753,
+      "reused": 0,
+      "label": "r3"
+    }
+  ]
+}

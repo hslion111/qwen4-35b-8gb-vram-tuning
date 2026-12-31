@@ -1,0 +1,49 @@
+{
+  "tag": "s2d_fp32_sp4_ec4800",
+  "gdn_dtype": "fp32",
+  "spec": 4,
+  "ec": 4800,
+  "workers": 14,
+  "adapt_swaps": 16,
+  "temp": 1.0,
+  "steady_decode_p50": 128.9,
+  "steady_decode_peak": 131.2,
+  "spread_pct": 6.21,
+  "avg_accepted_p50": 1.151,
+  "vram_peak_mib": 6993,
+  "min_free_mib": 964,
+  "err1450": false,
+  "hit_log": "12-31 00:23:20 basalt serve: decode expert cache hit rate: 94.5% (98586 hits / 104320 lookups)",
+  "runs": [
+    {
+      "steady_decode_tps": 131.2,
+      "prefill_tps": 17.3,
+      "wall_tps": 52.24,
+      "e2e_ttft_s": 5.83,
+      "pred_n": 512,
+      "prompt_n": 101,
+      "avg_accepted": 1.37,
+      "finish": "length"
+    },
+    {
+      "steady_decode_tps": 123.2,
+      "prefill_tps": 387.4,
+      "wall_tps": 116.49,
+      "e2e_ttft_s": 0.261,
+      "pred_n": 512,
+      "prompt_n": 101,
+      "avg_accepted": 1.0,
+      "finish": "length"
+    },
+    {
+      "steady_decode_tps": 128.9,
+      "prefill_tps": 426.3,
+      "wall_tps": 122.04,
+      "e2e_ttft_s": 0.237,
+      "pred_n": 512,
+      "prompt_n": 101,
+      "avg_accepted": 1.151,
+      "finish": "length"
+    }
+  ]
+}

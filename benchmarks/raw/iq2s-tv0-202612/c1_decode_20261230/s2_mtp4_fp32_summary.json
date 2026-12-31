@@ -1,0 +1,60 @@
+{
+  "tag": "s2_mtp4_fp32",
+  "gdn_dtype": "fp32",
+  "spec": 4,
+  "ec": 4800,
+  "workers": 14,
+  "adapt_swaps": 16,
+  "profile": false,
+  "steady_decode_p50": 121.4,
+  "steady_decode_peak": 127.6,
+  "spread_pct": 5.77,
+  "prefill_p50": 386.1,
+  "wall_p50": 114.94,
+  "avg_accepted_p50": 0.977,
+  "runs": [
+    {
+      "steady_decode_tps": 127.6,
+      "prefill_tps": 404.1,
+      "wall_tps": 120.02,
+      "e2e_ttft_s": 0.203,
+      "pred_n": 512,
+      "prompt_n": 82,
+      "avg_accepted": 1.09,
+      "finish": "length"
+    },
+    {
+      "steady_decode_tps": 121.4,
+      "prefill_tps": 130.6,
+      "wall_tps": 105.39,
+      "e2e_ttft_s": 0.628,
+      "pred_n": 512,
+      "prompt_n": 82,
+      "avg_accepted": 0.954,
+      "finish": "length"
+    },
+    {
+      "steady_decode_tps": 120.6,
+      "prefill_tps": 386.1,
+      "wall_tps": 114.94,
+      "e2e_ttft_s": 0.212,
+      "pred_n": 512,
+      "prompt_n": 82,
+      "avg_accepted": 0.977,
+      "finish": "length"
+    }
+  ],
+  "vram_peak_mib": 7122,
+  "min_free_mib": 835,
+  "spill_pct": 0.0,
+  "err1450": false,
+  "gdn_log": "",
+  "cap_logs": [
+    "12-31 00:02:29 basalt generate: expert cache: capping sized slots 4921 -> 4800 (explicit --expert-cache 4800 hard cap)",
+    "12-31 00:02:29 basalt generate: expert cache 4800 slots, 4.36 GiB of VRAM; policy is PROFILE, ranked by routing frequency, no eviction.",
+    "12-31 00:05:04 basalt serve: elastic KV: 3544 cells backed (+2 MiB), the expert cache 4800 -> 4620 slots, in 5223.3 ms"
+  ],
+  "hit_log": "12-31 00:05:23 basalt serve: decode expert cache hit rate: 90.9% (98873 hits / 108800 lookups)",
+  "stages": [],
+  "timings": []
+}

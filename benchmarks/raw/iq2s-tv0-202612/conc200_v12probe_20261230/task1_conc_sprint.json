@@ -1,0 +1,49 @@
+[
+  {
+    "arm": "t1_c16_ec4550_t1",
+    "conc": 16,
+    "ec": 4550,
+    "agg_p50": 191.44,
+    "peak": 191.68,
+    "spread_pct": 40.76,
+    "ttft_p50_s": 1.087,
+    "vram_peak_mib": 7482,
+    "min_free_mib": 475,
+    "hit_rate_p50": 100.0,
+    "spill_pct": 0.0,
+    "err1450": false,
+    "tier_line": "12-30 18:25:35 basalt generate: experts live in VRAM 4.3 GiB (46%), peer GPU 0.0 GiB (0%), RAM 5.1 GiB (54%), file (SSD) 0.0 GiB (0%); 9.4 GiB in all",
+    "runs": [
+      [
+        113.64,
+        8192,
+        72.09,
+        1.095
+      ],
+      [
+        191.44,
+        8192,
+        42.79,
+        1.085
+      ],
+      [
+        191.68,
+        8192,
+        42.74,
+        1.087
+      ]
+    ]
+  },
+  {
+    "arm": "t1_c20_ec4400",
+    "conc": 20,
+    "ec": 4400,
+    "error": "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe\n[server] error: port 8080 is in use (--port N)\n"
+  },
+  {
+    "arm": "t1_c24_ec4200",
+    "conc": 24,
+    "ec": 4200,
+    "error": "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe\n[server] error: port 8080 is in use (--port N)\n"
+  }
+]

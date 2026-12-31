@@ -1,0 +1,54 @@
+{
+  "json": {
+    "pn": 118972,
+    "pred_n": 512,
+    "pred_ms": 3134.3,
+    "dec": 158.2,
+    "pp": 2726.4,
+    "ttft_s": 43.636,
+    "draft_n": 476,
+    "draft_acc": 370,
+    "avg_acc": 2.606,
+    "ms_per_win": 22.073,
+    "finish": "length"
+  },
+  "qa": {
+    "pn": 118942,
+    "pred_n": 83,
+    "pred_ms": 475.8,
+    "dec": 174.4,
+    "pp": 2678.5,
+    "ttft_s": 44.406,
+    "draft_n": 71,
+    "draft_acc": 63,
+    "avg_acc": 3.15,
+    "ms_per_win": 23.79,
+    "finish": "stop",
+    "ok1": true,
+    "ok2": true,
+    "recall_pct": 100.0
+  },
+  "tel": {
+    "vram_peak": 7442,
+    "min_free": 515,
+    "pl_min_w": 105.0,
+    "pw_p95_w": 95.25,
+    "gr_max_mhz": 2760,
+    "mem_max_mhz": 8575,
+    "samples": 722,
+    "err1450": false
+  },
+  "caps": [
+    "12-31 19:45:13 basalt generate: elastic KV: 4096 cells backed per session, the other 0.23 GiB of KV are the expert cache's last 250 slots until a request needs them",
+    "12-31 19:45:22 basalt serve: elastic KV: 131064 cells backed (+220 MiB), the expert cache 4858 -> 4337 slots, in 142.5 ms"
+  ],
+  "shrinks": [
+    "12-31 19:45:22 basalt serve: elastic KV shrink pass 0: add=220 MiB room=-256 MiB freed=444 MiB (total=444 MiB) slots=4858 -> 4384",
+    "12-31 19:45:22 basalt serve: elastic KV shrink pass 1: add=220 MiB room=188 MiB freed=42 MiB (total=486 MiB) slots=4858 -> 4337"
+  ],
+  "hits_last": "12-31 19:46:54 basalt serve: decode expert cache hit rate: 87.6% (25795 hits / 29440 lookups)",
+  "init_slots": "12-31 19:45:13 basalt generate: expert cache 4910 slots, 4.46 GiB of VRAM; policy is PROFILE, ranked by routing frequency, no eviction.",
+  "drafter_lines": [
+    "12-31 19:45:13 basalt mtp: draft layer loaded, 310 MiB of VRAM (experts 216, dense 41), files read in 0.03 s (8495 MiB/s)"
+  ]
+}

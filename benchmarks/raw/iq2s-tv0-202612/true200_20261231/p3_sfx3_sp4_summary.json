@@ -1,0 +1,41 @@
+{
+  "tag": "p3_sfx3_sp4",
+  "spec": 4,
+  "suffix_draft": 3,
+  "ec": 5200,
+  "json_p50": 163.4,
+  "json_pk": 167.2,
+  "json_acc": 1.893,
+  "code_p50": 130.9,
+  "code_pk": 140.4,
+  "code_acc": 1.197,
+  "prose_p50": 110.3,
+  "prose_pk": 110.6,
+  "prose_acc": 0.766,
+  "qa": {
+    "strict_json": {
+      "fin": "stop",
+      "tok": 131,
+      "dec": 162.0
+    },
+    "sched_5t2m": {
+      "fin": "stop",
+      "tok": 461,
+      "dec": 149.2
+    },
+    "ttl_lru": {
+      "fin": "stop",
+      "tok": 1940,
+      "dec": 164.4
+    }
+  },
+  "vram": 7104,
+  "free": 853,
+  "err1450": false,
+  "hit": "12-31 11:06:25 basalt serve: decode expert cache hit rate: 89.1% (281809 hits / 316160 lookups)",
+  "timing": "12-31 11:06:25 basalt decode timing: 254 windows, slot 0, avg T 3.88, 3.54 tokens/window, 19.57 ms/window: shared verify 18.00",
+  "sfx_logs": [
+    "12-31 11:06:20 basalt serve: decode expert cache hit rate: 90.1% (345175 hits / 383040 lookups)",
+    "12-31 11:06:25 basalt serve: decode expert cache hit rate: 89.1% (281809 hits / 316160 lookups)"
+  ]
+}

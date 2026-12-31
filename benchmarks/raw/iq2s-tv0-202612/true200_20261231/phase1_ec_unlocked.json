@@ -1,0 +1,310 @@
+[
+  {
+    "tag": "p1_ec5050",
+    "ec_asked": 5050,
+    "p50": 155.5,
+    "peak": 157.4,
+    "spread_pct": 14.02,
+    "acc_p50": 1.926,
+    "http_ovh_p50_ms": 110.2,
+    "vram_peak": 7126,
+    "min_free": 831,
+    "clocks": [
+      [
+        "P0",
+        "2745",
+        "8575",
+        "91.87"
+      ],
+      [
+        "P0",
+        "2745",
+        "8575",
+        "84.85"
+      ],
+      [
+        "P0",
+        "2745",
+        "8575",
+        "90.46"
+      ],
+      [
+        "P0",
+        "2745",
+        "8575",
+        "91.18"
+      ],
+      [
+        "P0",
+        "2760",
+        "8575",
+        "25.34"
+      ]
+    ],
+    "err1450": false,
+    "cap_log": "12-31 11:01:54 basalt serve: elastic KV: 3544 cells backed (+2 MiB), the expert cache 4997 -> 4603 slots, in 22.2 ms",
+    "hit_log": "12-31 11:02:09 basalt serve: decode expert cache hit rate: 88.0% (80217 hits / 91200 lookups)",
+    "timing": "12-31 11:02:09 basalt decode timing: 67 windows, slot 0, avg T 4.22, 3.81 tokens/window, 20.99 ms/window: shared verify 19.32",
+    "stage": "12-31 11:02:09 basalt batch GPU stages (ms/window): GDN layers: hc-read0 1.49 q8+qkv/q-idx gemv 1.85 conv 0.57 ab 0.02 z 0.02 rec 0.10 out-proj 0.89 hc-read1+router 1.78 shared+quant 0.68 waitA 0.02 VRAM hits 4.73 waitB 0.02 PCIe grp 0.02 waitCPU 0.50 copy+combine 0.23 (gap) 0.02 head 1.59 | QSA layers: hc-read0 0.42 q8+kv-idx 0.72 k/v+norm-rope 0.01 kv+idx append 0.01 q+q-idx 0.07 scores+topk 0.01 kv-resolve 0.01 attention 0.16 gate 0.01 out-proj 0.30 hc-read1+router 0.60 shared+quant 0.22 waitA 0.01 VRAM hits 1.60 waitB 0.01 PCIe grp 0.01 waitCPU 0.12 copy+combine 0.07 (gap) 0.01 | total 18.86 ms/window over 68 windows | graph launch 0.091 ms/window | GPU idle verify->draft 0.229, draft GPU 1.515, idle draft->verify 0.487 ms | host ms/window: peer/copy sync 0.007 profile read 0.082 host sample 0.000 run tail 0.000 commit 0.041 emit 0.000 draft stage 0.029 draft launch 0.024 draft wait 1.313 draft sync 0.000 draft prof read 0.062 run entry 0.188 stage+ple 0.005 dm_sync 0.002 peer launch 0.000 graph launch 0.102 adapt join 0.000 observe 0.000 apply_pending 0.000 window/penalty 0.000 adapt thread 0.000 commit GPU 0.347 commit>draft 0.304 verify>commit 1.561 | graph start->layer0 0.010 ms",
+    "runs": [
+      {
+        "client_decode_tps": 157.4,
+        "pred_n": 512,
+        "pred_ms": 3252.3,
+        "prompt_ms": 251.4,
+        "wall_s": 3.55,
+        "avg_acc": 2.261,
+        "http_overhead_ms": 41.4
+      },
+      {
+        "client_decode_tps": 155.5,
+        "pred_n": 512,
+        "pred_ms": 3190.5,
+        "prompt_ms": 252.7,
+        "wall_s": 3.55,
+        "avg_acc": 1.926,
+        "http_overhead_ms": 110.2
+      },
+      {
+        "client_decode_tps": 135.6,
+        "pred_n": 512,
+        "pred_ms": 3657.1,
+        "prompt_ms": 254.8,
+        "wall_s": 4.02,
+        "avg_acc": 1.45,
+        "http_overhead_ms": 112.2
+      }
+    ]
+  },
+  {
+    "tag": "p1_ec5200",
+    "ec_asked": 5200,
+    "p50": 159.2,
+    "peak": 162.2,
+    "spread_pct": 12.56,
+    "acc_p50": 2.103,
+    "http_ovh_p50_ms": 55.6,
+    "vram_peak": 7214,
+    "min_free": 743,
+    "clocks": [
+      [
+        "P0",
+        "2745",
+        "8575",
+        "94.52"
+      ],
+      [
+        "P0",
+        "2745",
+        "8575",
+        "85.52"
+      ],
+      [
+        "P0",
+        "2745",
+        "8575",
+        "87.80"
+      ],
+      [
+        "P0",
+        "2745",
+        "8575",
+        "91.65"
+      ],
+      [
+        "P0",
+        "2760",
+        "8575",
+        "24.29"
+      ]
+    ],
+    "err1450": false,
+    "cap_log": "12-31 11:02:25 basalt serve: elastic KV: 3544 cells backed (+2 MiB), the expert cache 5024 -> 4603 slots, in 31.0 ms",
+    "hit_log": "12-31 11:02:40 basalt serve: decode expert cache hit rate: 87.7% (79692 hits / 90880 lookups)",
+    "timing": "12-31 11:02:40 basalt decode timing: 67 windows, slot 0, avg T 4.21, 3.81 tokens/window, 20.84 ms/window: shared verify 19.26",
+    "stage": "12-31 11:02:40 basalt batch GPU stages (ms/window): GDN layers: hc-read0 1.48 q8+qkv/q-idx gemv 1.85 conv 0.57 ab 0.02 z 0.02 rec 0.10 out-proj 0.89 hc-read1+router 1.80 shared+quant 0.68 waitA 0.02 VRAM hits 4.71 waitB 0.02 PCIe grp 0.02 waitCPU 0.41 copy+combine 0.24 (gap) 0.02 head 1.61 | QSA layers: hc-read0 0.41 q8+kv-idx 0.73 k/v+norm-rope 0.01 kv+idx append 0.01 q+q-idx 0.07 scores+topk 0.01 kv-resolve 0.01 attention 0.15 gate 0.01 out-proj 0.30 hc-read1+router 0.61 shared+quant 0.22 waitA 0.01 VRAM hits 1.59 waitB 0.01 PCIe grp 0.01 waitCPU 0.10 copy+combine 0.07 (gap) 0.01 | total 18.77 ms/window over 68 windows | graph launch 0.089 ms/window | GPU idle verify->draft 0.248, draft GPU 1.493, idle draft->verify 0.466 ms | host ms/window: peer/copy sync 0.015 profile read 0.088 host sample 0.000 run tail 0.000 commit 0.048 emit 0.000 draft stage 0.030 draft launch 0.024 draft wait 1.249 draft sync 0.000 draft prof read 0.058 run entry 0.170 stage+ple 0.006 dm_sync 0.002 peer launch 0.000 graph launch 0.099 adapt join 0.000 observe 0.000 apply_pending 0.000 window/penalty 0.000 adapt thread 0.000 commit GPU 0.347 commit>draft 0.293 verify>commit 1.527 | graph start->layer0 0.010 ms",
+    "runs": [
+      {
+        "client_decode_tps": 159.2,
+        "pred_n": 512,
+        "pred_ms": 3215.6,
+        "prompt_ms": 250.7,
+        "wall_s": 3.52,
+        "avg_acc": 2.103,
+        "http_overhead_ms": 55.6
+      },
+      {
+        "client_decode_tps": 162.2,
+        "pred_n": 512,
+        "pred_ms": 3156.6,
+        "prompt_ms": 257.4,
+        "wall_s": 3.45,
+        "avg_acc": 2.325,
+        "http_overhead_ms": 39.7
+      },
+      {
+        "client_decode_tps": 142.2,
+        "pred_n": 512,
+        "pred_ms": 3488.0,
+        "prompt_ms": 262.5,
+        "wall_s": 3.86,
+        "avg_acc": 1.639,
+        "http_overhead_ms": 113.8
+      }
+    ]
+  },
+  {
+    "tag": "p1_ec5350",
+    "ec_asked": 5350,
+    "p50": 149.9,
+    "peak": 164.7,
+    "spread_pct": 13.68,
+    "acc_p50": 1.768,
+    "http_ovh_p50_ms": 106.8,
+    "vram_peak": 7150,
+    "min_free": 807,
+    "clocks": [
+      [
+        "P0",
+        "2745",
+        "8575",
+        "93.04"
+      ],
+      [
+        "P0",
+        "2745",
+        "8575",
+        "94.42"
+      ],
+      [
+        "P0",
+        "2745",
+        "8575",
+        "81.64"
+      ],
+      [
+        "P0",
+        "2745",
+        "8575",
+        "92.23"
+      ],
+      [
+        "P0",
+        "2760",
+        "8575",
+        "25.71"
+      ]
+    ],
+    "err1450": false,
+    "cap_log": "12-31 11:02:56 basalt serve: elastic KV: 3544 cells backed (+2 MiB), the expert cache 5024 -> 4603 slots, in 39.0 ms",
+    "hit_log": "12-31 11:03:11 basalt serve: decode expert cache hit rate: 85.9% (75601 hits / 88000 lookups)",
+    "timing": "12-31 11:03:11 basalt decode timing: 64 windows, slot 0, avg T 4.27, 3.98 tokens/window, 21.07 ms/window: shared verify 19.42",
+    "stage": "12-31 11:03:11 basalt batch GPU stages (ms/window): GDN layers: hc-read0 1.48 q8+qkv/q-idx gemv 1.85 conv 0.57 ab 0.02 z 0.02 rec 0.11 out-proj 0.89 hc-read1+router 1.81 shared+quant 0.68 waitA 0.02 VRAM hits 4.71 waitB 0.02 PCIe grp 0.02 waitCPU 0.55 copy+combine 0.25 (gap) 0.02 head 1.60 | QSA layers: hc-read0 0.41 q8+kv-idx 0.72 k/v+norm-rope 0.01 kv+idx append 0.01 q+q-idx 0.07 scores+topk 0.01 kv-resolve 0.01 attention 0.16 gate 0.01 out-proj 0.30 hc-read1+router 0.61 shared+quant 0.22 waitA 0.01 VRAM hits 1.60 waitB 0.01 PCIe grp 0.01 waitCPU 0.12 copy+combine 0.08 (gap) 0.01 | total 18.94 ms/window over 65 windows | graph launch 0.087 ms/window | GPU idle verify->draft 0.233, draft GPU 1.540, idle draft->verify 0.463 ms | host ms/window: peer/copy sync 0.006 profile read 0.081 host sample 0.000 run tail 0.000 commit 0.038 emit 0.000 draft stage 0.029 draft launch 0.023 draft wait 1.326 draft sync 0.000 draft prof read 0.052 run entry 0.169 stage+ple 0.003 dm_sync 0.002 peer launch 0.000 graph launch 0.098 adapt join 0.000 observe 0.000 apply_pending 0.000 window/penalty 0.000 adapt thread 0.000 commit GPU 0.351 commit>draft 0.306 verify>commit 1.568 | graph start->layer0 0.010 ms",
+    "runs": [
+      {
+        "client_decode_tps": 144.2,
+        "pred_n": 512,
+        "pred_ms": 3439.6,
+        "prompt_ms": 241.7,
+        "wall_s": 3.81,
+        "avg_acc": 1.653,
+        "http_overhead_ms": 129.7
+      },
+      {
+        "client_decode_tps": 164.7,
+        "pred_n": 512,
+        "pred_ms": 3012.1,
+        "prompt_ms": 248.5,
+        "wall_s": 3.37,
+        "avg_acc": 2.103,
+        "http_overhead_ms": 106.8
+      },
+      {
+        "client_decode_tps": 149.9,
+        "pred_n": 512,
+        "pred_ms": 3309.4,
+        "prompt_ms": 255.7,
+        "wall_s": 3.67,
+        "avg_acc": 1.768,
+        "http_overhead_ms": 105.8
+      }
+    ]
+  },
+  {
+    "tag": "p1_ec5500",
+    "ec_asked": 5500,
+    "p50": 140.0,
+    "peak": 159.9,
+    "spread_pct": 17.71,
+    "acc_p50": 1.547,
+    "http_ovh_p50_ms": 140.3,
+    "vram_peak": 7214,
+    "min_free": 743,
+    "clocks": [
+      [
+        "P0",
+        "2745",
+        "8575",
+        "92.32"
+      ],
+      [
+        "P0",
+        "2745",
+        "8575",
+        "94.23"
+      ],
+      [
+        "P0",
+        "2745",
+        "8575",
+        "81.22"
+      ],
+      [
+        "P0",
+        "2745",
+        "8575",
+        "91.11"
+      ],
+      [
+        "P0",
+        "2760",
+        "8575",
+        "76.81"
+      ]
+    ],
+    "err1450": false,
+    "cap_log": "12-31 11:03:27 basalt serve: elastic KV: 3544 cells backed (+2 MiB), the expert cache 5024 -> 4603 slots, in 37.4 ms",
+    "hit_log": "12-31 11:03:42 basalt serve: decode expert cache hit rate: 85.8% (74653 hits / 87040 lookups)",
+    "timing": "12-31 11:03:42 basalt decode timing: 65 windows, slot 0, avg T 4.15, 3.92 tokens/window, 21.10 ms/window: shared verify 19.40",
+    "stage": "12-31 11:03:42 basalt batch GPU stages (ms/window): GDN layers: hc-read0 1.48 q8+qkv/q-idx gemv 1.86 conv 0.58 ab 0.03 z 0.03 rec 0.12 out-proj 0.91 hc-read1+router 1.82 shared+quant 0.73 waitA 0.03 VRAM hits 4.58 waitB 0.03 PCIe grp 0.03 waitCPU 0.49 copy+combine 0.27 (gap) 0.03 head 1.59 | QSA layers: hc-read0 0.41 q8+kv-idx 0.71 k/v+norm-rope 0.01 kv+idx append 0.01 q+q-idx 0.08 scores+topk 0.01 kv-resolve 0.01 attention 0.16 gate 0.01 out-proj 0.31 hc-read1+router 0.61 shared+quant 0.24 waitA 0.01 VRAM hits 1.56 waitB 0.01 PCIe grp 0.01 waitCPU 0.13 copy+combine 0.08 (gap) 0.01 | total 18.95 ms/window over 66 windows | graph launch 0.084 ms/window | GPU idle verify->draft 0.217, draft GPU 1.570, idle draft->verify 0.461 ms | host ms/window: peer/copy sync 0.003 profile read 0.074 host sample 0.000 run tail 0.000 commit 0.032 emit 0.000 draft stage 0.027 draft launch 0.022 draft wait 1.377 draft sync 0.000 draft prof read 0.050 run entry 0.177 stage+ple 0.003 dm_sync 0.002 peer launch 0.000 graph launch 0.093 adapt join 0.000 observe 0.000 apply_pending 0.000 window/penalty 0.000 adapt thread 0.000 commit GPU 0.351 commit>draft 0.313 verify>commit 1.604 | graph start->layer0 0.011 ms",
+    "runs": [
+      {
+        "client_decode_tps": 135.1,
+        "pred_n": 512,
+        "pred_ms": 3672.6,
+        "prompt_ms": 257.4,
+        "wall_s": 4.07,
+        "avg_acc": 1.535,
+        "http_overhead_ms": 140.3
+      },
+      {
+        "client_decode_tps": 159.9,
+        "pred_n": 512,
+        "pred_ms": 3201.6,
+        "prompt_ms": 250.0,
+        "wall_s": 3.49,
+        "avg_acc": 2.303,
+        "http_overhead_ms": 41.1
+      },
+      {
+        "client_decode_tps": 140.0,
+        "pred_n": 512,
+        "pred_ms": 3542.4,
+        "prompt_ms": 252.0,
+        "wall_s": 3.94,
+        "avg_acc": 1.547,
+        "http_overhead_ms": 143.3
+      }
+    ]
+  }
+]

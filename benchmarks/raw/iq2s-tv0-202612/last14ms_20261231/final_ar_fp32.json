@@ -1,0 +1,35 @@
+{
+  "arm": "final_ar_fp32",
+  "mode": "ar",
+  "temp": 1.0,
+  "profile": false,
+  "ec": 4800,
+  "sfx": 0,
+  "spec": 0,
+  "gdn": "fp32",
+  "ar": {
+    "p50_tps": 79.3,
+    "peak_tps": 79.4,
+    "all": [
+      79.1,
+      79.3,
+      79.4
+    ]
+  },
+  "tel": {
+    "vram_peak": 6512,
+    "min_free": 1445,
+    "pl_min_w": 105.0,
+    "pw_p95_w": 89.93,
+    "gr_max_mhz": 2775,
+    "mem_max_mhz": 8575,
+    "samples": 199,
+    "err1450": false
+  },
+  "metrics": {
+    "hit_line": "12-31 18:26:30 basalt serve: decode expert cache hit rate: 97.6% (40282 hits / 41280 lookups)",
+    "cap_line": "12-31 18:26:05 basalt generate: elastic KV: 4096 cells backed per session, the other 0.08 GiB of KV are the expert cache's last 86 slots until a request needs them",
+    "cond_failed": false
+  },
+  "engine_log": "C:\\Users\\admin\\.cache\\basalt\\b2cbe951654f766b\\engine.log"
+}

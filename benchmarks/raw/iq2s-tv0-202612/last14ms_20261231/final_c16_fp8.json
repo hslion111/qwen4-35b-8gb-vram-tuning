@@ -1,0 +1,31 @@
+{
+  "arm": "final_c16_fp8",
+  "mode": "c16",
+  "temp": 1.0,
+  "profile": false,
+  "ec": 4550,
+  "sfx": 0,
+  "spec": 0,
+  "gdn": "fp8",
+  "c16": {
+    "tot_tok": 8192,
+    "wall_s": 29.031,
+    "client_wall_agg_tps": 282.2,
+    "client_pred_agg_tps": 289.2
+  },
+  "tel": {
+    "vram_peak": 7042,
+    "min_free": 915,
+    "pl_min_w": 105.0,
+    "pw_p95_w": 90.3,
+    "gr_max_mhz": 2760,
+    "mem_max_mhz": 8575,
+    "samples": 412,
+    "err1450": false
+  },
+  "metrics": {
+    "hit_line": "12-31 18:27:36 basalt serve: decode expert cache hit rate: 100.0% (1309760 hits / 1309760 lookups)",
+    "cond_failed": false
+  },
+  "engine_log": "C:\\Users\\admin\\.cache\\basalt\\b2cbe951654f766b\\engine.log"
+}

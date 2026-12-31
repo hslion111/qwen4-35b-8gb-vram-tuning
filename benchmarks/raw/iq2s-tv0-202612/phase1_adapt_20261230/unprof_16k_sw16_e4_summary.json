@@ -1,0 +1,36 @@
+{
+  "arm": "unprof_16k_sw16_e4",
+  "swaps": 16,
+  "every": 4,
+  "p50_tps": 138.3,
+  "peak_tps": 139.0,
+  "spread_pct": 9.04,
+  "vram_peak_mib": 7287,
+  "min_free_mib": 670,
+  "reqs": [
+    {
+      "label": "warmup",
+      "dec": 136.9,
+      "pp": 2364.9,
+      "acc_w": 1.626
+    },
+    {
+      "label": "r1",
+      "dec": 139.0,
+      "pp": 2451.2,
+      "acc_w": 1.768
+    },
+    {
+      "label": "r2",
+      "dec": 126.5,
+      "pp": 2480.3,
+      "acc_w": 1.485
+    },
+    {
+      "label": "r3",
+      "dec": 138.3,
+      "pp": 2469.4,
+      "acc_w": 1.738
+    }
+  ]
+}

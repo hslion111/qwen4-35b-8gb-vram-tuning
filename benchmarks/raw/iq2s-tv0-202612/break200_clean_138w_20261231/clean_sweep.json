@@ -1,0 +1,140 @@
+{
+  "clean_s3_p8": {
+    "tel": {
+      "vram_peak": 7246,
+      "min_free": 711,
+      "pl_min_w": 105.0,
+      "pw_max_w": 590.01,
+      "gr_max_mhz": 2775,
+      "mem_max_mhz": 8575,
+      "err1450": false
+    },
+    "results": {
+      "json": {
+        "p50": 165.4,
+        "peak": 179.3,
+        "min": 163.9,
+        "all": [
+          163.9,
+          165.4,
+          179.3
+        ]
+      },
+      "code": {
+        "p50": 142.9,
+        "peak": 143.3,
+        "min": 140.9,
+        "all": [
+          140.9,
+          142.9,
+          143.3
+        ]
+      },
+      "prose": {
+        "p50": 111.8,
+        "peak": 112.5,
+        "min": 105.2,
+        "all": [
+          105.2,
+          111.8,
+          112.5
+        ]
+      }
+    },
+    "cap": "12-31 16:22:36 basalt serve: elastic KV: 3536 cells backed (+2 MiB), the expert cache 5024 -> 4407 slots, in 44.0 ms",
+    "hit": "12-31 16:23:15 basalt serve: decode expert cache hit rate: 95.6% (101856 hits / 106560 lookups)",
+    "stage": "12-31 16:23:15 basalt batch GPU stages (ms/window): GDN layers: hc-read0 1.40 q8+qkv/q-idx gemv 1.84 conv 0.48 ab 0.03 z 0.03 rec 0.12 out-proj 0.89 hc-read1+router 1.56 shared+quant 0.70 waitA 0.03 VRAM hits 3.19 waitB 0.03 PCIe grp 0.03 waitCPU 0.34 copy+combine 0.16 (gap) 0.03 head 1.48 | QSA layers: hc-read0 0.34 q8+kv-idx 0.68 k/v+norm-rope 0.01 kv+idx append 0.01 q+q-idx 0.07 scores+topk 0.01 kv-resolve 0.01 attention 0.12 gate 0.01 out-proj 0.30 hc-read1+router 0.52 shared+quant 0.23 waitA 0.01 VRAM hits 1.06 waitB 0.01 PCIe grp 0.01 waitCPU 0.05 copy+combine 0.05 (gap) 0.01 | total 15.83 ms/window over 141 windows | graph launch 0.081 ms/window | GPU idle verify->draft 0.214, draft GPU 1.265, idle draft->verify 0.440 ms | host ms/window: peer/copy sync 0.009 profile read 0.072 host sample 0.000 run tail 0.000 commit 0.014 emit 0.000 draft stage 0.029 draft launch 0.033 draft wait 1.298 draft sync 0.000 draft prof read 0.052 run entry 0.173 stage+ple 0.001 dm_sync 0.002 peer launch 0.000 graph launch 0.089 adapt join 0.000 observe 0.000 apply_pending 0.000 window/penalty 0.000 adapt thread 0.000 commit GPU 0.311 commit>draft 0.339 verify>commit 1.498 | graph start->layer0 0.011 ms"
+  },
+  "clean_s2_p8": {
+    "tel": {
+      "vram_peak": 7246,
+      "min_free": 711,
+      "pl_min_w": 105.0,
+      "pw_max_w": 99.42,
+      "gr_max_mhz": 2760,
+      "mem_max_mhz": 8575,
+      "err1450": false
+    },
+    "results": {
+      "json": {
+        "p50": 167.7,
+        "peak": 177.9,
+        "min": 165.9,
+        "all": [
+          165.9,
+          167.7,
+          177.9
+        ]
+      },
+      "code": {
+        "p50": 147.9,
+        "peak": 149.9,
+        "min": 146.5,
+        "all": [
+          146.5,
+          147.9,
+          149.9
+        ]
+      },
+      "prose": {
+        "p50": 119.6,
+        "peak": 124.7,
+        "min": 115.0,
+        "all": [
+          115.0,
+          119.6,
+          124.7
+        ]
+      }
+    },
+    "cap": "12-31 16:23:31 basalt serve: elastic KV: 3536 cells backed (+2 MiB), the expert cache 5024 -> 4407 slots, in 51.7 ms",
+    "hit": "12-31 16:24:08 basalt serve: decode expert cache hit rate: 95.7% (99838 hits / 104320 lookups)",
+    "stage": ""
+  },
+  "clean_s2_p10": {
+    "tel": {
+      "vram_peak": 7360,
+      "min_free": 597,
+      "pl_min_w": 105.0,
+      "pw_max_w": 590.01,
+      "gr_max_mhz": 2760,
+      "mem_max_mhz": 8575,
+      "err1450": false
+    },
+    "results": {
+      "json": {
+        "p50": 170.3,
+        "peak": 174.4,
+        "min": 165.5,
+        "all": [
+          165.5,
+          170.3,
+          174.4
+        ]
+      },
+      "code": {
+        "p50": 148.8,
+        "peak": 155.8,
+        "min": 146.4,
+        "all": [
+          146.4,
+          148.8,
+          155.8
+        ]
+      },
+      "prose": {
+        "p50": 121.0,
+        "peak": 121.3,
+        "min": 119.1,
+        "all": [
+          119.1,
+          121.0,
+          121.3
+        ]
+      }
+    },
+    "cap": "12-31 16:24:23 basalt serve: elastic KV: 3520 cells backed (+2 MiB), the expert cache 5022 -> 4407 slots, in 44.1 ms",
+    "hit": "12-31 16:25:01 basalt serve: decode expert cache hit rate: 95.7% (107211 hits / 112000 lookups)",
+    "stage": ""
+  }
+}
