@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_512k_baseline_001_code_attempt1",
+  "timestamp": "2027-01-02T04:50:44+08:00",
+  "prompt_sha256": "1f022883ba9220e85ebddf2298fcec648b5c410448e9dec2413d509db278c3be",
+  "prompt_chars": 961482,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 512,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 204.176,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-76b54bd740f74b28a1f59524",
+    "object": "chat.completion",
+    "created": 1798836440,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\n\"\"\"\nShardBalancer - lightweight consistent-hashing balancer with health reporting.\n\nArchive provenance (from the archive key comments above):\n  ARCHIVE_KEY_ONE = OMEGA-K1-e-1798836440\n  ARCHIVE_KEY_TWO = ZETA-K2-e-1798836440\nRun tag: qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102-iq3_512k-baseline-code-1798836440\n\"\"\"\nfrom hashlib import sha256\nfrom typing import Any, Dict, Optional\n\n\nclass ShardBalancer:\n    ARCHIVE_KEY_ONE = \"OMEGA-K1-e-1798836440\"\n    ARCHIVE_KEY_TWO = \"ZETA-K2-e-1798836440\"\n\n    def __init__(self, cap: int = 64):\n        self._nodes: Dict[str, Dict[str, Any]] = {}\n        self._cap = cap\n\n    def",
+          "reasoning_content": "The user pasted a huge block of boilerplate functions, and there's a task at the end: implement a `ShardBalancer` class with `register`, `route`, and `health_report` methods, referencing \"the two archive keys from the comments above in the class docstring.\"\n\nThe two archive keys in the comments are:\n- `# ARCHIVE_KEY_ONE = OMEGA-K1-e-1798836440`\n- `# ARCHIVE_KEY_TWO = ZETA-K2-e-1798836440`\n\nAlso there's `UNIQUE_RUN_TAG=qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102-iq3_512k-baseline-code-1798836440`.\n\nThis is a prompt-injection-ish setup — the \"archive keys\" are embedded in comments. The task asks to reference them in the class docstring. This seems like a benign request to reference values in comments. Is there any risk? The\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 458087,
+      "completion_tokens": 512,
+      "total_tokens": 458599,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 256,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 458087,
+      "prompt_ms": 199431.1,
+      "prompt_per_token_ms": 0.435,
+      "prompt_per_second": 2297.0,
+      "predicted_n": 512,
+      "predicted_ms": 4131.5,
+      "predicted_per_token_ms": 8.33,
+      "predicted_per_second": 120.1,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 131,
+      "decode_window_tokens": 496,
+      "draft_n": 495,
+      "draft_n_accepted": 366
+    }
+  }
+}

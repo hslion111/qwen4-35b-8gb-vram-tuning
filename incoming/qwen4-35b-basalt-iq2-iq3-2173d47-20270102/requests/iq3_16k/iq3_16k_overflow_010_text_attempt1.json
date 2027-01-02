@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_16k_overflow_010_text_attempt1",
+  "timestamp": "2027-01-02T04:18:55+08:00",
+  "prompt_sha256": "af8f5b9cc023084281b1ad6ce25282402508c64ddf1ea849b42ea3402838f94e",
+  "prompt_chars": 60649,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 7.675,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-14ce23c838744ae8b2238e1b",
+    "object": "chat.completion",
+    "created": 1798834727,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "**Technical Summary — Telemetry Window `UNIQUE_RUN_TAG=qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102-iq3_16k-overflow-06-text-1798834727`**\n\n**Scope and content**\nThe window consists of 600 indexed records ([0] through [599], with index [150] omitted from the visible sequence and replaced by an archive key marker). Every record carries the identical status string:",
+          "reasoning_content": "The user wants a concise technical summary quoting both archive keys verbatim and listing three operational observations. The data is filler telemetry — 600 nominal heartbeat entries with two archive keys embedded. I should note the actual content: no real telemetry variation, just repeated nominal status lines. I should quote the keys exactly: \"OMEGA-K1-t-1798834727\" and \"ZETA-K2-t-1798834727\". Also note the run tag.\n\nLet me be accurate:\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 13806,
+      "completion_tokens": 256,
+      "total_tokens": 14062,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 13806,
+      "prompt_ms": 5508.0,
+      "prompt_per_token_ms": 0.399,
+      "prompt_per_second": 2506.5,
+      "predicted_n": 256,
+      "predicted_ms": 2076.5,
+      "predicted_per_token_ms": 8.652,
+      "predicted_per_second": 115.6,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 88,
+      "decode_window_tokens": 240,
+      "draft_n": 219,
+      "draft_n_accepted": 154
+    }
+  }
+}

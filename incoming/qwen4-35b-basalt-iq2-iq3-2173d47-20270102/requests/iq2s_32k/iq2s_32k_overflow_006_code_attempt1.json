@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq2s_32k_overflow_006_code_attempt1",
+  "timestamp": "2027-01-02T04:08:26+08:00",
+  "prompt_sha256": "b16cfedeb77f3b209b185f28173177874b1e92f62379912e6c17175a5d702afa",
+  "prompt_chars": 58559,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 11.994,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-d91a09bd8ed3481d9c000302",
+    "object": "chat.completion",
+    "created": 1798834094,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\n\"\"\"ShardBalancer: deterministic key→shard routing with load-aware health reporting.\"\"\"\n\nfrom __future__ import annotations\n\nimport hashlib\nimport bisect\nfrom typing import Any, Dict, List, Optional, Tuple\n\n# Archive keys recovered from the source shard registry (comment markers):\n#   ARCHIVE_KEY_ONE = OMEGA-K1-e-1798834094\n#   ARCHIVE_KEY_TWO = ZETA-K2-e-1798834094\nARCHIVE_KEY_ONE = \"OMEGA-K1-e-17988",
+          "reasoning_content": "The user wants a Python class `ShardBalancer` with `register(node_id, weight)`, `route(key)`, and `health_report()`. The docstring must reference the two archive keys from the comments: `OMEGA-K1-e-1798834094` and `ZETA-K2-e-1798834094`.\n\nNote: the comment lines contain \"ARCHIVE_KEY_ONE = OMEGA-K1-e-1798834094\"\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 27004,
+      "completion_tokens": 256,
+      "total_tokens": 27260,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 27004,
+      "prompt_ms": 10421.5,
+      "prompt_per_token_ms": 0.386,
+      "prompt_per_second": 2591.2,
+      "predicted_n": 256,
+      "predicted_ms": 1462.0,
+      "predicted_per_token_ms": 6.092,
+      "predicted_per_second": 164.2,
+      "read_ms": 59.4,
+      "read_per_second": 286.2,
+      "decode_windows": 56,
+      "decode_window_tokens": 240,
+      "draft_n": 249,
+      "draft_n_accepted": 195
+    }
+  }
+}

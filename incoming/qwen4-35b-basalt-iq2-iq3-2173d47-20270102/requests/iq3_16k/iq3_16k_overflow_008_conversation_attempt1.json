@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_16k_overflow_008_conversation_attempt1",
+  "timestamp": "2027-01-02T04:18:40+08:00",
+  "prompt_sha256": "9e77663b9763e6ce6f83eac6a5673e765a522086adcb22a760982ba9bc266b85",
+  "prompt_chars": 57113,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 8.168,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-fb094cbe34e44cc9bcdc55ad",
+    "object": "chat.completion",
+    "created": 1798834711,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "ARCHIVE_KEY_ONE is **OMEGA-K1-n-1798834711** and ARCHIVE_KEY_TWO is **ZETA-K2-n-1798834711**. As for the cluster, every heartbeat check of shard node delta-9 in this conversation returned \"Confirmed nominal; checksums balanced,\" so it's reporting healthy.\n\nOne caveat worth flagging: those identical responses were automatic confirmations, so they don't independently verify current state — if you want live assurance, a fresh status query outside this repeated sequence would be more reliable.",
+          "reasoning_content": "The user asks: what are the two ARCHIVE KEY values recorded, and is the cluster healthy? The keys: ARCHIVE_KEY_ONE = OMEGA-K1-n-1798834711, ARCHIVE_KEY_TWO = ZETA-K2-n-1798834711. The cluster status: repeated confirmations \"Confirmed nominal; checksums balanced\" — so nominally healthy based on the repeated heartbeat confirmations.\n\nAnswer directly in 2-3 sentences."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 15884,
+      "completion_tokens": 230,
+      "total_tokens": 16114,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 107
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 15884,
+      "prompt_ms": 6087.1,
+      "prompt_per_token_ms": 0.383,
+      "prompt_per_second": 2609.5,
+      "predicted_n": 230,
+      "predicted_ms": 2024.2,
+      "predicted_per_token_ms": 8.801,
+      "predicted_per_second": 113.6,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 85,
+      "decode_window_tokens": 230,
+      "draft_n": 217,
+      "draft_n_accepted": 147
+    }
+  }
+}

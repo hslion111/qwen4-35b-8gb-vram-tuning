@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_256k_overflow_006_text_attempt1",
+  "timestamp": "2027-01-02T04:40:49+08:00",
+  "prompt_sha256": "2ec6304b3f56d83d5cafef1167fd02563bb28d75ce81030836c5c5af802ca2ad",
+  "prompt_chars": 979370,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 96.681,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-025ece0bf6174018b31d4914",
+    "object": "chat.completion",
+    "created": 1798835952,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Telemetry Window Summary\n\n**Window scope:** Approximately 9,611 sequentially indexed telemetry records (indices `[0]` through `[9610]`), all reporting identical status — \"System telemetry nominal across shard node delta-9; heartbeat verified and checksums balanced.\" No anomalies, alerts, or degraded states appear anywhere in the log.\n\n**Embedded archive keys (quoted verbatim):**\n\n- **`OMEGA-K1-t-1798835952`** — located at index `[2402]`\n- **`ZETA-K2-t-17",
+          "reasoning_content": "The user is asking me to summarize a telemetry window. The content is repetitive telemetry lines with two embedded \"IMPORTANT ARCHIVE KEY\" strings. There's nothing harmful here — it's just a benign summarization task. Let me look at the data carefully.\n\nThe telemetry window: lines [0] through [9610]... actually let me check the numbering. Lines start at [0] and go up. Let me look at the structure:\n\n- [0] through [2402] presumably, then \"IMPORTANT ARCHIVE KEY\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 229669,
+      "completion_tokens": 256,
+      "total_tokens": 229925,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 229669,
+      "prompt_ms": 93968.2,
+      "prompt_per_token_ms": 0.409,
+      "prompt_per_second": 2444.1,
+      "predicted_n": 256,
+      "predicted_ms": 2470.8,
+      "predicted_per_token_ms": 10.295,
+      "predicted_per_second": 97.1,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 95,
+      "decode_window_tokens": 240,
+      "draft_n": 240,
+      "draft_n_accepted": 147
+    }
+  }
+}

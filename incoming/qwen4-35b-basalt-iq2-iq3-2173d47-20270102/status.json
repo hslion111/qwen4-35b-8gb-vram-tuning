@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "campaign_id": "qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102",
+  "state": "completed",
+  "started_at": "2027-01-02T04:05:39+08:00",
+  "completed_tiers": [
+    {
+      "suite": "iq2s",
+      "tier": "16k",
+      "arm": "iq2s_16k",
+      "overflow_ratio": 5.827,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq2s",
+      "tier": "32k",
+      "arm": "iq2s_32k",
+      "overflow_ratio": 5.823,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq2s",
+      "tier": "64k",
+      "arm": "iq2s_64k",
+      "overflow_ratio": 5.004,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq2s",
+      "tier": "128k",
+      "arm": "iq2s_128k",
+      "overflow_ratio": 5.143,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq3",
+      "tier": "16k",
+      "arm": "iq3_16k",
+      "overflow_ratio": 5.181,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq3",
+      "tier": "64k",
+      "arm": "iq3_64k",
+      "overflow_ratio": 5.05,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq3",
+      "tier": "128k",
+      "arm": "iq3_128k",
+      "overflow_ratio": 5.113,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq3",
+      "tier": "256k",
+      "arm": "iq3_256k",
+      "overflow_ratio": 5.144,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq3",
+      "tier": "512k",
+      "arm": "iq3_512k",
+      "overflow_ratio": 5.191,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq3",
+      "tier": "1m",
+      "arm": "iq3_1m",
+      "overflow_ratio": 5.27,
+      "passed_5x": true
+    }
+  ],
+  "failed_tiers": [],
+  "planned_tiers": [
+    {
+      "suite": "iq2s",
+      "tier": "16k",
+      "arm": "iq2s_16k"
+    },
+    {
+      "suite": "iq2s",
+      "tier": "32k",
+      "arm": "iq2s_32k"
+    },
+    {
+      "suite": "iq2s",
+      "tier": "64k",
+      "arm": "iq2s_64k"
+    },
+    {
+      "suite": "iq2s",
+      "tier": "128k",
+      "arm": "iq2s_128k"
+    },
+    {
+      "suite": "iq3",
+      "tier": "16k",
+      "arm": "iq3_16k"
+    },
+    {
+      "suite": "iq3",
+      "tier": "64k",
+      "arm": "iq3_64k"
+    },
+    {
+      "suite": "iq3",
+      "tier": "128k",
+      "arm": "iq3_128k"
+    },
+    {
+      "suite": "iq3",
+      "tier": "256k",
+      "arm": "iq3_256k"
+    },
+    {
+      "suite": "iq3",
+      "tier": "512k",
+      "arm": "iq3_512k"
+    },
+    {
+      "suite": "iq3",
+      "tier": "1m",
+      "arm": "iq3_1m"
+    }
+  ],
+  "runner_pid": 233592,
+  "updated_at": "2027-01-02T06:41:48+08:00",
+  "preflight_ok": true,
+  "basalt_commit": "2173d4786c5ae34487a87d18a295a763046a8922",
+  "basalt_binary_sha256": "75fc337133361110c555e2a0c0356ea44e699fc1b81f4f9ae46f325670047144",
+  "current_phase": "finished",
+  "current_suite": null,
+  "current_tier": null,
+  "current_arm": null,
+  "completed_at": "2027-01-02T06:41:48+08:00"
+}

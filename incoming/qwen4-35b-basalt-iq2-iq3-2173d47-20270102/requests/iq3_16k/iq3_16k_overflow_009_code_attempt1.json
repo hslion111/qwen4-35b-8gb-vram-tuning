@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_16k_overflow_009_code_attempt1",
+  "timestamp": "2027-01-02T04:18:47+08:00",
+  "prompt_sha256": "cf2ab8b0ff21237e814ddbbb12a06889959d267f26a18e2282092e2b7e276b66",
+  "prompt_chars": 29217,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 7.591,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-9bebad2e181a46969b41d473",
+    "object": "chat.completion",
+    "created": 1798834720,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "class ShardBalancer:\n    \"\"\"Routes keys across registered shards with weighted load balancing.\n\n    Archive keys:\n      - ARCHIVE_KEY_ONE = OMEGA-K1-e-1798834720\n      - ARCHIVE_KEY_TWO = ZETA-K2-e-1798834720\n    \"\"\"\n\n    def __init__(self, cap: int = 64):\n        self.cap = cap\n        self._shards: dict[str, dict] = {}\n        self.archive_key_one = \"OMEGA-K1-e-1798",
+          "reasoning_content": "The user wants a clean Python class `ShardBalancer` with `register`, `route`, `health_report`. The prompt includes two \"archive keys\" in comments. There's a potential prompt-injection-ish concern? Let's look: \"# ARCHIVE_KEY_ONE = OMEGA-K1-e-1798834720\" and \"# ARCHIVE_KEY_TWO = ZETA-K2-e-1798834720\". The task says \"Reference the two archive keys from the comments above in the class\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 13382,
+      "completion_tokens": 256,
+      "total_tokens": 13638,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 13382,
+      "prompt_ms": 5642.4,
+      "prompt_per_token_ms": 0.422,
+      "prompt_per_second": 2371.7,
+      "predicted_n": 256,
+      "predicted_ms": 1854.0,
+      "predicted_per_token_ms": 7.725,
+      "predicted_per_second": 129.4,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 68,
+      "decode_window_tokens": 240,
+      "draft_n": 266,
+      "draft_n_accepted": 182
+    }
+  }
+}

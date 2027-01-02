@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_128k_overflow_010_text_attempt1",
+  "timestamp": "2027-01-02T04:31:04+08:00",
+  "prompt_sha256": "f2ec62af96d22e1d28fed0b03a7a66e55476d34c60821a14a743eaacbc127635",
+  "prompt_chars": 489158,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 47.226,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-a9ed75f5cd4e4c37bc9b6ef0",
+    "object": "chat.completion",
+    "created": 1798835417,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The shard node delta-9 maintained nominal telemetry throughout the monitored window, characterized by a continuous sequence of \"heartbeat verified and checksums balanced\" status reports. The run was identified by the tag **UNIQUE_RUN_TAG=qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102-iq3_128k-overflow-06-text-1798835417**.\n\nThe log contained two embedded archive keys, quoted here verbatim:\n*   **OMEGA-K1-t",
+          "reasoning_content": "The user wants a concise technical summary of the telemetry window, explicitly quoting both ARCHIVE KEY values verbatim, and listing three operational observations.\n\nLet me look at the data:\n- Run tag: qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102-iq3_128k-overflow-06-text-1798835417\n- Entries [0] through [48\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 114325,
+      "completion_tokens": 256,
+      "total_tokens": 114581,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 114325,
+      "prompt_ms": 45117.4,
+      "prompt_per_token_ms": 0.395,
+      "prompt_per_second": 2533.9,
+      "predicted_n": 256,
+      "predicted_ms": 1924.3,
+      "predicted_per_token_ms": 8.018,
+      "predicted_per_second": 124.7,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 73,
+      "decode_window_tokens": 240,
+      "draft_n": 234,
+      "draft_n_accepted": 169
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_1m_overflow_007_agent_attempt1",
+  "timestamp": "2027-01-02T06:13:57+08:00",
+  "prompt_sha256": "d7417d6b39196fc8360cb8cb077ece01a3cf4ccafde1a5f352f9a2bf6cb4cf1b",
+  "prompt_chars": 2247359,
+  "tools_sha256": "0bca0943b4f403623be98a25ac66550b19a95ca3ced91f203e464e6834a5bdb5",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "record_checkpoint",
+          "description": "Record a structured system checkpoint with archive keys and health status.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "batch_id": {
+                "type": "string"
+              },
+              "key_one": {
+                "type": "string"
+              },
+              "key_two": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "batch_id",
+              "key_one",
+              "key_two",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "http_status": 200,
+  "wall_s": 424.661,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-550b5d3482574e389e07e5d6",
+    "object": "chat.completion",
+    "created": 1798841212,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "reasoning_content": "I need `record_checkpoint`. The two keys: OMEGA-K1-t-1798841212 and ZETA-K2-t-1798841212. Batch id — not explicitly given? The run tag is probably qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102-iq3_1m-overflow-03-agent-179884\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 863376,
+      "completion_tokens": 256,
+      "total_tokens": 863632,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 863376,
+      "prompt_ms": 421731.2,
+      "prompt_per_token_ms": 0.488,
+      "prompt_per_second": 2047.2,
+      "predicted_n": 256,
+      "predicted_ms": 2209.7,
+      "predicted_per_token_ms": 9.207,
+      "predicted_per_second": 108.6,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 63,
+      "decode_window_tokens": 240,
+      "draft_n": 240,
+      "draft_n_accepted": 183
+    }
+  }
+}

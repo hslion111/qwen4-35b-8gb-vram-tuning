@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_128k_baseline_002_text_attempt1",
+  "timestamp": "2027-01-02T04:24:56+08:00",
+  "prompt_sha256": "73a15d2d5a9f523e5b940c42ed800e603e48f06b68dc2c18e439edd08be3d0ec",
+  "prompt_chars": 489155,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 47.031,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-da419eb06c5b445b82a987ef",
+    "object": "chat.completion",
+    "created": 1798835049,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Telemetry Window Summary\n\n**Run identifier:** `qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102-iq3_128k-baseline-text-1798835049`\n\n**Archive keys (verbatim):**\n- `OMEGA-K1-t-1798835049`\n- `ZETA-K2-t-1798835049`\n\n**Window description:** The log spans indexed records `[",
+          "reasoning_content": "The task: write a concise technical summary of the telemetry window, explicitly quoting both ARCHIVE KEY values verbatim, and listing three operational observations.\n\nThe keys: OMEGA-K1-t-1798835049 and ZETA-K2-t-1798835049. Both appear verbatim. The run tag: qwen4-35b-a3b-basalt-2173d47-iq2-iq3-2027010\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 114322,
+      "completion_tokens": 256,
+      "total_tokens": 114578,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 114322,
+      "prompt_ms": 45179.3,
+      "prompt_per_token_ms": 0.395,
+      "prompt_per_second": 2530.4,
+      "predicted_n": 256,
+      "predicted_ms": 1684.8,
+      "predicted_per_token_ms": 7.02,
+      "predicted_per_second": 142.5,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 59,
+      "decode_window_tokens": 240,
+      "draft_n": 236,
+      "draft_n_accepted": 187
+    }
+  }
+}

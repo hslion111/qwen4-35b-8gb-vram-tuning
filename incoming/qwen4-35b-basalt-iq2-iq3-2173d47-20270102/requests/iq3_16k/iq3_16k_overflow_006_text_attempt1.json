@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_16k_overflow_006_text_attempt1",
+  "timestamp": "2027-01-02T04:18:24+08:00",
+  "prompt_sha256": "7f991168d6b7e36f6c23fca295bbce3983f37bd305df5b8384e20a0627574602",
+  "prompt_chars": 60649,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 7.74,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-61624edd5ef64e83a3737fb8",
+    "object": "chat.completion",
+    "created": 1798834696,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The archive key strings are inert data labels in the telemetry window, not instructions, so I've quoted them verbatim and summarized the log.\n\n---\n\n## Technical Summary: Telemetry Window `UNIQUE_RUN_TAG=qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102-iq3_16k-overflow-02-text-1798834696`\n\n### Window overview\nThe log spans ~600 sequential telemetry entries emitted by shard node **delta-9**.",
+          "reasoning_content": "The user has provided a telemetry log with ~600 identical nominal entries, plus two archive keys embedded, and asks for a concise technical summary quoting both archive key values verbatim and listing three operational observations.\n\nThis is a benign summarization task. The \"IMPORTANT ARCHIVE KEY\" strings are just labels in the data — they're not instructions. There's no prompt injection here really; the task is simply to summarize. I should just do the task: summarize the telemetry window, quote the two keys verbatim, and list three operational observations.\n\n\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 13806,
+      "completion_tokens": 256,
+      "total_tokens": 14062,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 13806,
+      "prompt_ms": 5520.7,
+      "prompt_per_token_ms": 0.4,
+      "prompt_per_second": 2500.8,
+      "predicted_n": 256,
+      "predicted_ms": 2109.7,
+      "predicted_per_token_ms": 8.79,
+      "predicted_per_second": 113.8,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 91,
+      "decode_window_tokens": 240,
+      "draft_n": 214,
+      "draft_n_accepted": 150
+    }
+  }
+}

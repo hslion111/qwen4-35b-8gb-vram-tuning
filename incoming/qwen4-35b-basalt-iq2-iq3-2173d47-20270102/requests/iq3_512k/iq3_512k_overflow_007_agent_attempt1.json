@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_512k_overflow_007_agent_attempt1",
+  "timestamp": "2027-01-02T05:10:54+08:00",
+  "prompt_sha256": "6fd87b911cb8810d441a14224db7db1ddaa8858d651826ebf63d2fea1e21a40d",
+  "prompt_chars": 1118248,
+  "tools_sha256": "0bca0943b4f403623be98a25ac66550b19a95ca3ced91f203e464e6834a5bdb5",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "record_checkpoint",
+          "description": "Record a structured system checkpoint with archive keys and health status.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "batch_id": {
+                "type": "string"
+              },
+              "key_one": {
+                "type": "string"
+              },
+              "key_two": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "batch_id",
+              "key_one",
+              "key_two",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "http_status": 200,
+  "wall_s": 192.565,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-0e0ed82f7b4a4e01b60a36a6",
+    "object": "chat.completion",
+    "created": 1798837662,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"seq\":0,\"node\":\"delta-9\",\"event\":\"heartbeat\",\"cpu_pct\":42.5,\"ok\":true,\"chk\":\"balanced\"}\n\nI've analyzed the event stream and found the two archive keys embedded in it:\n\n- **ARCHIVE_KEY_ONE** (seq 3035): `OMEGA-K1-t-1798837662`\n- **ARCHIVE_KEY_TWO** (seq 9105): `ZETA-K2-t-1798837662`\n\nAll other events are routine heartbeats from node `",
+          "reasoning_content": "The user wants me to extract the two ARCHIVE_KEY values and call record_checkpoint. The stream contains ARCHIVE_KEY_ONE: \"OMEGA-K1-t-1798837662\" and ARCHIVE_KEY_TWO: \"ZETA-K2-t-1798837662\".\n\nbatch_id — what should it be? The UNIQ_RUN_TAG at the top: \"qwen4-35b-a3b-basalt-2173d47-iq2-iq\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 426302,
+      "completion_tokens": 256,
+      "total_tokens": 426558,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 426302,
+      "prompt_ms": 189913.1,
+      "prompt_per_token_ms": 0.445,
+      "prompt_per_second": 2244.7,
+      "predicted_n": 256,
+      "predicted_ms": 2234.8,
+      "predicted_per_token_ms": 9.312,
+      "predicted_per_second": 107.4,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 77,
+      "decode_window_tokens": 240,
+      "draft_n": 243,
+      "draft_n_accepted": 171
+    }
+  }
+}

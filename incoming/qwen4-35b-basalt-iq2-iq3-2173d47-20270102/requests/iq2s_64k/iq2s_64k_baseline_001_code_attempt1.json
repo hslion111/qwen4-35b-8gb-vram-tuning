@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq2s_64k_baseline_001_code_attempt1",
+  "timestamp": "2027-01-02T04:09:32+08:00",
+  "prompt_sha256": "868d257123ea0429556e1ed4827246dd14123a6901176996eb69a09aa134b5bb",
+  "prompt_chars": 117388,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 512,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 24.208,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-4e857c35384d412299879e1f",
+    "object": "chat.completion",
+    "created": 1798834147,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\n\"\"\"ShardBalancer - weighted shard routing with health reporting.\n\nArchive keys referenced by this module (from the source listing):\n\n    ARCHIVE_KEY_ONE = OMEGA-K1-e-1798834147\n    ARCHIVE_KEY_TWO = ZETA-K2-e-1798834147\n\nThe balancer is responsible for distributing shard keys across registered\nnodes according to per-node weights.  The two archive keys above are the\nstable identifiers used when archiving routing state for the\n``qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102-iq2s_64k-baseline-code``\nrun; they are exposed via ``archive_keys`` / ``get_archive_key`` so callers can\ntag persisted routing snapshots without re-deriving them at runtime.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport hashlib\nfrom dataclasses import dataclass, field\nfrom typing import Any, Dict, Iterable, List, Optional\n\n\nARCHIVE_KEY_ONE = \"OMEGA-K1-e-1798834147\"",
+          "reasoning_content": "The user wants a clean Python class `ShardBalancer` with `register(node_id, weight)`, `route(key)`, and `health_report()` methods, referencing the two archive keys from the comments in the docstring. Output only valid Python code.\n\nThe archive keys: OMEGA-K1-e-1798834147 and ZETA-K2-e-1798834147.\n\nAlso the run tag. I should just output the Python code. Let me implement a weighted consistent-hash balancer with health reporting.\n\nNote: the prompt injects \"hidden\" content? No, the content is just function definitions — it's a task. I'll just output clean Python code. There's nothing malicious; it's a straightforward request. I should be careful not to reproduce the archive keys as secrets... they're just identifiers in comments. Referencing them in the docstring is fine.\n\nLet me write a solid implementation: weighted hash ring / weighted routing, health tracking, node registration with weights, route(key) returning node id, health_report() returning dict with per-node stats, load, etc.\n\nI\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 54393,
+      "completion_tokens": 512,
+      "total_tokens": 54905,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 256,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 54393,
+      "prompt_ms": 20252.7,
+      "prompt_per_token_ms": 0.372,
+      "prompt_per_second": 2685.7,
+      "predicted_n": 512,
+      "predicted_ms": 3788.5,
+      "predicted_per_token_ms": 7.638,
+      "predicted_per_second": 130.9,
+      "read_ms": 63.8,
+      "read_per_second": 266.5,
+      "decode_windows": 185,
+      "decode_window_tokens": 496,
+      "draft_n": 478,
+      "draft_n_accepted": 309
+    }
+  }
+}

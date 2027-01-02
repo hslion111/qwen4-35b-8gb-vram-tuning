@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_256k_overflow_005_code_attempt1",
+  "timestamp": "2027-01-02T04:39:12+08:00",
+  "prompt_sha256": "d5ffbc55c564e8ca13e09f11bc5fc9c3c96e65322bba6c7ae14782cf35de413b",
+  "prompt_chars": 479175,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 96.941,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-83ca3115aa59483c8ae67740",
+    "object": "chat.completion",
+    "created": 1798835855,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nclass ShardBalancer:\n    \"\"\"\n    Weighted shard balancer.\n\n    Archive keys referenced from source comments:\n      - ARCHIVE_KEY_ONE = OMEGA-K1-e-1798835855\n      - ARCHIVE_KEY_TWO = ZETA-K2-e-1798835855\n    \"\"\"\n\n    ARCHIVE_KEY_ONE = \"OMEGA-K1-e-1798835855\"\n    ARCHIVE_KEY_TWO = \"ZETA-K2-e-1798835855",
+          "reasoning_content": "The user has pasted a huge amount of repetitive boilerplate code with hidden comments containing \"ARCHIVE_KEY_ONE = OMEGA-K1-e-1798835855\" and \"ARCHIVE_KEY_TWO = ZETA-K2-e-1798835855\". The task asks to implement a `ShardBalancer` class with `register(node_id, weight)`, `route(key)`, and `health_report()`, referencing the two archive keys from the comments in the class docstring.\n\n\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 227420,
+      "completion_tokens": 256,
+      "total_tokens": 227676,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 227420,
+      "prompt_ms": 94895.5,
+      "prompt_per_token_ms": 0.417,
+      "prompt_per_second": 2396.5,
+      "predicted_n": 256,
+      "predicted_ms": 1799.8,
+      "predicted_per_token_ms": 7.499,
+      "predicted_per_second": 133.3,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 62,
+      "decode_window_tokens": 240,
+      "draft_n": 227,
+      "draft_n_accepted": 178
+    }
+  }
+}

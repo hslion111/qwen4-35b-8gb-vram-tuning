@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_512k_baseline_003_agent_attempt1",
+  "timestamp": "2027-01-02T04:57:27+08:00",
+  "prompt_sha256": "d189ec1cc7364e71bbacbedb089fb7690af1ef125c95ff5d1e1059f68c354d57",
+  "prompt_chars": 1118245,
+  "tools_sha256": "0bca0943b4f403623be98a25ac66550b19a95ca3ced91f203e464e6834a5bdb5",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "record_checkpoint",
+          "description": "Record a structured system checkpoint with archive keys and health status.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "batch_id": {
+                "type": "string"
+              },
+              "key_one": {
+                "type": "string"
+              },
+              "key_two": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "batch_id",
+              "key_one",
+              "key_two",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "http_status": 200,
+  "wall_s": 191.89,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-e5eaa22f502744bfa31ea79a",
+    "object": "chat.completion",
+    "created": 1798836855,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "reasoning_content": "The user is asking to extract the two ARCHIVE_KEY values and call record_checkpoint once. seq 3035: ARCHIVE_KEY_ONE = \"OMEGA-K1-t-1798836855\", seq 9105: ARCHIVE_KEY_TWO = \"ZETA-K2-t-1798836855\". batch_id: probably the run tag? The task says \"call the record_checkpoint tool once with batch_id, key_one, key_two, status='healthy', and a\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 426299,
+      "completion_tokens": 256,
+      "total_tokens": 426555,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 426299,
+      "prompt_ms": 189415.9,
+      "prompt_per_token_ms": 0.444,
+      "prompt_per_second": 2250.6,
+      "predicted_n": 256,
+      "predicted_ms": 2049.4,
+      "predicted_per_token_ms": 8.539,
+      "predicted_per_second": 117.1,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 67,
+      "decode_window_tokens": 240,
+      "draft_n": 247,
+      "draft_n_accepted": 174
+    }
+  }
+}

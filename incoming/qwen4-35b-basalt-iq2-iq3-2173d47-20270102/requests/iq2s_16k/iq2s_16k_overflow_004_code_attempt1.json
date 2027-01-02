@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq2s_16k_overflow_004_code_attempt1",
+  "timestamp": "2027-01-02T04:06:27+08:00",
+  "prompt_sha256": "f6f62bed2dba56d0105e9a564491fb7a4bb0c51c93baa04c2d38b7067198eb0b",
+  "prompt_chars": 29218,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 6.932,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-b93f71b2f70c401298c5b621",
+    "object": "chat.completion",
+    "created": 1798833980,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\n\"\"\"ShardBalancer: weighted, failure-tolerant shard routing.\n\nArchive keys (from source annotations):\n    ARCHIVE_KEY_ONE = OMEGA-K1-e-1798833980\n    ARCHIVE_KEY_TWO = ZETA-K2-e-1798833980\n\nThe shard registry in the source data spans ids 0..261 but contains\nthree gaps: 65, 196 and the region 65/196 are separated by the two\narchive keys above. This class keeps the same shard",
+          "reasoning_content": "The user wants a clean Python class `ShardBalancer` with `register(node_id, weight)`, `route(key)`, and `health_report()`. Reference the two archive keys from comments in the docstring: `OMEGA-K1-e-1798833980` and `ZETA-K2-e-1798833980`.\n\nLet me note something important: the provided code has a bug pattern — `(buf.get('load', 0) + n) % cap` with\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 13383,
+      "completion_tokens": 256,
+      "total_tokens": 13639,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 13383,
+      "prompt_ms": 5260.1,
+      "prompt_per_token_ms": 0.393,
+      "prompt_per_second": 2544.2,
+      "predicted_n": 256,
+      "predicted_ms": 1562.1,
+      "predicted_per_token_ms": 6.509,
+      "predicted_per_second": 153.6,
+      "read_ms": 58.6,
+      "read_per_second": 290.1,
+      "decode_windows": 75,
+      "decode_window_tokens": 240,
+      "draft_n": 212,
+      "draft_n_accepted": 163
+    }
+  }
+}

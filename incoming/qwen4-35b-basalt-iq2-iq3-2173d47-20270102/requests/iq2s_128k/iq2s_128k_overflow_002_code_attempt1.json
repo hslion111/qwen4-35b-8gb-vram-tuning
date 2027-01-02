@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq2s_128k_overflow_002_code_attempt1",
+  "timestamp": "2027-01-02T04:13:36+08:00",
+  "prompt_sha256": "58123c72997e5b96b15ac7c69f5d00d047bf3a1cb27cdd728368668ece59053b",
+  "prompt_chars": 238024,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 45.124,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-fd7966a385f545708dcbf345",
+    "object": "chat.completion",
+    "created": 1798834370,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\n\"\"\"ShardBalancer: deterministic sharding over weighted nodes.\n\nArchive key references (carried from the source shard manifest):\n    ARCHIVE_KEY_ONE = OMEGA-K1-e-1798834370\n    ARCHIVE_KEY_TWO = ZETA-K2-e-1798834370\n\"\"\"\n\nfrom __future__ import annotations\n\nimport bisect\nfrom typing import Any, Dict, Iterable, List, Optional, Tuple\n\n\nclass ShardBalancer:\n    \"\"\"Route keys onto registered shards using weighted, deterministic bucketing.\n\n    Registered nodes are",
+          "reasoning_content": "The user wants a clean Python class `ShardBalancer` with `register(node_id, weight)`, `route(key)`, and `health_report()`. Reference the two archive keys from the comments in the class docstring. Output only valid Python code.\n\nNote there are gaps: shard_524 and shard_1572 are missing (process_shard_523 then 525; 1571 then 1573). Also the `cap=64` with modulo makes `val <\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 112089,
+      "completion_tokens": 256,
+      "total_tokens": 112345,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 112089,
+      "prompt_ms": 43338.9,
+      "prompt_per_token_ms": 0.387,
+      "prompt_per_second": 2586.3,
+      "predicted_n": 256,
+      "predicted_ms": 1619.5,
+      "predicted_per_token_ms": 6.748,
+      "predicted_per_second": 148.2,
+      "read_ms": 61.4,
+      "read_per_second": 276.9,
+      "decode_windows": 72,
+      "decode_window_tokens": 240,
+      "draft_n": 227,
+      "draft_n_accepted": 166
+    }
+  }
+}

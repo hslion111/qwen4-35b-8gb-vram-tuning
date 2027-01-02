@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_16k_overflow_005_code_attempt1",
+  "timestamp": "2027-01-02T04:18:16+08:00",
+  "prompt_sha256": "6dac7be19313f0eb7fee73db75cbef54d799f5225dafacd03df5a9b363d789c1",
+  "prompt_chars": 29217,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 7.666,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-2dfac242f0a44ff5b9b04835",
+    "object": "chat.completion",
+    "created": 1798834689,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's the implementation:\n\n```python\nimport hashlib\nimport random\nfrom typing import Dict, Optional\n\n\nclass ShardBalancer:\n    \"\"\"Shard balancer for routing keys to nodes by weighted shard ownership.\n\n    Shard identifiers referenced by this balancer are derived from two archive\n    keys recorded in the shard-generation comments:\n\n      ARCHIVE_KEY_ONE = OMEGA-K1-e-1798834689\n      ARCHIVE_KEY_TWO = ZETA-K2-e-1798834689\n\n    Both archive keys are folded into the per-node shard assignment so",
+          "reasoning_content": "The user provided a huge list of shard functions with archive key comments. The task: implement a clean Python class `ShardBalancer` with `register(node_id, weight)`, `route(key)`, and `health_report()` methods. Reference the two archive keys from the comments above in the class docstring. Output only valid Python code.\n\nTwo archive keys: OMEGA-K1-e-1798834689 and ZETA-K2-e-1798834689.\n\nOutput only\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 13382,
+      "completion_tokens": 256,
+      "total_tokens": 13638,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 13382,
+      "prompt_ms": 5620.4,
+      "prompt_per_token_ms": 0.42,
+      "prompt_per_second": 2381.0,
+      "predicted_n": 256,
+      "predicted_ms": 1964.0,
+      "predicted_per_token_ms": 8.183,
+      "predicted_per_second": 122.2,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 81,
+      "decode_window_tokens": 240,
+      "draft_n": 222,
+      "draft_n_accepted": 164
+    }
+  }
+}

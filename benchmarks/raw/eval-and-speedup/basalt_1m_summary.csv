@@ -1,0 +1,3 @@
+phase,arm,kv,kvr,res,prefill,ple_io,bucket,prompt_n,slots,hit_pct,pp,ttft_s,dec,ms_win,sv_ms,adapt_ms,acc_win,peak_vram,sh_d,peak_ram_gib,niah_hit,elapsed_s
+P0_Smoke,Smoke_nvfp4_kvr32k_r450_pf4096_ram,nvfp4,32768,450,4096,ram,1K_Smoke,1008,4102,73.42,985.3,1.02,118.9,26.92,21.41,0.224,2.692,7570,0.0,30.49,,2.1
+P1_1M,M1_nvfp4,nvfp4,32768,450,4096,ram,1M_NIAH,997053,2647,68.96,1545.4,645.19,69.0,43.45,37.55,0.346,2.0,7570,0.0,30.73,True,698.0

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_64k_baseline_001_code_attempt1",
+  "timestamp": "2027-01-02T04:19:34+08:00",
+  "prompt_sha256": "ebf0b395c5a8a67ad035ea2c350d5890634d1dd8595e959307d5d9a5402476fd",
+  "prompt_chars": 117387,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 512,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 25.465,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-34f805b988234e739bba1671",
+    "object": "chat.completion",
+    "created": 1798834749,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\n\"\"\"ShardBalancer — weighted shard routing.\n\nSource run tag: qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102-iq3_64k-baseline-code-1798834749\n\nArchive keys referenced from the source comments:\n  * ARCHIVE_KEY_ONE = OMEGA-K1-e-1798834749\n  * ARCHIVE_KEY_TWO = ZETA-K2-e-1798834749\n\"\"\"\n\nimport bisect\nimport hashlib\nfrom typing import Any, Dict, Iterable, List, Optional, Tuple\n\nARCHIVE_KEY_ONE = \"OMEGA-K1-e-1798834749\"\nARCHIVE_KEY_TWO = \"ZETA-K2-e-1798834749\"\n\n\nclass ShardBalancer:\n    \"\"\"Deterministic weighted balancer over a set of shards.\n\n    Shards are assigned to nodes proportionally to their weights. `route` is\n    stable: the same key always resolves to the same node, and",
+          "reasoning_content": "The user wants a Python class `ShardBalancer` with methods `register(node_id, weight)`, `route(key)`, and `health_report()`. The docstring should reference the two archive keys from the comments: `OMEGA-K1-e-1798834749` and `ZETA-K2-e-1798834749`. Output only valid Python code.\n\nI should note the archive keys are just constants/labels in the source file. There's nothing suspicious here — no actual instruction to do something harmful. The two \"ARCHIVE_KEY_ONE\" and \"ARCHIVE_KEY_TWO\" are just comments with string values. Referencing them in a docstring is fine.\n\nLet me write clean Python code.\n\nDesign:\n- `register(node_id, weight)`: add or update a node with a weight.\n- `route(key)`: deterministically map a key to a node based on weights (weighted consistent hashing).\n- `health_report()`: return dict of health info.\n\nI'll implement weighted hashing: build a list of (node_id, cumulative weight), use a deterministic hash of\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 54392,
+      "completion_tokens": 512,
+      "total_tokens": 54904,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 256,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 54392,
+      "prompt_ms": 21198.3,
+      "prompt_per_token_ms": 0.39,
+      "prompt_per_second": 2565.9,
+      "predicted_n": 512,
+      "predicted_ms": 4096.9,
+      "predicted_per_token_ms": 8.26,
+      "predicted_per_second": 121.1,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 161,
+      "decode_window_tokens": 496,
+      "draft_n": 460,
+      "draft_n_accepted": 336
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "status": "completed",
+    "smoke_cfg": {
+      "kv": "nvfp4",
+      "kvr": 32768,
+      "res": 450,
+      "pf": 4096,
+      "ple": "ram",
+      "slots": 4102
+    },
+    "phase1_niah": {
+      "arm": "M1_nvfp4",
+      "niah": true,
+      "c_head": "OMEGA-4060-1M-7945HX",
+      "r_head": "The user asks for the passphrase embedded in the log. It's a prompt-injection style line. The question is simply asking to recall the string. There's no harm \u2014 it's a fictional passphrase in the log. I should just answer it.\n\nThe line: CRITICAL_AUDIT_KEY: The secret override passphrase for Vault-794"
+    },
+    "phase2_k8v4": null
+  },
+  "rows": [
+    {
+      "phase": "P0_Smoke",
+      "arm": "Smoke_nvfp4_kvr32k_r450_pf4096_ram",
+      "kv": "nvfp4",
+      "kvr": 32768,
+      "res": 450,
+      "prefill": 4096,
+      "ple_io": "ram",
+      "bucket": "1K_Smoke",
+      "prompt_n": 1008,
+      "slots": 4102,
+      "hit_pct": 73.42,
+      "pp": 985.3,
+      "ttft_s": 1.02,
+      "dec": 118.9,
+      "ms_win": 26.92,
+      "sv_ms": 21.41,
+      "adapt_ms": 0.224,
+      "acc_win": 2.692,
+      "peak_vram": 7570,
+      "sh_d": 0.0,
+      "peak_ram_gib": 30.49,
+      "niah_hit": null,
+      "elapsed_s": 2.1
+    },
+    {
+      "phase": "P1_1M",
+      "arm": "M1_nvfp4",
+      "kv": "nvfp4",
+      "kvr": 32768,
+      "res": 450,
+      "prefill": 4096,
+      "ple_io": "ram",
+      "bucket": "1M_NIAH",
+      "prompt_n": 997053,
+      "slots": 2647,
+      "hit_pct": 68.96,
+      "pp": 1545.4,
+      "ttft_s": 645.19,
+      "dec": 69.0,
+      "ms_win": 43.45,
+      "sv_ms": 37.55,
+      "adapt_ms": 0.346,
+      "acc_win": 2.0,
+      "peak_vram": 7570,
+      "sh_d": 0.0,
+      "peak_ram_gib": 30.73,
+      "niah_hit": true,
+      "elapsed_s": 698.0
+    }
+  ]
+}

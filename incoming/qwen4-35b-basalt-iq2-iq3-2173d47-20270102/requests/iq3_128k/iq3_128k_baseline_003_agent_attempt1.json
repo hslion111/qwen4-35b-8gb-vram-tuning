@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_128k_baseline_003_agent_attempt1",
+  "timestamp": "2027-01-02T04:25:40+08:00",
+  "prompt_sha256": "f013e2b2697645057008b05a87fba812f7660e086b830ba99ab17358443d2e3a",
+  "prompt_chars": 278352,
+  "tools_sha256": "0bca0943b4f403623be98a25ac66550b19a95ca3ced91f203e464e6834a5bdb5",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "record_checkpoint",
+          "description": "Record a structured system checkpoint with archive keys and health status.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "batch_id": {
+                "type": "string"
+              },
+              "key_one": {
+                "type": "string"
+              },
+              "key_two": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "batch_id",
+              "key_one",
+              "key_two",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "http_status": 200,
+  "wall_s": 44.318,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-8ab3ed8d383e4d1fae8da3e3",
+    "object": "chat.completion",
+    "created": 1798835096,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "I scanned the event stream for the two archive key events:\n\n- **seq 758** → `ARCHIVE_KEY_ONE`: `OMEGA-K1-t-1798835096`\n- **seq 2276** → `ARCHIVE_KEY_TWO`: `ZETA-K2-t-1798835096`\n\nAll other entries are standard heartbeats from node `delta-9` (cpu 42.5%, ok=true, balanced). Recording the checkpoint now:",
+          "reasoning_content": "The user wants to extract the values of ARCHIVE_KEY_ONE and ARCHIVE_KEY_TWO. ARCHIVE_KEY_ONE = \"OMEGA-K1-t-1798835096\" (seq 758), ARCHIVE_KEY_TWO = \"ZETA-K2-t-1798835096\" (seq 2276). Batch ID — probably the unique execution tag? The batch_id field needs a string. Probably use the unique execution tag: \"qwen4-35b-a\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 105448,
+      "completion_tokens": 256,
+      "total_tokens": 105704,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 105448,
+      "prompt_ms": 42185.8,
+      "prompt_per_token_ms": 0.4,
+      "prompt_per_second": 2499.6,
+      "predicted_n": 256,
+      "predicted_ms": 1963.0,
+      "predicted_per_token_ms": 8.179,
+      "predicted_per_second": 122.3,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 72,
+      "decode_window_tokens": 240,
+      "draft_n": 242,
+      "draft_n_accepted": 174
+    }
+  }
+}

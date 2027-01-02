@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_16k_overflow_007_agent_attempt1",
+  "timestamp": "2027-01-02T04:18:31+08:00",
+  "prompt_sha256": "8ee7923bff06423fb95dd791dca552ea4f2eb63866d0bd3d95e715c26736a46e",
+  "prompt_chars": 34623,
+  "tools_sha256": "0bca0943b4f403623be98a25ac66550b19a95ca3ced91f203e464e6834a5bdb5",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "record_checkpoint",
+          "description": "Record a structured system checkpoint with archive keys and health status.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "batch_id": {
+                "type": "string"
+              },
+              "key_one": {
+                "type": "string"
+              },
+              "key_two": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "batch_id",
+              "key_one",
+              "key_two",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "http_status": 200,
+  "wall_s": 7.316,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-de99413a685f4dacb1fb9c26",
+    "object": "chat.completion",
+    "created": 1798834704,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "I extracted the two archive keys from the event stream:\n- seq 94: `OMEGA-K1-t-1798834704`\n- seq 284: `ZETA-K2-t-1798834704`",
+          "reasoning_content": "The two keys: seq 94: \"OMEGA-K1-t-1798834704\", seq 284: \"ZETA-K2-t-1798834704\". Batch_id — presumably use UNIQUE_RUN_TAG? The tool requires batch_id. Use the unique run tag as batch_id."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 13111,
+      "completion_tokens": 256,
+      "total_tokens": 13367,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 76
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 13111,
+      "prompt_ms": 5391.9,
+      "prompt_per_token_ms": 0.411,
+      "prompt_per_second": 2431.6,
+      "predicted_n": 256,
+      "predicted_ms": 1865.2,
+      "predicted_per_token_ms": 7.286,
+      "predicted_per_second": 137.3,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 72,
+      "decode_window_tokens": 256,
+      "draft_n": 238,
+      "draft_n_accepted": 187
+    }
+  }
+}
