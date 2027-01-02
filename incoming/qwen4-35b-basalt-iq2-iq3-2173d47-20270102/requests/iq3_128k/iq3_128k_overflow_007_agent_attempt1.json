@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_128k_overflow_007_agent_attempt1",
+  "timestamp": "2027-01-02T04:28:44+08:00",
+  "prompt_sha256": "aa8ee0f615b952ace2ef1457e80e5902e60d16393b83b430d17e8a203e567297",
+  "prompt_chars": 278355,
+  "tools_sha256": "0bca0943b4f403623be98a25ac66550b19a95ca3ced91f203e464e6834a5bdb5",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "record_checkpoint",
+          "description": "Record a structured system checkpoint with archive keys and health status.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "batch_id": {
+                "type": "string"
+              },
+              "key_one": {
+                "type": "string"
+              },
+              "key_two": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "batch_id",
+              "key_one",
+              "key_two",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "http_status": 200,
+  "wall_s": 43.983,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-c42fc808bf45400f8c9da1d5",
+    "object": "chat.completion",
+    "created": 1798835280,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "reasoning_content": "I need to extract two archive keys: \"OMEGA-K1-t-1798835280\" and \"ZETA-K2-t-1798835280\". Then, call record_checkpoint by specifying batch_id, key_one, key_two, status healthy, and summary. batch_id — probably use something related to the node/run tag. The run tag is \"qwen4-35b-a3b-basalt-2173d47-iq2-iq3\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 105451,
+      "completion_tokens": 256,
+      "total_tokens": 105707,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 105451,
+      "prompt_ms": 42082.5,
+      "prompt_per_token_ms": 0.399,
+      "prompt_per_second": 2505.8,
+      "predicted_n": 256,
+      "predicted_ms": 1747.1,
+      "predicted_per_token_ms": 7.28,
+      "predicted_per_second": 137.4,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 62,
+      "decode_window_tokens": 240,
+      "draft_n": 236,
+      "draft_n_accepted": 183
+    }
+  }
+}

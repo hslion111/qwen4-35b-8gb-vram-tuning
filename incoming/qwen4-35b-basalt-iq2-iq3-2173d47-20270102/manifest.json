@@ -1,0 +1,2374 @@
+{
+  "schema_version": 1,
+  "campaign_id": "qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102",
+  "generated_at": "2027-01-02T06:41:49+08:00",
+  "state": "completed",
+  "completed_tiers": [
+    {
+      "suite": "iq2s",
+      "tier": "16k",
+      "arm": "iq2s_16k",
+      "overflow_ratio": 5.827,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq2s",
+      "tier": "32k",
+      "arm": "iq2s_32k",
+      "overflow_ratio": 5.823,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq2s",
+      "tier": "64k",
+      "arm": "iq2s_64k",
+      "overflow_ratio": 5.004,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq2s",
+      "tier": "128k",
+      "arm": "iq2s_128k",
+      "overflow_ratio": 5.143,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq3",
+      "tier": "16k",
+      "arm": "iq3_16k",
+      "overflow_ratio": 5.181,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq3",
+      "tier": "64k",
+      "arm": "iq3_64k",
+      "overflow_ratio": 5.05,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq3",
+      "tier": "128k",
+      "arm": "iq3_128k",
+      "overflow_ratio": 5.113,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq3",
+      "tier": "256k",
+      "arm": "iq3_256k",
+      "overflow_ratio": 5.144,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq3",
+      "tier": "512k",
+      "arm": "iq3_512k",
+      "overflow_ratio": 5.191,
+      "passed_5x": true
+    },
+    {
+      "suite": "iq3",
+      "tier": "1m",
+      "arm": "iq3_1m",
+      "overflow_ratio": 5.27,
+      "passed_5x": true
+    }
+  ],
+  "failed_tiers": [],
+  "tiers": [
+    {
+      "arm": "iq2s_16k",
+      "exists": true,
+      "complete": true,
+      "error": null,
+      "max_ctx": 16384,
+      "categories": [
+        "code"
+      ],
+      "passed_5x": true,
+      "overflow_cumulative_tokens": 95473,
+      "overflow_ratio": 5.827,
+      "baseline": {
+        "code": {
+          "prompt_n": 13380,
+          "pred_n": 512,
+          "pred_ms": 3506.5,
+          "dec": 141.5,
+          "pp": 2454.4,
+          "ttft_s": 5.451,
+          "wall_s": 9.13,
+          "draft_n": 478,
+          "draft_acc": 329,
+          "avg_acc": 1.798,
+          "ms_per_win": 19.161,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq2s_16k\\iq2s_16k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7444,
+            "vram_peak": 7524,
+            "min_free": 433,
+            "power_limit_cur_w": 105.0,
+            "power_limit_min_w": 105.0,
+            "power_cur_w": 94.19,
+            "cpu_cur_pct": 55.6
+          }
+        }
+      },
+      "overflow_stats": {
+        "rounds": 7,
+        "successful_responses": 7,
+        "dec_min": 140.4,
+        "dec_p50": 153.6,
+        "dec_max": 171.2,
+        "pp_p50": 2544.6,
+        "all_responses_ok": true
+      },
+      "telemetry": {
+        "vram_peak": 7524,
+        "min_free": 433,
+        "power_limit_min_w": 105.0,
+        "power_limit_p50_w": 105.0,
+        "power_limit_max_w": 134.8,
+        "power_min_w": 2.95,
+        "power_p50_w": 85.27,
+        "power_p95_w": 94.87,
+        "power_max_w": 98.23,
+        "power_mean_w": 71.36,
+        "gpu_util_mean_pct": 79.5,
+        "gpu_util_p95_pct": 99.0,
+        "cpu_util_mean_pct": 30.7,
+        "cpu_util_p95_pct": 50.33,
+        "cpu_util_max_pct": 55.8,
+        "gpu_clock_max_mhz": 2775,
+        "mem_clock_max_mhz": 8600,
+        "samples": 246,
+        "csv_path": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\telemetry_iq2s_16k.csv",
+        "error_1450": false,
+        "engine_log": "C:\\Users\\admin\\.cache\\basalt\\b2cbe951654f766b\\engine.log",
+        "server_exit_before_cleanup": null,
+        "capacity_lines": [
+          "01-02 04:05:57 basalt serve: elastic KV: 13832 cells backed (+76 MiB), the expert cache 5178 -> 5008 slots, in 41.6 ms",
+          "01-02 04:06:05 basalt serve: elastic KV: 16384 cells backed (+22 MiB), the expert cache 5008 -> 4982 slots, in 6.3 ms",
+          "01-02 04:06:06 basalt serve: elastic KV: 16384 -> 13832 cells backed, the expert cache 4982 -> 4982 slots, in 5.9 ms"
+        ],
+        "shrink_lines": [
+          "01-02 04:05:57 basalt serve: elastic KV shrink pass 0: add=76 MiB room=-80 MiB freed=156 MiB (total=156 MiB) slots=5178 -> 5008",
+          "01-02 04:06:05 basalt serve: elastic KV shrink pass 0: add=22 MiB room=-2 MiB freed=24 MiB (total=24 MiB) slots=5008 -> 4982"
+        ],
+        "cache_hit_lines": [
+          "01-02 04:06:47 basalt serve: decode expert cache hit rate: 90.2% (44760 hits / 49600 lookups)",
+          "01-02 04:06:48 basalt serve: decode expert cache hit rate: 92.3% (51370 hits / 55680 lookups)",
+          "01-02 04:06:54 basalt serve: decode expert cache hit rate: 90.7% (40913 hits / 45120 lookups)",
+          "01-02 04:06:55 basalt serve: decode expert cache hit rate: 91.1% (43707 hits / 48000 lookups)"
+        ],
+        "initial_cache_lines": [],
+        "drafter_lines": []
+      }
+    },
+    {
+      "arm": "iq2s_32k",
+      "exists": true,
+      "complete": true,
+      "error": null,
+      "max_ctx": 32768,
+      "categories": [
+        "code"
+      ],
+      "passed_5x": true,
+      "overflow_cumulative_tokens": 190820,
+      "overflow_ratio": 5.823,
+      "baseline": {
+        "code": {
+          "prompt_n": 27001,
+          "pred_n": 512,
+          "pred_ms": 3324.2,
+          "dec": 149.2,
+          "pp": 2600.9,
+          "ttft_s": 10.381,
+          "wall_s": 13.89,
+          "draft_n": 450,
+          "draft_acc": 341,
+          "avg_acc": 1.994,
+          "ms_per_win": 19.44,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq2s_32k\\iq2s_32k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7448,
+            "vram_peak": 7528,
+            "min_free": 429,
+            "power_limit_cur_w": 105.0,
+            "power_limit_min_w": 105.0,
+            "power_cur_w": 96.13,
+            "cpu_cur_pct": 50.3
+          }
+        }
+      },
+      "overflow_stats": {
+        "rounds": 7,
+        "successful_responses": 7,
+        "dec_min": 143.5,
+        "dec_p50": 151.5,
+        "dec_max": 164.2,
+        "pp_p50": 2600.7,
+        "all_responses_ok": true
+      },
+      "telemetry": {
+        "vram_peak": 7528,
+        "min_free": 429,
+        "power_limit_min_w": 105.0,
+        "power_limit_p50_w": 105.0,
+        "power_limit_max_w": 134.08,
+        "power_min_w": 3.33,
+        "power_p50_w": 87.61,
+        "power_p95_w": 96.86,
+        "power_max_w": 122.66,
+        "power_mean_w": 78.69,
+        "gpu_util_mean_pct": 86.0,
+        "gpu_util_p95_pct": 99.0,
+        "cpu_util_mean_pct": 29.8,
+        "cpu_util_p95_pct": 50.31,
+        "cpu_util_max_pct": 62.8,
+        "gpu_clock_max_mhz": 2760,
+        "mem_clock_max_mhz": 8600,
+        "samples": 380,
+        "csv_path": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\telemetry_iq2s_32k.csv",
+        "error_1450": false,
+        "engine_log": "C:\\Users\\admin\\.cache\\basalt\\b2cbe951654f766b\\engine.log",
+        "server_exit_before_cleanup": null,
+        "capacity_lines": [
+          "01-02 04:07:12 basalt serve: elastic KV: 29004 cells backed (+52 MiB), the expert cache 5018 -> 4869 slots, in 39.5 ms"
+        ],
+        "shrink_lines": [
+          "01-02 04:07:12 basalt serve: elastic KV shrink pass 0: add=52 MiB room=-84 MiB freed=136 MiB (total=136 MiB) slots=5018 -> 4869"
+        ],
+        "cache_hit_lines": [
+          "01-02 04:08:37 basalt serve: decode expert cache hit rate: 90.9% (41017 hits / 45120 lookups)",
+          "01-02 04:08:38 basalt serve: decode expert cache hit rate: 92.0% (48304 hits / 52480 lookups)",
+          "01-02 04:08:49 basalt serve: decode expert cache hit rate: 93.2% (50129 hits / 53760 lookups)",
+          "01-02 04:08:50 basalt serve: decode expert cache hit rate: 90.3% (47077 hits / 52160 lookups)"
+        ],
+        "initial_cache_lines": [],
+        "drafter_lines": []
+      }
+    },
+    {
+      "arm": "iq2s_64k",
+      "exists": true,
+      "complete": true,
+      "error": null,
+      "max_ctx": 65536,
+      "categories": [
+        "code"
+      ],
+      "passed_5x": true,
+      "overflow_cumulative_tokens": 327912,
+      "overflow_ratio": 5.004,
+      "baseline": {
+        "code": {
+          "prompt_n": 54393,
+          "pred_n": 512,
+          "pred_ms": 3788.5,
+          "dec": 130.9,
+          "pp": 2685.7,
+          "ttft_s": 20.253,
+          "wall_s": 24.21,
+          "draft_n": 478,
+          "draft_acc": 309,
+          "avg_acc": 1.522,
+          "ms_per_win": 18.663,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq2s_64k\\iq2s_64k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7448,
+            "vram_peak": 7528,
+            "min_free": 429,
+            "power_limit_cur_w": 105.0,
+            "power_limit_min_w": 105.0,
+            "power_cur_w": 97.68,
+            "cpu_cur_pct": 49.6
+          }
+        }
+      },
+      "overflow_stats": {
+        "rounds": 6,
+        "successful_responses": 6,
+        "dec_min": 134.8,
+        "dec_p50": 149.05,
+        "dec_max": 155.1,
+        "pp_p50": 2598.6,
+        "all_responses_ok": true
+      },
+      "telemetry": {
+        "vram_peak": 7528,
+        "min_free": 429,
+        "power_limit_min_w": 105.0,
+        "power_limit_p50_w": 105.0,
+        "power_limit_max_w": 133.56,
+        "power_min_w": 5.37,
+        "power_p50_w": 88.65,
+        "power_p95_w": 96.7,
+        "power_max_w": 114.99,
+        "power_mean_w": 82.68,
+        "gpu_util_mean_pct": 89.6,
+        "gpu_util_p95_pct": 99.0,
+        "cpu_util_mean_pct": 29.7,
+        "cpu_util_p95_pct": 49.18,
+        "cpu_util_max_pct": 54.9,
+        "gpu_clock_max_mhz": 2760,
+        "mem_clock_max_mhz": 8600,
+        "samples": 585,
+        "csv_path": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\telemetry_iq2s_64k.csv",
+        "error_1450": false,
+        "engine_log": "C:\\Users\\admin\\.cache\\basalt\\b2cbe951654f766b\\engine.log",
+        "server_exit_before_cleanup": null,
+        "capacity_lines": [
+          "01-02 04:09:07 basalt serve: elastic KV: 65528 cells backed (+124 MiB), the expert cache 5010 -> 4787 slots, in 27.5 ms"
+        ],
+        "shrink_lines": [
+          "01-02 04:09:07 basalt serve: elastic KV shrink pass 0: add=124 MiB room=-84 MiB freed=208 MiB (total=208 MiB) slots=5010 -> 4787"
+        ],
+        "cache_hit_lines": [
+          "01-02 04:11:24 basalt serve: decode expert cache hit rate: 92.5% (46481 hits / 50240 lookups)",
+          "01-02 04:11:25 basalt serve: decode expert cache hit rate: 91.9% (51184 hits / 55680 lookups)",
+          "01-02 04:11:47 basalt serve: decode expert cache hit rate: 89.8% (40788 hits / 45440 lookups)",
+          "01-02 04:11:48 basalt serve: decode expert cache hit rate: 91.6% (46621 hits / 50880 lookups)"
+        ],
+        "initial_cache_lines": [],
+        "drafter_lines": []
+      }
+    },
+    {
+      "arm": "iq2s_128k",
+      "exists": true,
+      "complete": true,
+      "error": null,
+      "max_ctx": 131072,
+      "categories": [
+        "code"
+      ],
+      "passed_5x": true,
+      "overflow_cumulative_tokens": 674070,
+      "overflow_ratio": 5.143,
+      "baseline": {
+        "code": {
+          "prompt_n": 112086,
+          "pred_n": 512,
+          "pred_ms": 3802.0,
+          "dec": 130.5,
+          "pp": 2706.4,
+          "ttft_s": 41.416,
+          "wall_s": 45.46,
+          "draft_n": 495,
+          "draft_acc": 328,
+          "avg_acc": 1.783,
+          "ms_per_win": 20.663,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq2s_128k\\iq2s_128k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7448,
+            "vram_peak": 7528,
+            "min_free": 429,
+            "power_limit_cur_w": 107.04,
+            "power_limit_min_w": 105.0,
+            "power_cur_w": 98.59,
+            "cpu_cur_pct": 51.1
+          }
+        }
+      },
+      "overflow_stats": {
+        "rounds": 6,
+        "successful_responses": 6,
+        "dec_min": 138.4,
+        "dec_p50": 141.85,
+        "dec_max": 148.8,
+        "pp_p50": 2588.9,
+        "all_responses_ok": true
+      },
+      "telemetry": {
+        "vram_peak": 7528,
+        "min_free": 429,
+        "power_limit_min_w": 105.0,
+        "power_limit_p50_w": 114.41,
+        "power_limit_max_w": 132.48,
+        "power_min_w": 2.94,
+        "power_p50_w": 90.09,
+        "power_p95_w": 96.62,
+        "power_max_w": 116.49,
+        "power_mean_w": 86.9,
+        "gpu_util_mean_pct": 93.4,
+        "gpu_util_p95_pct": 98.0,
+        "cpu_util_mean_pct": 29.4,
+        "cpu_util_p95_pct": 43.95,
+        "cpu_util_max_pct": 53.1,
+        "gpu_clock_max_mhz": 2760,
+        "mem_clock_max_mhz": 8600,
+        "samples": 1101,
+        "csv_path": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\telemetry_iq2s_128k.csv",
+        "error_1450": false,
+        "engine_log": "C:\\Users\\admin\\.cache\\basalt\\b2cbe951654f766b\\engine.log",
+        "server_exit_before_cleanup": null,
+        "capacity_lines": [
+          "01-02 04:12:05 basalt serve: elastic KV: 114680 cells backed (+196 MiB), the expert cache 5010 -> 4712 slots, in 40.7 ms"
+        ],
+        "shrink_lines": [
+          "01-02 04:12:05 basalt serve: elastic KV shrink pass 0: add=196 MiB room=-84 MiB freed=280 MiB (total=280 MiB) slots=5010 -> 4712"
+        ],
+        "cache_hit_lines": [
+          "01-02 04:16:35 basalt serve: decode expert cache hit rate: 90.8% (40376 hits / 44480 lookups)",
+          "01-02 04:16:36 basalt serve: decode expert cache hit rate: 90.5% (45444 hits / 50240 lookups)",
+          "01-02 04:17:20 basalt serve: decode expert cache hit rate: 92.0% (46205 hits / 50240 lookups)",
+          "01-02 04:17:21 basalt serve: decode expert cache hit rate: 87.3% (46362 hits / 53120 lookups)"
+        ],
+        "initial_cache_lines": [],
+        "drafter_lines": []
+      }
+    },
+    {
+      "arm": "iq3_16k",
+      "exists": true,
+      "complete": true,
+      "error": null,
+      "max_ctx": 16384,
+      "categories": [
+        "code",
+        "text",
+        "agent",
+        "conversation"
+      ],
+      "passed_5x": true,
+      "overflow_cumulative_tokens": 84881,
+      "overflow_ratio": 5.181,
+      "baseline": {
+        "code": {
+          "prompt_n": 13379,
+          "pred_n": 512,
+          "pred_ms": 4253.6,
+          "dec": 116.6,
+          "pp": 2411.9,
+          "ttft_s": 5.547,
+          "wall_s": 9.92,
+          "draft_n": 488,
+          "draft_acc": 332,
+          "avg_acc": 1.844,
+          "ms_per_win": 23.631,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_16k\\iq3_16k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 109.29,
+            "power_limit_min_w": 106.71,
+            "power_cur_w": 105.9,
+            "cpu_cur_pct": 51.2
+          }
+        },
+        "text": {
+          "prompt_n": 13803,
+          "pred_n": 256,
+          "pred_ms": 1985.7,
+          "dec": 120.9,
+          "pp": 2481.3,
+          "ttft_s": 5.563,
+          "wall_s": 7.63,
+          "draft_n": 231,
+          "draft_acc": 163,
+          "avg_acc": 1.753,
+          "ms_per_win": 21.352,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_16k\\iq3_16k_baseline_002_text_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7568,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 110.79,
+            "power_limit_min_w": 106.71,
+            "power_cur_w": 105.37,
+            "cpu_cur_pct": 51.9
+          }
+        },
+        "agent": {
+          "prompt_n": 13108,
+          "pred_n": 256,
+          "pred_ms": 2013.3,
+          "dec": 127.2,
+          "pp": 2420.9,
+          "ttft_s": 5.415,
+          "wall_s": 7.51,
+          "draft_n": 274,
+          "draft_acc": 182,
+          "avg_acc": 2.459,
+          "ms_per_win": 27.207,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_16k\\iq3_16k_baseline_003_agent_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7554,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 111.9,
+            "power_limit_min_w": 106.71,
+            "power_cur_w": 103.24,
+            "cpu_cur_pct": 48.3
+          }
+        },
+        "conversation": {
+          "prompt_n": 15881,
+          "pred_n": 256,
+          "pred_ms": 2118.7,
+          "dec": 113.3,
+          "pp": 2617.8,
+          "ttft_s": 6.067,
+          "wall_s": 8.28,
+          "draft_n": 208,
+          "draft_acc": 153,
+          "avg_acc": 1.485,
+          "ms_per_win": 20.57,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_16k\\iq3_16k_baseline_004_conversation_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 112.99,
+            "power_limit_min_w": 106.71,
+            "power_cur_w": 106.6,
+            "cpu_cur_pct": 49.5
+          }
+        }
+      },
+      "overflow_stats": {
+        "rounds": 6,
+        "successful_responses": 6,
+        "dec_min": 113.6,
+        "dec_p50": 118.9,
+        "dec_max": 137.3,
+        "pp_p50": 2466.2,
+        "all_responses_ok": true
+      },
+      "telemetry": {
+        "vram_peak": 7582,
+        "min_free": 375,
+        "power_limit_min_w": 106.71,
+        "power_limit_p50_w": 113.79,
+        "power_limit_max_w": 130.38,
+        "power_min_w": 17.9,
+        "power_p50_w": 87.4,
+        "power_p95_w": 106.21,
+        "power_max_w": 111.5,
+        "power_mean_w": 82.92,
+        "gpu_util_mean_pct": 88.2,
+        "gpu_util_p95_pct": 98.0,
+        "cpu_util_mean_pct": 34.3,
+        "cpu_util_p95_pct": 51.2,
+        "cpu_util_max_pct": 79.3,
+        "gpu_clock_max_mhz": 2760,
+        "mem_clock_max_mhz": 8600,
+        "samples": 304,
+        "csv_path": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\telemetry_iq3_16k.csv",
+        "error_1450": false,
+        "engine_log": "C:\\Users\\admin\\.cache\\basalt\\bea5126929c6be64\\engine.log",
+        "server_exit_before_cleanup": null,
+        "capacity_lines": [
+          "01-02 04:18:09 basalt serve: elastic KV: 16384 -> 13832 cells backed, the expert cache 4402 -> 4402 slots, in 6.3 ms",
+          "01-02 04:18:16 basalt serve: elastic KV: 16384 cells backed (+18 MiB), the expert cache 4402 -> 4402 slots, in 10.5 ms",
+          "01-02 04:18:16 basalt serve: elastic KV: 16384 -> 14736 cells backed, the expert cache 4402 -> 4402 slots, in 0.3 ms",
+          "01-02 04:18:24 basalt serve: elastic KV: 14736 -> 13832 cells backed, the expert cache 4402 -> 4402 slots, in 9.7 ms",
+          "01-02 04:18:31 basalt serve: elastic KV: 16384 cells backed (+18 MiB), the expert cache 4402 -> 4402 slots, in 12.8 ms",
+          "01-02 04:18:40 basalt serve: elastic KV: 16384 -> 13832 cells backed, the expert cache 4402 -> 4402 slots, in 8.6 ms",
+          "01-02 04:18:47 basalt serve: elastic KV: 16384 cells backed (+18 MiB), the expert cache 4402 -> 4402 slots, in 7.9 ms",
+          "01-02 04:18:47 basalt serve: elastic KV: 16384 -> 14736 cells backed, the expert cache 4402 -> 4402 slots, in 4.4 ms"
+        ],
+        "shrink_lines": [
+          "01-02 04:17:35 basalt serve: elastic KV shrink pass 0: add=64 MiB room=-10 MiB freed=74 MiB (total=74 MiB) slots=4482 -> 4417",
+          "01-02 04:17:44 basalt serve: elastic KV shrink pass 0: add=18 MiB room=0 MiB freed=18 MiB (total=18 MiB) slots=4417 -> 4402"
+        ],
+        "cache_hit_lines": [
+          "01-02 04:18:46 basalt serve: decode expert cache hit rate: 84.6% (40867 hits / 48320 lookups)",
+          "01-02 04:18:47 basalt serve: decode expert cache hit rate: 80.5% (47146 hits / 58560 lookups)",
+          "01-02 04:18:54 basalt serve: decode expert cache hit rate: 87.6% (42058 hits / 48000 lookups)",
+          "01-02 04:18:55 basalt serve: decode expert cache hit rate: 87.0% (43725 hits / 50240 lookups)"
+        ],
+        "initial_cache_lines": [],
+        "drafter_lines": []
+      }
+    },
+    {
+      "arm": "iq3_64k",
+      "exists": true,
+      "complete": true,
+      "error": null,
+      "max_ctx": 65536,
+      "categories": [
+        "code",
+        "text",
+        "agent",
+        "conversation"
+      ],
+      "passed_5x": true,
+      "overflow_cumulative_tokens": 330939,
+      "overflow_ratio": 5.05,
+      "baseline": {
+        "code": {
+          "prompt_n": 54392,
+          "pred_n": 512,
+          "pred_ms": 4096.9,
+          "dec": 121.1,
+          "pp": 2565.9,
+          "ttft_s": 21.198,
+          "wall_s": 25.47,
+          "draft_n": 460,
+          "draft_acc": 336,
+          "avg_acc": 1.909,
+          "ms_per_win": 23.278,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_64k\\iq3_64k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 112.36,
+            "power_limit_min_w": 107.81,
+            "power_cur_w": 106.39,
+            "cpu_cur_pct": 48.5
+          }
+        },
+        "text": {
+          "prompt_n": 56650,
+          "pred_n": 256,
+          "pred_ms": 2159.3,
+          "dec": 111.1,
+          "pp": 2583.9,
+          "ttft_s": 21.924,
+          "wall_s": 24.21,
+          "draft_n": 227,
+          "draft_acc": 151,
+          "avg_acc": 1.438,
+          "ms_per_win": 20.565,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_64k\\iq3_64k_baseline_002_text_attempt1.json",
+          "key_one_hit": false,
+          "key_two_hit": false,
+          "recall_pct": 0.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 113.82,
+            "power_limit_min_w": 107.81,
+            "power_cur_w": 104.3,
+            "cpu_cur_pct": 47.2
+          }
+        },
+        "agent": {
+          "prompt_n": 52317,
+          "pred_n": 256,
+          "pred_ms": 2099.1,
+          "dec": 122.0,
+          "pp": 2548.5,
+          "ttft_s": 20.529,
+          "wall_s": 22.69,
+          "draft_n": 260,
+          "draft_acc": 182,
+          "avg_acc": 2.459,
+          "ms_per_win": 28.366,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_64k\\iq3_64k_baseline_003_agent_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.14,
+            "power_limit_min_w": 107.81,
+            "power_cur_w": 103.06,
+            "cpu_cur_pct": 48.8
+          }
+        },
+        "conversation": {
+          "prompt_n": 55035,
+          "pred_n": 256,
+          "pred_ms": 2492.7,
+          "dec": 96.3,
+          "pp": 2587.1,
+          "ttft_s": 21.273,
+          "wall_s": 23.9,
+          "draft_n": 221,
+          "draft_acc": 136,
+          "avg_acc": 1.133,
+          "ms_per_win": 20.772,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_64k\\iq3_64k_baseline_004_conversation_attempt2.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.48,
+            "power_limit_min_w": 107.81,
+            "power_cur_w": 106.23,
+            "cpu_cur_pct": 49.8
+          }
+        }
+      },
+      "overflow_stats": {
+        "rounds": 6,
+        "successful_responses": 6,
+        "dec_min": 113.4,
+        "dec_p50": 129.5,
+        "dec_max": 132.4,
+        "pp_p50": 2554.3,
+        "all_responses_ok": true
+      },
+      "telemetry": {
+        "vram_peak": 7582,
+        "min_free": 375,
+        "power_limit_min_w": 107.81,
+        "power_limit_p50_w": 114.37,
+        "power_limit_max_w": 130.41,
+        "power_min_w": 17.79,
+        "power_p50_w": 88.03,
+        "power_p95_w": 102.73,
+        "power_max_w": 123.03,
+        "power_mean_w": 86.31,
+        "gpu_util_mean_pct": 94.3,
+        "gpu_util_p95_pct": 98.0,
+        "cpu_util_mean_pct": 30.5,
+        "cpu_util_p95_pct": 49.09,
+        "cpu_util_max_pct": 74.7,
+        "gpu_clock_max_mhz": 2760,
+        "mem_clock_max_mhz": 8600,
+        "samples": 826,
+        "csv_path": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\telemetry_iq3_64k.csv",
+        "error_1450": false,
+        "engine_log": "C:\\Users\\admin\\.cache\\basalt\\bea5126929c6be64\\engine.log",
+        "server_exit_before_cleanup": null,
+        "capacity_lines": [
+          "01-02 04:19:09 basalt serve: elastic KV: 65528 cells backed (+72 MiB), the expert cache 4390 -> 4317 slots, in 30.4 ms"
+        ],
+        "shrink_lines": [
+          "01-02 04:19:09 basalt serve: elastic KV shrink pass 0: add=72 MiB room=-10 MiB freed=82 MiB (total=82 MiB) slots=4390 -> 4317"
+        ],
+        "cache_hit_lines": [
+          "01-02 04:22:42 basalt serve: decode expert cache hit rate: 85.9% (38500 hits / 44800 lookups)",
+          "01-02 04:22:43 basalt serve: decode expert cache hit rate: 78.6% (41778 hits / 53120 lookups)",
+          "01-02 04:23:06 basalt serve: decode expert cache hit rate: 82.0% (39861 hits / 48640 lookups)",
+          "01-02 04:23:07 basalt serve: decode expert cache hit rate: 89.1% (51890 hits / 58240 lookups)"
+        ],
+        "initial_cache_lines": [],
+        "drafter_lines": []
+      }
+    },
+    {
+      "arm": "iq3_128k",
+      "exists": true,
+      "complete": true,
+      "error": null,
+      "max_ctx": 131072,
+      "categories": [
+        "code",
+        "text",
+        "agent",
+        "conversation"
+      ],
+      "passed_5x": true,
+      "overflow_cumulative_tokens": 670160,
+      "overflow_ratio": 5.113,
+      "baseline": {
+        "code": {
+          "prompt_n": 112085,
+          "pred_n": 512,
+          "pred_ms": 4003.8,
+          "dec": 123.9,
+          "pp": 2581.8,
+          "ttft_s": 43.413,
+          "wall_s": 47.64,
+          "draft_n": 494,
+          "draft_acc": 353,
+          "avg_acc": 2.22,
+          "ms_per_win": 25.181,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_128k\\iq3_128k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.04,
+            "power_limit_min_w": 107.5,
+            "power_cur_w": 105.07,
+            "cpu_cur_pct": 51.2
+          }
+        },
+        "text": {
+          "prompt_n": 114322,
+          "pred_n": 256,
+          "pred_ms": 1684.8,
+          "dec": 142.5,
+          "pp": 2530.4,
+          "ttft_s": 45.179,
+          "wall_s": 47.03,
+          "draft_n": 236,
+          "draft_acc": 187,
+          "avg_acc": 2.71,
+          "ms_per_win": 24.417,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_128k\\iq3_128k_baseline_002_text_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.08,
+            "power_limit_min_w": 107.5,
+            "power_cur_w": 104.91,
+            "cpu_cur_pct": 52.1
+          }
+        },
+        "agent": {
+          "prompt_n": 105448,
+          "pred_n": 256,
+          "pred_ms": 1963.0,
+          "dec": 122.3,
+          "pp": 2499.6,
+          "ttft_s": 42.186,
+          "wall_s": 44.32,
+          "draft_n": 242,
+          "draft_acc": 174,
+          "avg_acc": 2.122,
+          "ms_per_win": 23.939,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_128k\\iq3_128k_baseline_003_agent_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7548,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.32,
+            "power_limit_min_w": 107.5,
+            "power_cur_w": 96.02,
+            "cpu_cur_pct": 51.9
+          }
+        },
+        "conversation": {
+          "prompt_n": 110344,
+          "pred_n": 256,
+          "pred_ms": 2205.5,
+          "dec": 108.8,
+          "pp": 2555.0,
+          "ttft_s": 43.187,
+          "wall_s": 45.56,
+          "draft_n": 227,
+          "draft_acc": 156,
+          "avg_acc": 1.56,
+          "ms_per_win": 22.055,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_128k\\iq3_128k_baseline_004_conversation_attempt2.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7550,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.35,
+            "power_limit_min_w": 107.5,
+            "power_cur_w": 107.22,
+            "cpu_cur_pct": 49.3
+          }
+        }
+      },
+      "overflow_stats": {
+        "rounds": 6,
+        "successful_responses": 6,
+        "dec_min": 102.9,
+        "dec_p50": 123.6,
+        "dec_max": 137.4,
+        "pp_p50": 2519.9,
+        "all_responses_ok": true
+      },
+      "telemetry": {
+        "vram_peak": 7582,
+        "min_free": 375,
+        "power_limit_min_w": 107.5,
+        "power_limit_p50_w": 114.44,
+        "power_limit_max_w": 129.91,
+        "power_min_w": 17.41,
+        "power_p50_w": 87.98,
+        "power_p95_w": 99.02,
+        "power_max_w": 119.11,
+        "power_mean_w": 87.04,
+        "gpu_util_mean_pct": 95.7,
+        "gpu_util_p95_pct": 98.0,
+        "cpu_util_mean_pct": 29.6,
+        "cpu_util_p95_pct": 43.75,
+        "cpu_util_max_pct": 88.8,
+        "gpu_clock_max_mhz": 2760,
+        "mem_clock_max_mhz": 8600,
+        "samples": 1567,
+        "csv_path": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\telemetry_iq3_128k.csv",
+        "error_1450": false,
+        "engine_log": "C:\\Users\\admin\\.cache\\basalt\\bea5126929c6be64\\engine.log",
+        "server_exit_before_cleanup": null,
+        "capacity_lines": [
+          "01-02 04:23:21 basalt serve: elastic KV: 114680 cells backed (+144 MiB), the expert cache 4388 -> 4252 slots, in 34.7 ms",
+          "01-02 04:24:55 basalt serve: elastic KV: 131064 cells backed (+24 MiB), the expert cache 4252 -> 4230 slots, in 18.2 ms",
+          "01-02 04:24:56 basalt serve: elastic KV: 131064 -> 114680 cells backed, the expert cache 4230 -> 4230 slots, in 11.9 ms",
+          "01-02 04:28:00 basalt serve: elastic KV: 131064 cells backed (+24 MiB), the expert cache 4230 -> 4229 slots, in 15.1 ms",
+          "01-02 04:28:00 basalt serve: elastic KV: 131064 -> 114680 cells backed, the expert cache 4229 -> 4229 slots, in 9.3 ms",
+          "01-02 04:31:04 basalt serve: elastic KV: 131064 cells backed (+24 MiB), the expert cache 4229 -> 4229 slots, in 11.7 ms"
+        ],
+        "shrink_lines": [
+          "01-02 04:23:21 basalt serve: elastic KV shrink pass 0: add=144 MiB room=-10 MiB freed=154 MiB (total=154 MiB) slots=4388 -> 4252",
+          "01-02 04:24:55 basalt serve: elastic KV shrink pass 0: add=24 MiB room=0 MiB freed=24 MiB (total=24 MiB) slots=4252 -> 4230",
+          "01-02 04:28:00 basalt serve: elastic KV shrink pass 0: add=24 MiB room=22 MiB freed=2 MiB (total=2 MiB) slots=4230 -> 4229"
+        ],
+        "cache_hit_lines": [
+          "01-02 04:30:15 basalt serve: decode expert cache hit rate: 82.8% (44496 hits / 53760 lookups)",
+          "01-02 04:30:17 basalt serve: decode expert cache hit rate: 85.7% (45807 hits / 53440 lookups)",
+          "01-02 04:31:03 basalt serve: decode expert cache hit rate: 81.0% (35013 hits / 43200 lookups)",
+          "01-02 04:31:04 basalt serve: decode expert cache hit rate: 88.3% (48607 hits / 55040 lookups)"
+        ],
+        "initial_cache_lines": [],
+        "drafter_lines": []
+      }
+    },
+    {
+      "arm": "iq3_256k",
+      "exists": true,
+      "complete": true,
+      "error": null,
+      "max_ctx": 262144,
+      "categories": [
+        "code",
+        "text",
+        "agent",
+        "conversation"
+      ],
+      "passed_5x": true,
+      "overflow_cumulative_tokens": 1348450,
+      "overflow_ratio": 5.144,
+      "baseline": {
+        "code": {
+          "prompt_n": 227417,
+          "pred_n": 512,
+          "pred_ms": 5050.2,
+          "dec": 98.2,
+          "pp": 2487.6,
+          "ttft_s": 91.42,
+          "wall_s": 96.85,
+          "draft_n": 440,
+          "draft_acc": 299,
+          "avg_acc": 1.404,
+          "ms_per_win": 23.71,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_256k\\iq3_256k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.48,
+            "power_limit_min_w": 107.32,
+            "power_cur_w": 102.29,
+            "cpu_cur_pct": 50.7
+          }
+        },
+        "text": {
+          "prompt_n": 229666,
+          "pred_n": 256,
+          "pred_ms": 1840.2,
+          "dec": 130.4,
+          "pp": 2417.4,
+          "ttft_s": 95.004,
+          "wall_s": 97.12,
+          "draft_n": 252,
+          "draft_acc": 181,
+          "avg_acc": 2.413,
+          "ms_per_win": 24.536,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_256k\\iq3_256k_baseline_002_text_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7574,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.11,
+            "power_limit_min_w": 107.32,
+            "power_cur_w": 105.55,
+            "cpu_cur_pct": 48.6
+          }
+        },
+        "agent": {
+          "prompt_n": 211673,
+          "pred_n": 256,
+          "pred_ms": 2350.0,
+          "dec": 108.9,
+          "pp": 2414.5,
+          "ttft_s": 87.669,
+          "wall_s": 90.2,
+          "draft_n": 259,
+          "draft_acc": 175,
+          "avg_acc": 2.16,
+          "ms_per_win": 29.012,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_256k\\iq3_256k_baseline_003_agent_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7526,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.22,
+            "power_limit_min_w": 107.32,
+            "power_cur_w": 92.52,
+            "cpu_cur_pct": 53.8
+          }
+        },
+        "conversation": {
+          "prompt_n": 221090,
+          "pred_n": 252,
+          "pred_ms": 2604.9,
+          "dec": 96.7,
+          "pp": 2464.7,
+          "ttft_s": 89.701,
+          "wall_s": 92.56,
+          "draft_n": 230,
+          "draft_acc": 151,
+          "avg_acc": 1.495,
+          "ms_per_win": 25.791,
+          "finish": "stop",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_256k\\iq3_256k_baseline_004_conversation_attempt2.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7550,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.49,
+            "power_limit_min_w": 107.32,
+            "power_cur_w": 101.87,
+            "cpu_cur_pct": 47.7
+          }
+        }
+      },
+      "overflow_stats": {
+        "rounds": 6,
+        "successful_responses": 6,
+        "dec_min": 97.1,
+        "dec_p50": 121.05,
+        "dec_max": 133.3,
+        "pp_p50": 2426.9,
+        "all_responses_ok": true
+      },
+      "telemetry": {
+        "vram_peak": 7582,
+        "min_free": 375,
+        "power_limit_min_w": 107.32,
+        "power_limit_p50_w": 114.45,
+        "power_limit_max_w": 130.17,
+        "power_min_w": 17.89,
+        "power_p50_w": 87.58,
+        "power_p95_w": 95.82,
+        "power_max_w": 124.27,
+        "power_mean_w": 86.99,
+        "gpu_util_mean_pct": 96.8,
+        "gpu_util_p95_pct": 98.0,
+        "cpu_util_mean_pct": 28.4,
+        "cpu_util_p95_pct": 36.76,
+        "cpu_util_max_pct": 80.0,
+        "gpu_clock_max_mhz": 2760,
+        "mem_clock_max_mhz": 8600,
+        "samples": 3153,
+        "csv_path": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\telemetry_iq3_256k.csv",
+        "error_1450": false,
+        "engine_log": "C:\\Users\\admin\\.cache\\basalt\\bea5126929c6be64\\engine.log",
+        "server_exit_before_cleanup": null,
+        "capacity_lines": [
+          "01-02 04:31:18 basalt serve: elastic KV: 229368 cells backed (+312 MiB), the expert cache 4385 -> 4101 slots, in 89.7 ms",
+          "01-02 04:32:55 basalt serve: elastic KV: 245752 cells backed (+24 MiB), the expert cache 4101 -> 4080 slots, in 15.8 ms",
+          "01-02 04:34:32 basalt serve: elastic KV: 245752 -> 212984 cells backed, the expert cache 4080 -> 4080 slots, in 7.2 ms",
+          "01-02 04:36:03 basalt serve: elastic KV: 229368 cells backed (+24 MiB), the expert cache 4080 -> 4080 slots, in 60.3 ms",
+          "01-02 04:39:12 basalt serve: elastic KV: 245752 cells backed (+24 MiB), the expert cache 4080 -> 4078 slots, in 15.3 ms",
+          "01-02 04:40:49 basalt serve: elastic KV: 245752 -> 212984 cells backed, the expert cache 4078 -> 4078 slots, in 12.2 ms",
+          "01-02 04:42:19 basalt serve: elastic KV: 229368 cells backed (+24 MiB), the expert cache 4078 -> 4078 slots, in 15.1 ms",
+          "01-02 04:45:27 basalt serve: elastic KV: 245752 cells backed (+24 MiB), the expert cache 4078 -> 4078 slots, in 3.9 ms"
+        ],
+        "shrink_lines": [
+          "01-02 04:31:18 basalt serve: elastic KV shrink pass 0: add=312 MiB room=-10 MiB freed=322 MiB (total=322 MiB) slots=4385 -> 4101",
+          "01-02 04:32:55 basalt serve: elastic KV shrink pass 0: add=24 MiB room=0 MiB freed=24 MiB (total=24 MiB) slots=4101 -> 4080",
+          "01-02 04:39:12 basalt serve: elastic KV shrink pass 0: add=24 MiB room=22 MiB freed=2 MiB (total=2 MiB) slots=4080 -> 4078"
+        ],
+        "cache_hit_lines": [
+          "01-02 04:45:26 basalt serve: decode expert cache hit rate: 77.4% (39902 hits / 51520 lookups)",
+          "01-02 04:45:27 basalt serve: decode expert cache hit rate: 77.7% (39802 hits / 51200 lookups)",
+          "01-02 04:47:02 basalt serve: decode expert cache hit rate: 84.1% (42770 hits / 50880 lookups)",
+          "01-02 04:47:04 basalt serve: decode expert cache hit rate: 86.2% (40812 hits / 47360 lookups)"
+        ],
+        "initial_cache_lines": [],
+        "drafter_lines": []
+      }
+    },
+    {
+      "arm": "iq3_512k",
+      "exists": true,
+      "complete": true,
+      "error": null,
+      "max_ctx": 524288,
+      "categories": [
+        "code",
+        "text",
+        "agent",
+        "conversation"
+      ],
+      "passed_5x": true,
+      "overflow_cumulative_tokens": 2721648,
+      "overflow_ratio": 5.191,
+      "baseline": {
+        "code": {
+          "prompt_n": 458087,
+          "pred_n": 512,
+          "pred_ms": 4131.5,
+          "dec": 120.1,
+          "pp": 2297.0,
+          "ttft_s": 199.431,
+          "wall_s": 204.18,
+          "draft_n": 495,
+          "draft_acc": 366,
+          "avg_acc": 2.507,
+          "ms_per_win": 28.298,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_512k\\iq3_512k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.63,
+            "power_limit_min_w": 106.19,
+            "power_cur_w": 104.03,
+            "cpu_cur_pct": 48.5
+          }
+        },
+        "text": {
+          "prompt_n": 469576,
+          "pred_n": 256,
+          "pred_ms": 2418.8,
+          "dec": 99.2,
+          "pp": 2250.0,
+          "ttft_s": 208.703,
+          "wall_s": 211.56,
+          "draft_n": 227,
+          "draft_acc": 154,
+          "avg_acc": 1.51,
+          "ms_per_win": 23.714,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_512k\\iq3_512k_baseline_002_text_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.96,
+            "power_limit_min_w": 106.19,
+            "power_cur_w": 102.02,
+            "cpu_cur_pct": 49.8
+          }
+        },
+        "agent": {
+          "prompt_n": 426299,
+          "pred_n": 256,
+          "pred_ms": 2049.4,
+          "dec": 117.1,
+          "pp": 2250.6,
+          "ttft_s": 189.416,
+          "wall_s": 191.89,
+          "draft_n": 247,
+          "draft_acc": 174,
+          "avg_acc": 2.122,
+          "ms_per_win": 24.993,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_512k\\iq3_512k_baseline_003_agent_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7526,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.83,
+            "power_limit_min_w": 106.19,
+            "power_cur_w": 103.01,
+            "cpu_cur_pct": 48.7
+          }
+        },
+        "conversation": {
+          "prompt_n": 438474,
+          "pred_n": 256,
+          "pred_ms": 2310.9,
+          "dec": 103.9,
+          "pp": 2273.8,
+          "ttft_s": 192.841,
+          "wall_s": 195.54,
+          "draft_n": 227,
+          "draft_acc": 158,
+          "avg_acc": 1.612,
+          "ms_per_win": 23.581,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_512k\\iq3_512k_baseline_004_conversation_attempt2.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7526,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.61,
+            "power_limit_min_w": 106.19,
+            "power_cur_w": 102.93,
+            "cpu_cur_pct": 55.1
+          }
+        }
+      },
+      "overflow_stats": {
+        "rounds": 6,
+        "successful_responses": 6,
+        "dec_min": 85.2,
+        "dec_p50": 99.45,
+        "dec_max": 117.3,
+        "pp_p50": 2249.6,
+        "all_responses_ok": true
+      },
+      "telemetry": {
+        "vram_peak": 7582,
+        "min_free": 375,
+        "power_limit_min_w": 106.19,
+        "power_limit_p50_w": 114.44,
+        "power_limit_max_w": 130.33,
+        "power_min_w": 9.52,
+        "power_p50_w": 86.94,
+        "power_p95_w": 97.21,
+        "power_max_w": 131.61,
+        "power_mean_w": 86.71,
+        "gpu_util_mean_pct": 97.3,
+        "gpu_util_p95_pct": 99.0,
+        "cpu_util_mean_pct": 26.7,
+        "cpu_util_p95_pct": 34.09,
+        "cpu_util_max_pct": 58.3,
+        "gpu_clock_max_mhz": 2760,
+        "mem_clock_max_mhz": 8600,
+        "samples": 6713,
+        "csv_path": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\telemetry_iq3_512k.csv",
+        "error_1450": false,
+        "engine_log": "C:\\Users\\admin\\.cache\\basalt\\bea5126929c6be64\\engine.log",
+        "server_exit_before_cleanup": null,
+        "capacity_lines": [
+          "01-02 04:54:16 basalt serve: elastic KV: 475128 -> 442360 cells backed, the expert cache 3779 -> 3779 slots, in 8.2 ms",
+          "01-02 05:00:43 basalt serve: elastic KV: 475128 cells backed (+48 MiB), the expert cache 3779 -> 3777 slots, in 16.0 ms",
+          "01-02 05:00:43 basalt serve: elastic KV: 475128 -> 458744 cells backed, the expert cache 3777 -> 3777 slots, in 1.6 ms",
+          "01-02 05:04:10 basalt serve: elastic KV: 475128 cells backed (+24 MiB), the expert cache 3777 -> 3777 slots, in 18.7 ms",
+          "01-02 05:07:42 basalt serve: elastic KV: 475128 -> 442360 cells backed, the expert cache 3777 -> 3777 slots, in 14.0 ms",
+          "01-02 05:14:11 basalt serve: elastic KV: 475128 cells backed (+48 MiB), the expert cache 3777 -> 3777 slots, in 14.7 ms",
+          "01-02 05:14:11 basalt serve: elastic KV: 475128 -> 458744 cells backed, the expert cache 3777 -> 3777 slots, in 16.1 ms",
+          "01-02 05:17:39 basalt serve: elastic KV: 475128 cells backed (+24 MiB), the expert cache 3777 -> 3777 slots, in 10.8 ms"
+        ],
+        "shrink_lines": [
+          "01-02 04:47:20 basalt serve: elastic KV shrink pass 0: add=648 MiB room=-10 MiB freed=658 MiB (total=658 MiB) slots=4381 -> 3800",
+          "01-02 04:50:44 basalt serve: elastic KV shrink pass 0: add=24 MiB room=0 MiB freed=24 MiB (total=24 MiB) slots=3800 -> 3779",
+          "01-02 05:00:43 basalt serve: elastic KV shrink pass 0: add=48 MiB room=46 MiB freed=2 MiB (total=2 MiB) slots=3779 -> 3777"
+        ],
+        "cache_hit_lines": [
+          "01-02 05:17:37 basalt serve: decode expert cache hit rate: 77.5% (33490 hits / 43200 lookups)",
+          "01-02 05:17:38 basalt serve: decode expert cache hit rate: 77.9% (41619 hits / 53440 lookups)",
+          "01-02 05:21:08 basalt serve: decode expert cache hit rate: 81.3% (43200 hits / 53120 lookups)",
+          "01-02 05:21:10 basalt serve: decode expert cache hit rate: 87.2% (44922 hits / 51520 lookups)"
+        ],
+        "initial_cache_lines": [],
+        "drafter_lines": []
+      }
+    },
+    {
+      "arm": "iq3_1m",
+      "exists": true,
+      "complete": true,
+      "error": null,
+      "max_ctx": 1048576,
+      "categories": [
+        "code",
+        "text",
+        "agent",
+        "conversation"
+      ],
+      "passed_5x": true,
+      "overflow_cumulative_tokens": 5525936,
+      "overflow_ratio": 5.27,
+      "baseline": {
+        "code": {
+          "prompt_n": 939808,
+          "pred_n": 512,
+          "pred_ms": 5865.3,
+          "dec": 84.6,
+          "pp": 2060.1,
+          "ttft_s": 456.201,
+          "wall_s": 463.23,
+          "draft_n": 464,
+          "draft_acc": 323,
+          "avg_acc": 1.709,
+          "ms_per_win": 31.033,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_1m\\iq3_1m_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7574,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.71,
+            "power_limit_min_w": 105.42,
+            "power_cur_w": 99.56,
+            "cpu_cur_pct": 49.2
+          }
+        },
+        "text": {
+          "prompt_n": 950174,
+          "pred_n": 256,
+          "pred_ms": 2113.6,
+          "dec": 113.6,
+          "pp": 2045.2,
+          "ttft_s": 464.59,
+          "wall_s": 467.48,
+          "draft_n": 230,
+          "draft_acc": 181,
+          "avg_acc": 2.413,
+          "ms_per_win": 28.181,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_1m\\iq3_1m_baseline_002_text_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 116.61,
+            "power_limit_min_w": 105.42,
+            "power_cur_w": 101.3,
+            "cpu_cur_pct": 52.7
+          }
+        },
+        "agent": {
+          "prompt_n": 863373,
+          "pred_n": 256,
+          "pred_ms": 2325.7,
+          "dec": 103.2,
+          "pp": 2040.2,
+          "ttft_s": 423.188,
+          "wall_s": 426.27,
+          "draft_n": 258,
+          "draft_acc": 181,
+          "avg_acc": 2.413,
+          "ms_per_win": 31.009,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_1m\\iq3_1m_baseline_003_agent_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7508,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 115.78,
+            "power_limit_min_w": 105.42,
+            "power_cur_w": 89.94,
+            "cpu_cur_pct": 49.8
+          }
+        },
+        "conversation": {
+          "prompt_n": 881045,
+          "pred_n": 256,
+          "pred_ms": 2959.6,
+          "dec": 81.1,
+          "pp": 2055.4,
+          "ttft_s": 428.647,
+          "wall_s": 432.4,
+          "draft_n": 215,
+          "draft_acc": 148,
+          "avg_acc": 1.37,
+          "ms_per_win": 27.404,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_1m\\iq3_1m_baseline_004_conversation_attempt2.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7532,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 115.72,
+            "power_limit_min_w": 105.42,
+            "power_cur_w": 100.77,
+            "cpu_cur_pct": 50.0
+          }
+        }
+      },
+      "overflow_stats": {
+        "rounds": 6,
+        "successful_responses": 6,
+        "dec_min": 86.1,
+        "dec_p50": 91.05,
+        "dec_max": 121.5,
+        "pp_p50": 2043.1,
+        "all_responses_ok": true
+      },
+      "telemetry": {
+        "vram_peak": 7582,
+        "min_free": 375,
+        "power_limit_min_w": 105.42,
+        "power_limit_p50_w": 114.43,
+        "power_limit_max_w": 131.84,
+        "power_min_w": 19.26,
+        "power_p50_w": 88.94,
+        "power_p95_w": 99.72,
+        "power_max_w": 133.03,
+        "power_mean_w": 88.73,
+        "gpu_util_mean_pct": 97.7,
+        "gpu_util_p95_pct": 99.0,
+        "cpu_util_mean_pct": 24.9,
+        "cpu_util_p95_pct": 32.55,
+        "cpu_util_max_pct": 56.4,
+        "gpu_clock_max_mhz": 2760,
+        "mem_clock_max_mhz": 8600,
+        "samples": 14890,
+        "csv_path": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\telemetry_iq3_1m.csv",
+        "error_1450": false,
+        "engine_log": "C:\\Users\\admin\\.cache\\basalt\\bea5126929c6be64\\engine.log",
+        "server_exit_before_cleanup": null,
+        "capacity_lines": [
+          "01-02 05:44:06 basalt serve: elastic KV: 901112 -> 884728 cells backed, the expert cache 3184 -> 3184 slots, in 21.9 ms",
+          "01-02 05:51:18 basalt serve: elastic KV: 950264 cells backed (+96 MiB), the expert cache 3184 -> 3133 slots, in 36.2 ms",
+          "01-02 05:59:05 basalt serve: elastic KV: 966648 cells backed (+24 MiB), the expert cache 3133 -> 3111 slots, in 24.3 ms",
+          "01-02 06:06:53 basalt serve: elastic KV: 966648 -> 868344 cells backed, the expert cache 3111 -> 3111 slots, in 24.0 ms",
+          "01-02 06:13:57 basalt serve: elastic KV: 901112 cells backed (+48 MiB), the expert cache 3184 -> 3184 slots, in 21.6 ms",
+          "01-02 06:13:58 basalt serve: elastic KV: 901112 -> 884728 cells backed, the expert cache 3184 -> 3184 slots, in 19.2 ms",
+          "01-02 06:21:09 basalt serve: elastic KV: 950264 cells backed (+96 MiB), the expert cache 3184 -> 3133 slots, in 65.1 ms",
+          "01-02 06:28:58 basalt serve: elastic KV: 966648 cells backed (+24 MiB), the expert cache 3133 -> 3111 slots, in 21.4 ms"
+        ],
+        "shrink_lines": [
+          "01-02 05:21:28 basalt serve: elastic KV shrink pass 0: add=1368 MiB room=-10 MiB freed=1378 MiB (total=1378 MiB) slots=4371 -> 3135",
+          "01-02 05:29:11 basalt serve: elastic KV shrink pass 0: add=24 MiB room=-2 MiB freed=26 MiB (total=26 MiB) slots=3135 -> 3111",
+          "01-02 05:51:18 basalt serve: elastic KV shrink pass 0: add=96 MiB room=40 MiB freed=56 MiB (total=56 MiB) slots=3184 -> 3133",
+          "01-02 05:59:05 basalt serve: elastic KV shrink pass 0: add=24 MiB room=0 MiB freed=24 MiB (total=24 MiB) slots=3133 -> 3111",
+          "01-02 06:21:09 basalt serve: elastic KV shrink pass 0: add=96 MiB room=40 MiB freed=56 MiB (total=56 MiB) slots=3184 -> 3133",
+          "01-02 06:28:58 basalt serve: elastic KV shrink pass 0: add=24 MiB room=0 MiB freed=24 MiB (total=24 MiB) slots=3133 -> 3111"
+        ],
+        "cache_hit_lines": [
+          "01-02 06:28:56 basalt serve: decode expert cache hit rate: 71.6% (33239 hits / 46400 lookups)",
+          "01-02 06:28:58 basalt serve: decode expert cache hit rate: 71.7% (36247 hits / 50560 lookups)",
+          "01-02 06:36:45 basalt serve: decode expert cache hit rate: 72.3% (29170 hits / 40320 lookups)",
+          "01-02 06:36:47 basalt serve: decode expert cache hit rate: 81.4% (50005 hits / 61440 lookups)"
+        ],
+        "initial_cache_lines": [],
+        "drafter_lines": []
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "campaign_launcher.log",
+      "size_bytes": 24898,
+      "sha256": "09db9e46501415057e4b7367fbbff3861d4565ebd0386a3f1f174e2d0bc9e43d"
+    },
+    {
+      "path": "cfg_iq2s_128k.json",
+      "size_bytes": 769,
+      "sha256": "59c18b51c0e04f424774f14c850171c3fdb1327887701d62e485db510204edba"
+    },
+    {
+      "path": "cfg_iq2s_128k.totals.json",
+      "size_bytes": 329,
+      "sha256": "ab06aebf06cdbad31ca0792845a05237626cb4c7c77f46330b7f183413a4a99e"
+    },
+    {
+      "path": "cfg_iq2s_16k.json",
+      "size_bytes": 768,
+      "sha256": "74bb36c14b1a9f46fb5dcf1856a09a6d2b17f986c318e22aaa55fb9a82b24cfa"
+    },
+    {
+      "path": "cfg_iq2s_16k.totals.json",
+      "size_bytes": 317,
+      "sha256": "d1d62762805e1d7d6f47e8adda4788e6771244e614b66ba13adeb4e5b956295d"
+    },
+    {
+      "path": "cfg_iq2s_32k.json",
+      "size_bytes": 768,
+      "sha256": "3f9a776b68fe037c5ddde1ed2a6c7debd2bfe317674174a0a7c49e3e42cdd18f"
+    },
+    {
+      "path": "cfg_iq2s_32k.totals.json",
+      "size_bytes": 328,
+      "sha256": "044d23d112d2e15b8079cfe5af03f09c8c9b1f31a653be5d24a04506dd73ac32"
+    },
+    {
+      "path": "cfg_iq2s_64k.json",
+      "size_bytes": 768,
+      "sha256": "19a868ca90491927b64fb3ce4912a0465c5328cf2a8f1ab7bb1ca858e91c34b4"
+    },
+    {
+      "path": "cfg_iq2s_64k.totals.json",
+      "size_bytes": 318,
+      "sha256": "f534d1c23c36ba906f3669ae7c8cdc55f48bb97cee8613158ada0c6fabb116c3"
+    },
+    {
+      "path": "cfg_iq3_128k.json",
+      "size_bytes": 742,
+      "sha256": "3a672a3d19e56d230a690b915bc754afe59d7a49dbe659c3810037fc1967dbf6"
+    },
+    {
+      "path": "cfg_iq3_128k.totals.json",
+      "size_bytes": 320,
+      "sha256": "c8d932266feb4a91129339de65d2d9c1c1c9f077bac1a6a6828f3ca07530cff6"
+    },
+    {
+      "path": "cfg_iq3_16k.json",
+      "size_bytes": 741,
+      "sha256": "4f0cac4a5610e35c94c86120da174d2daaab9c1d7abec41d569c181449045acd"
+    },
+    {
+      "path": "cfg_iq3_16k.totals.json",
+      "size_bytes": 318,
+      "sha256": "53acad4686553f12338a3a0ce3c8a33f5453ee0f739f0fe1baadd1e7e899a7be"
+    },
+    {
+      "path": "cfg_iq3_1m.json",
+      "size_bytes": 740,
+      "sha256": "a87a2e86515be66e3efdf5fb8944579915e0b67a40ec72c07248e4bbb5259336"
+    },
+    {
+      "path": "cfg_iq3_1m.totals.json",
+      "size_bytes": 322,
+      "sha256": "d838e16f0ccd92b8de6fca9650308a23d0209b6b8e6e5db0f449eafe54762498"
+    },
+    {
+      "path": "cfg_iq3_256k.json",
+      "size_bytes": 742,
+      "sha256": "bddd6f6937f4f9735620c0c6e7a0cb4015ae43811170a11f0c20d69373e3e54f"
+    },
+    {
+      "path": "cfg_iq3_256k.totals.json",
+      "size_bytes": 329,
+      "sha256": "35c16aa38fdda5f01f4d1a8e3c27c4f3ae4a52a9292e4536cbb8a74b247f852c"
+    },
+    {
+      "path": "cfg_iq3_512k.json",
+      "size_bytes": 739,
+      "sha256": "5368e48c6321312b5e66de98048f35b8da7e2f398f8bc42e222dc13faea39834"
+    },
+    {
+      "path": "cfg_iq3_512k.totals.json",
+      "size_bytes": 332,
+      "sha256": "d68401cbe4307f30a4020765aed2af6971c558465db3c8c7470a29d0c1403044"
+    },
+    {
+      "path": "cfg_iq3_64k.json",
+      "size_bytes": 741,
+      "sha256": "f6bc388dfe6a145f95bb41b50c8174a39c24603415afad681b3ae742bda0cc5d"
+    },
+    {
+      "path": "cfg_iq3_64k.totals.json",
+      "size_bytes": 340,
+      "sha256": "9973436d4fbb3474ef3162a6fcf15a965e1886aec40352c14b5c5b9a762de9a6"
+    },
+    {
+      "path": "events.jsonl",
+      "size_bytes": 7145,
+      "sha256": "0571521727b65991325080dd415da342456453270ad781c7b5e5aba042df486e"
+    },
+    {
+      "path": "iq2s_128k.json",
+      "size_bytes": 9602,
+      "sha256": "59d6404d027bc00b0bb0693a148e38ea8c0ddad68be638bbbcde8771085fcfb4"
+    },
+    {
+      "path": "iq2s_128k_stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "iq2s_128k_stdout.log",
+      "size_bytes": 6033,
+      "sha256": "9a89cd28adc55aa100c5e8c2c0201e20eda0aef1963e39990b47246eda844733"
+    },
+    {
+      "path": "iq2s_16k.json",
+      "size_bytes": 11236,
+      "sha256": "3c4306ee486aee6dd06726d3d7d5960300ade4d63a44e7a7c09dfc4df262c0c0"
+    },
+    {
+      "path": "iq2s_16k_stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "iq2s_16k_stdout.log",
+      "size_bytes": 4401,
+      "sha256": "abc252095020130bbd3e60949cd5e401dc8ce09c646ec29f5d06425971addb9b"
+    },
+    {
+      "path": "iq2s_32k.json",
+      "size_bytes": 10484,
+      "sha256": "1850d37147298b2a5381565482382759986e5ec536b1741ed6b1b8602a0e8031"
+    },
+    {
+      "path": "iq2s_32k_stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "iq2s_32k_stdout.log",
+      "size_bytes": 4268,
+      "sha256": "abe54ad09565632e2a7a92192a456b288b50411f24ce957caae978383c0b295e"
+    },
+    {
+      "path": "iq2s_64k.json",
+      "size_bytes": 9562,
+      "sha256": "907394e67e52d261143f307c640d218b8b0607369c83e67c4452c0ff0fc6994f"
+    },
+    {
+      "path": "iq2s_64k_stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "iq2s_64k_stdout.log",
+      "size_bytes": 4573,
+      "sha256": "101f43fa7d8daf025191f7e203e4ff6c15587d7d71c50ad73f30b68c9ed1c2eb"
+    },
+    {
+      "path": "iq3_128k.json",
+      "size_bytes": 14001,
+      "sha256": "e199231f66f7223f74898d1a87e6dec4773cf4e5bfa98fdb1e80fc996c12a1fc"
+    },
+    {
+      "path": "iq3_128k_stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "iq3_128k_stdout.log",
+      "size_bytes": 8785,
+      "sha256": "00fb04c4cc55666d3e58093f00cd2e1cb73f653c7cbcc5c70822e3771b8087e2"
+    },
+    {
+      "path": "iq3_16k.json",
+      "size_bytes": 14152,
+      "sha256": "ecb8cba6b2133dac308f5aeb5138bbee7cafb8bdb7f8ce965acead00dad2fb95"
+    },
+    {
+      "path": "iq3_16k_stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "iq3_16k_stdout.log",
+      "size_bytes": 4860,
+      "sha256": "b495ac3bfd518538d3eb17df2753c70b7d96c2a43b65d77ea4a2ab301ac99f9b"
+    },
+    {
+      "path": "iq3_1m.json",
+      "size_bytes": 15308,
+      "sha256": "705e3bd2076f05348991298afdd837d9ca135f027d27fab626810a976ad74520"
+    },
+    {
+      "path": "iq3_1m_stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "iq3_1m_stdout.log",
+      "size_bytes": 42107,
+      "sha256": "ab4c0588ffe9f19a635c487e1e596459b91c43a8f092fc92cea52396ace2cc93"
+    },
+    {
+      "path": "iq3_256k.json",
+      "size_bytes": 14526,
+      "sha256": "0d897b4472e8017e8a17de4343132e03e26ec56a3d3d883dc994bc8bd880f8a6"
+    },
+    {
+      "path": "iq3_256k_stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "iq3_256k_stdout.log",
+      "size_bytes": 13113,
+      "sha256": "0a94709cae073d2c9c1a81cfd3a69bce83b984122a0c790b21a421bfc8410f51"
+    },
+    {
+      "path": "iq3_512k.json",
+      "size_bytes": 14541,
+      "sha256": "b6cceddaddd1582caadc5844350b382d270097a4681e408ff8687d218b6e9ee6"
+    },
+    {
+      "path": "iq3_512k_stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "iq3_512k_stdout.log",
+      "size_bytes": 22695,
+      "sha256": "d49b6f6686bf136fb2149bda67ca027d787cc7ee595d0e4a5fa43f9be75c6da1"
+    },
+    {
+      "path": "iq3_64k.json",
+      "size_bytes": 12148,
+      "sha256": "078fdc88fa6ee00992cb93699c5c1de86a2eaf4b686cf31a616cb6fa8bb5daf8"
+    },
+    {
+      "path": "iq3_64k_stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "iq3_64k_stdout.log",
+      "size_bytes": 7103,
+      "sha256": "fcb4b0496233e2462aa7fec86be8c4f11ff0689e217eacaa978add99471645bc"
+    },
+    {
+      "path": "preflight.json",
+      "size_bytes": 1756,
+      "sha256": "ac56c0f6f997f7fea0ca9f0103abd03a388c668077c7b55f5688ba137ae10295"
+    },
+    {
+      "path": "status.json",
+      "size_bytes": 2940,
+      "sha256": "056bfff9699ab9d7649d963a08004a4233f055e01c18535278c45627ffead4c5"
+    },
+    {
+      "path": "telemetry_iq2s_128k.csv",
+      "size_bytes": 62776,
+      "sha256": "8e458eb1072cd6d5618435370eb33a9f40a42e7df6c8de7aa696415519eaf0a1"
+    },
+    {
+      "path": "telemetry_iq2s_16k.csv",
+      "size_bytes": 14003,
+      "sha256": "c6da6aeb39116bce1cb129900ee96364dbaeda60a4fdb433227403dc764ddae2"
+    },
+    {
+      "path": "telemetry_iq2s_32k.csv",
+      "size_bytes": 21648,
+      "sha256": "1d29ff816e4c1a20d4ee3d0a8baed93606d54930ea390281fb97656f87512df1"
+    },
+    {
+      "path": "telemetry_iq2s_64k.csv",
+      "size_bytes": 33342,
+      "sha256": "fc63a3d7ec3bf72f2b80c482e0ec56061660e2283c771aeb85f7d11d81903c79"
+    },
+    {
+      "path": "telemetry_iq3_128k.csv",
+      "size_bytes": 89437,
+      "sha256": "e909e6ec506eb99477f78d17f22ce7336dcf4a1c2dda8e63328f73ec0e2c34d6"
+    },
+    {
+      "path": "telemetry_iq3_16k.csv",
+      "size_bytes": 17437,
+      "sha256": "3d40f8cb9b1a8959cb2eaf5ac89a43b7baa637da0c1649ab6fefb62bb1af5d24"
+    },
+    {
+      "path": "telemetry_iq3_1m.csv",
+      "size_bytes": 849633,
+      "sha256": "b3500a009a70f8cf3eaae1fde2d4a7d49dc70fd4299ae547a6fd655d18996eec"
+    },
+    {
+      "path": "telemetry_iq3_256k.csv",
+      "size_bytes": 179873,
+      "sha256": "66388ae21effbb85e3305546631ce67a8002542dc5bc44c8e4bbec15b243ba85"
+    },
+    {
+      "path": "telemetry_iq3_512k.csv",
+      "size_bytes": 382896,
+      "sha256": "ca5ccb8b2019d9a08e0c700c3a680510520dd6559cb1901fa9b35dc4c8c34bf5"
+    },
+    {
+      "path": "telemetry_iq3_64k.csv",
+      "size_bytes": 47193,
+      "sha256": "4f5c13e6524e6c4a284159ea557db56bb0c06888452286d73597808bb150a5fa"
+    },
+    {
+      "path": "requests/iq2s_128k/iq2s_128k_baseline_001_code_attempt1.json",
+      "size_bytes": 3510,
+      "sha256": "a832335b49080da87d4b6657fc634244023c24971604df0cacbf70e14dd6392c"
+    },
+    {
+      "path": "requests/iq2s_128k/iq2s_128k_overflow_002_code_attempt1.json",
+      "size_bytes": 2668,
+      "sha256": "0307506ca65b1b99d4e02e826abc150c6770726062529f59fa2458568a9fae4e"
+    },
+    {
+      "path": "requests/iq2s_128k/iq2s_128k_overflow_003_code_attempt1.json",
+      "size_bytes": 2645,
+      "sha256": "5d93ed4eeef306e0dd2d74af6aafbfd98051cefc1b9ad88fca5294334c1ad8bc"
+    },
+    {
+      "path": "requests/iq2s_128k/iq2s_128k_overflow_004_code_attempt1.json",
+      "size_bytes": 2630,
+      "sha256": "d3aa5aa05c507cc172ae17a162fdd2b2eee24ab909bf6c2c2bced76bce72f88a"
+    },
+    {
+      "path": "requests/iq2s_128k/iq2s_128k_overflow_005_code_attempt1.json",
+      "size_bytes": 2691,
+      "sha256": "6d2946443c92f341b2728ccc033bb007f61ca8c8c77e7062e1066af2cfab0c34"
+    },
+    {
+      "path": "requests/iq2s_128k/iq2s_128k_overflow_006_code_attempt1.json",
+      "size_bytes": 2690,
+      "sha256": "79989cd3414cd65f96aa0433d7ef4fafa4ddd86e6bd473c229b7d1bf78aed966"
+    },
+    {
+      "path": "requests/iq2s_128k/iq2s_128k_overflow_007_code_attempt1.json",
+      "size_bytes": 2544,
+      "sha256": "d81f8be965ac2dd3adf7b44279536e60298cab85983a45828581b729c37cc9c3"
+    },
+    {
+      "path": "requests/iq2s_16k/iq2s_16k_baseline_001_code_attempt1.json",
+      "size_bytes": 3507,
+      "sha256": "bd38b92caa79f66de5d9c865a99e69ba2e3baac314f5ea98c1bc7f29e3472396"
+    },
+    {
+      "path": "requests/iq2s_16k/iq2s_16k_overflow_002_code_attempt1.json",
+      "size_bytes": 2543,
+      "sha256": "dab11bd5b051774d39792c66b3086a69dace15f2a02b7ed3945bf95cca88b03c"
+    },
+    {
+      "path": "requests/iq2s_16k/iq2s_16k_overflow_003_code_attempt1.json",
+      "size_bytes": 2594,
+      "sha256": "ffc39c3db1ee62a2fe2d543e483226d70ac1c673cea93fcae3863f1e103ecad3"
+    },
+    {
+      "path": "requests/iq2s_16k/iq2s_16k_overflow_004_code_attempt1.json",
+      "size_bytes": 2535,
+      "sha256": "18ad2c68351d848e12785573ece27cc47823aa7f13413730ab30bb9ebd9cd38e"
+    },
+    {
+      "path": "requests/iq2s_16k/iq2s_16k_overflow_005_code_attempt1.json",
+      "size_bytes": 2666,
+      "sha256": "fcc705a30129cb4918c4d084b1bc633d94289470a3fc082b4ff0fdb68348cff9"
+    },
+    {
+      "path": "requests/iq2s_16k/iq2s_16k_overflow_006_code_attempt1.json",
+      "size_bytes": 2721,
+      "sha256": "d1425cec3f4a8b5c717967b4c8ad91aada21d2d76249dcacf78133aa6a6cc0f6"
+    },
+    {
+      "path": "requests/iq2s_16k/iq2s_16k_overflow_007_code_attempt1.json",
+      "size_bytes": 2629,
+      "sha256": "7e9c6e6ba28b1e53877a77ef244aa6860b59c397431e35cafdedf489c926e7e4"
+    },
+    {
+      "path": "requests/iq2s_16k/iq2s_16k_overflow_008_code_attempt1.json",
+      "size_bytes": 2544,
+      "sha256": "4dba3d493632658ae19be5a57a92de2a6711febc0d632e3de45a31989bcf3918"
+    },
+    {
+      "path": "requests/iq2s_32k/iq2s_32k_baseline_001_code_attempt1.json",
+      "size_bytes": 3425,
+      "sha256": "bf60caccc71a293a763ee594adfa6ad3f7bfc263c2af68b91690c745af82d765"
+    },
+    {
+      "path": "requests/iq2s_32k/iq2s_32k_overflow_002_code_attempt1.json",
+      "size_bytes": 2616,
+      "sha256": "73c5d80aa066a438db61b841df19a5fdc04c721730213400886719c00d1df138"
+    },
+    {
+      "path": "requests/iq2s_32k/iq2s_32k_overflow_003_code_attempt1.json",
+      "size_bytes": 2634,
+      "sha256": "64229f1ce4181755788ff010fe9a2443f895e4e4cb0cc091aa548b71fc2e2780"
+    },
+    {
+      "path": "requests/iq2s_32k/iq2s_32k_overflow_004_code_attempt1.json",
+      "size_bytes": 2657,
+      "sha256": "23ab34127c55778840734dd53485f3903f42c9d5a9c5d24764c51137a7b951ab"
+    },
+    {
+      "path": "requests/iq2s_32k/iq2s_32k_overflow_005_code_attempt1.json",
+      "size_bytes": 2611,
+      "sha256": "1dcf5442e1f533979e85b83f66be4c3e3caccc4c952e93b32a58ea7974c722d9"
+    },
+    {
+      "path": "requests/iq2s_32k/iq2s_32k_overflow_006_code_attempt1.json",
+      "size_bytes": 2539,
+      "sha256": "98cc3ffd71a71a5cf35bf0bb21946f9020b66c16adb0587d1ce9fcf0260d63ab"
+    },
+    {
+      "path": "requests/iq2s_32k/iq2s_32k_overflow_007_code_attempt1.json",
+      "size_bytes": 2608,
+      "sha256": "0da51e6eedb239195e3adaf884648cd2399f48b43362e82c510c4d393014d6eb"
+    },
+    {
+      "path": "requests/iq2s_32k/iq2s_32k_overflow_008_code_attempt1.json",
+      "size_bytes": 2539,
+      "sha256": "a4cf1049c89c21d105031d11532ce780072e9344b39ef9eb636d48a6e97bb381"
+    },
+    {
+      "path": "requests/iq2s_64k/iq2s_64k_baseline_001_code_attempt1.json",
+      "size_bytes": 3692,
+      "sha256": "a3d42d5591ff62f35a8eb9442dece2b837cee5e75c35d08cb715f6b081dbd457"
+    },
+    {
+      "path": "requests/iq2s_64k/iq2s_64k_overflow_002_code_attempt1.json",
+      "size_bytes": 2632,
+      "sha256": "122f8636fcec126c649809edc507e0d5b9ea550dbae783573932bc102f0ea3e5"
+    },
+    {
+      "path": "requests/iq2s_64k/iq2s_64k_overflow_003_code_attempt1.json",
+      "size_bytes": 2534,
+      "sha256": "4b4a6b4612a1f9ace1f0ff49bfdc7ed7d6d2696ca45b2ee5f7d66e287b28c881"
+    },
+    {
+      "path": "requests/iq2s_64k/iq2s_64k_overflow_004_code_attempt1.json",
+      "size_bytes": 2648,
+      "sha256": "3d9e5126da1bf97481dc8f9b315f649fb9a933b4f42ed6e65f27e5ad5646a5e2"
+    },
+    {
+      "path": "requests/iq2s_64k/iq2s_64k_overflow_005_code_attempt1.json",
+      "size_bytes": 2643,
+      "sha256": "d8358103c912139a73e55e50d94991cc417fd272bfd8607b71afa9bb05521e5d"
+    },
+    {
+      "path": "requests/iq2s_64k/iq2s_64k_overflow_006_code_attempt1.json",
+      "size_bytes": 2653,
+      "sha256": "72cc835e658b71ffd37d3ee4bb2c1d552459be305ca163171483f456ee46a004"
+    },
+    {
+      "path": "requests/iq2s_64k/iq2s_64k_overflow_007_code_attempt1.json",
+      "size_bytes": 2664,
+      "sha256": "d8cda971e7d8fa69a068e07773ace4a4a533ef455469e57261e9a27e8859eaee"
+    },
+    {
+      "path": "requests/iq3_128k/iq3_128k_baseline_001_code_attempt1.json",
+      "size_bytes": 3527,
+      "sha256": "ee39ffc01dab51ba44e656b032454838f4865150461b2522a22d77bd3e5301cd"
+    },
+    {
+      "path": "requests/iq3_128k/iq3_128k_baseline_002_text_attempt1.json",
+      "size_bytes": 2373,
+      "sha256": "f25f4ccf7a76b19d463595f1a084dda8d714dd33cc222600c8c55d672a618db1"
+    },
+    {
+      "path": "requests/iq3_128k/iq3_128k_baseline_003_agent_attempt1.json",
+      "size_bytes": 3376,
+      "sha256": "a9e2b74a5cbd591a894944ad1199bdc818cf2d478a30898ab424f736fbb36186"
+    },
+    {
+      "path": "requests/iq3_128k/iq3_128k_baseline_004_conversation_attempt1.json",
+      "size_bytes": 994,
+      "sha256": "e54357e778f37bd20c600ddc92ce7fba923075ec8b1a7f08e7a76cb52e660421"
+    },
+    {
+      "path": "requests/iq3_128k/iq3_128k_baseline_004_conversation_attempt2.json",
+      "size_bytes": 2662,
+      "sha256": "2b7a53d040e7463b9e0d43afe5fdebfcd32503aa0d9289f022d960c7f19feebd"
+    },
+    {
+      "path": "requests/iq3_128k/iq3_128k_overflow_005_code_attempt1.json",
+      "size_bytes": 2669,
+      "sha256": "3a961e012b3d4d0f90485903965238211d68cd4b71e5d9d0679ddf468391c913"
+    },
+    {
+      "path": "requests/iq3_128k/iq3_128k_overflow_006_text_attempt1.json",
+      "size_bytes": 2562,
+      "sha256": "29a6da16214c5d314bfe259e007b9f7f73dbef10fe0b525e3897b402967eab41"
+    },
+    {
+      "path": "requests/iq3_128k/iq3_128k_overflow_007_agent_attempt1.json",
+      "size_bytes": 3056,
+      "sha256": "6a2bdb174ebca7b5273a13be86d0e10dbda244262c5a1b236c2b080f4bb915f2"
+    },
+    {
+      "path": "requests/iq3_128k/iq3_128k_overflow_008_conversation_attempt1.json",
+      "size_bytes": 994,
+      "sha256": "c114595d271ae45a1460e5f5796d96522048cb742460088993010cd357a86e2b"
+    },
+    {
+      "path": "requests/iq3_128k/iq3_128k_overflow_008_conversation_attempt2.json",
+      "size_bytes": 2720,
+      "sha256": "84e366492882a0218fab4e82294ed12c8ed407c5709e68a04898cacdd1d6d931"
+    },
+    {
+      "path": "requests/iq3_128k/iq3_128k_overflow_009_code_attempt1.json",
+      "size_bytes": 2673,
+      "sha256": "b3f1bfc0ef4b983b7ec0201116840a7315e0dfd61c4c9bd4cfbcb581dd2c74de"
+    },
+    {
+      "path": "requests/iq3_128k/iq3_128k_overflow_010_text_attempt1.json",
+      "size_bytes": 2518,
+      "sha256": "5b21d1d48c97035f6e21cbe991b453458e612ba5d115b03125b10ebf56df2e6b"
+    },
+    {
+      "path": "requests/iq3_16k/iq3_16k_baseline_001_code_attempt1.json",
+      "size_bytes": 3500,
+      "sha256": "351f0ceb807e540c39f1808a5d7d83f73e3fd1fc6949274edd550cdc917a4015"
+    },
+    {
+      "path": "requests/iq3_16k/iq3_16k_baseline_002_text_attempt1.json",
+      "size_bytes": 2542,
+      "sha256": "212d71a7a147c2b39afba33392a4b7b7c4e661ea4df99b14a41fed33ec8deed9"
+    },
+    {
+      "path": "requests/iq3_16k/iq3_16k_baseline_003_agent_attempt1.json",
+      "size_bytes": 2871,
+      "sha256": "d0bef85494f283363aa2ac131156608b58f0ec70fbe93cad3fea8b1e3d1e7381"
+    },
+    {
+      "path": "requests/iq3_16k/iq3_16k_baseline_004_conversation_attempt1.json",
+      "size_bytes": 2511,
+      "sha256": "834eb3d59fad86d1c250e154eac1dab8e03bf5c3ab03992bd86c45d7e14e0acc"
+    },
+    {
+      "path": "requests/iq3_16k/iq3_16k_overflow_005_code_attempt1.json",
+      "size_bytes": 2704,
+      "sha256": "22461c04be56405293bcaf6b77ea51d50fc4ee078bbe3a14c5028af8fe9dea64"
+    },
+    {
+      "path": "requests/iq3_16k/iq3_16k_overflow_006_text_attempt1.json",
+      "size_bytes": 2751,
+      "sha256": "657929b8ecaf5057c43c0f44b098ed8e4cd06af9e79fc87910732ad4eb5957b8"
+    },
+    {
+      "path": "requests/iq3_16k/iq3_16k_overflow_007_agent_attempt1.json",
+      "size_bytes": 2947,
+      "sha256": "2f06476431426249ebf316a281b7d42c7c456a5e40de5c476ab672a82586a9ab"
+    },
+    {
+      "path": "requests/iq3_16k/iq3_16k_overflow_008_conversation_attempt1.json",
+      "size_bytes": 2557,
+      "sha256": "84f83bdbdaa26f106ad93d2eafef0b0da0f65c06f5afd58bca6bf3648a13ec7b"
+    },
+    {
+      "path": "requests/iq3_16k/iq3_16k_overflow_009_code_attempt1.json",
+      "size_bytes": 2562,
+      "sha256": "fbe8a75abd0683edde6ca1862130c40eff59ee3be3d0d1d9afc063480f284a3f"
+    },
+    {
+      "path": "requests/iq3_16k/iq3_16k_overflow_010_text_attempt1.json",
+      "size_bytes": 2605,
+      "sha256": "b447a570f230b3172024d95443301e463a6e73efcfba37bfe4ffadb32ca49543"
+    },
+    {
+      "path": "requests/iq3_1m/iq3_1m_baseline_001_code_attempt1.json",
+      "size_bytes": 3573,
+      "sha256": "7de316bad37cd328481c49f7a934065abbf7d032cf61bd97bd7d1654683f4eef"
+    },
+    {
+      "path": "requests/iq3_1m/iq3_1m_baseline_002_text_attempt1.json",
+      "size_bytes": 2527,
+      "sha256": "21382f45467df733728fd79443e64995800168bf5f139c9fdf20c6e1a580f91a"
+    },
+    {
+      "path": "requests/iq3_1m/iq3_1m_baseline_003_agent_attempt1.json",
+      "size_bytes": 3286,
+      "sha256": "078dcbda56853a6c56c821454d6ddbf9b94fd2ba278e4d68adca4f9197d9cddd"
+    },
+    {
+      "path": "requests/iq3_1m/iq3_1m_baseline_004_conversation_attempt1.json",
+      "size_bytes": 995,
+      "sha256": "97fd97a428e3632f7a4136ec16e4e904abaf8fa4a4d05580d8cb3dc6583d2711"
+    },
+    {
+      "path": "requests/iq3_1m/iq3_1m_baseline_004_conversation_attempt2.json",
+      "size_bytes": 2728,
+      "sha256": "09dafe37a374293a69ed635b74c6218a231db56fb092e9d9cb3391ca359806ec"
+    },
+    {
+      "path": "requests/iq3_1m/iq3_1m_overflow_005_code_attempt1.json",
+      "size_bytes": 2496,
+      "sha256": "1fba1f8bf7e1bebe3f6e67643b285742533d5dc111eff1f5775a0203ee6233b4"
+    },
+    {
+      "path": "requests/iq3_1m/iq3_1m_overflow_006_text_attempt1.json",
+      "size_bytes": 2597,
+      "sha256": "9ed675d3bd663b7d048009db1748b030730350e3f0803feb53fff3a4a3a0db61"
+    },
+    {
+      "path": "requests/iq3_1m/iq3_1m_overflow_007_agent_attempt1.json",
+      "size_bytes": 2974,
+      "sha256": "f15362280c1f6ea1a8e92d1c2afe4e40d2da882d2f44f226423ca57e46270873"
+    },
+    {
+      "path": "requests/iq3_1m/iq3_1m_overflow_008_conversation_attempt1.json",
+      "size_bytes": 995,
+      "sha256": "718384dc80955349d59b33c507bc29c10ca7f53e5510433f8610ac2feb392db7"
+    },
+    {
+      "path": "requests/iq3_1m/iq3_1m_overflow_008_conversation_attempt2.json",
+      "size_bytes": 2732,
+      "sha256": "2d64012d62972bdbfbcb7468a6b405d24c6bb75d17389b50d0ae69dad2e477a7"
+    },
+    {
+      "path": "requests/iq3_1m/iq3_1m_overflow_009_code_attempt1.json",
+      "size_bytes": 2710,
+      "sha256": "56a09a054b66f1c504aaa1a73fb4d19c76d0836dc206e385b772f25583b9004f"
+    },
+    {
+      "path": "requests/iq3_1m/iq3_1m_overflow_010_text_attempt1.json",
+      "size_bytes": 2648,
+      "sha256": "ca93d0700b50f00628e6ec8c4a2e9c2727ca2635d39c2675a466585e411a3593"
+    },
+    {
+      "path": "requests/iq3_256k/iq3_256k_baseline_001_code_attempt1.json",
+      "size_bytes": 3746,
+      "sha256": "c248796faae610dbc8e4f95d35c65082d156d669d2b11fe54bc5cca6e7f2af2c"
+    },
+    {
+      "path": "requests/iq3_256k/iq3_256k_baseline_002_text_attempt1.json",
+      "size_bytes": 2408,
+      "sha256": "8f86469aa10f406b41c80b952b33dd0c8ef0a819f5550ede574c117b3c3e310e"
+    },
+    {
+      "path": "requests/iq3_256k/iq3_256k_baseline_003_agent_attempt1.json",
+      "size_bytes": 2947,
+      "sha256": "836378429e7bd5fb2f29b1431c1b22b2bffe63d767386f8bf03b20682aa3519e"
+    },
+    {
+      "path": "requests/iq3_256k/iq3_256k_baseline_004_conversation_attempt1.json",
+      "size_bytes": 994,
+      "sha256": "c8fa1774b175fcfd2680450949342d40d6a9fb1f4b45be6cddf1999a7e3a70d5"
+    },
+    {
+      "path": "requests/iq3_256k/iq3_256k_baseline_004_conversation_attempt2.json",
+      "size_bytes": 2698,
+      "sha256": "76f3783b9a975c420bb168942fc1ab54362e7ebe31df0c5ac4d6cfa2e3ce5284"
+    },
+    {
+      "path": "requests/iq3_256k/iq3_256k_overflow_005_code_attempt1.json",
+      "size_bytes": 2512,
+      "sha256": "586a38afbd6886f6da7baef3857b4ae7d56042ee935dd6149c481a3917c5c04c"
+    },
+    {
+      "path": "requests/iq3_256k/iq3_256k_overflow_006_text_attempt1.json",
+      "size_bytes": 2736,
+      "sha256": "4438ff6dad882ebecee8b3dd7258313bd3df23182a987947f3fca8459984a4a6"
+    },
+    {
+      "path": "requests/iq3_256k/iq3_256k_overflow_007_agent_attempt1.json",
+      "size_bytes": 3072,
+      "sha256": "3777af04cb1e2a8724fedd046265d0558d195f887fb618a90ad872645b945355"
+    },
+    {
+      "path": "requests/iq3_256k/iq3_256k_overflow_008_conversation_attempt1.json",
+      "size_bytes": 994,
+      "sha256": "8493b2a2ae0a5c9fe5db38746e09ac3ca07731693972d760783922ee8a21f915"
+    },
+    {
+      "path": "requests/iq3_256k/iq3_256k_overflow_008_conversation_attempt2.json",
+      "size_bytes": 2744,
+      "sha256": "2622a0193d2fb9b849b5199a2956965291b81affa31811fc3333441b785f75d1"
+    },
+    {
+      "path": "requests/iq3_256k/iq3_256k_overflow_009_code_attempt1.json",
+      "size_bytes": 2549,
+      "sha256": "b58cabc2c3adfaaedb0bd340bb7bf381d7c63b8a78a2dfac674456b1a0414b98"
+    },
+    {
+      "path": "requests/iq3_256k/iq3_256k_overflow_010_text_attempt1.json",
+      "size_bytes": 2599,
+      "sha256": "3748fc50d46d1901bc0ec88a5081ad88d96b6f329a3c0457d427ccac451e9547"
+    },
+    {
+      "path": "requests/iq3_512k/iq3_512k_baseline_001_code_attempt1.json",
+      "size_bytes": 3203,
+      "sha256": "7fcf3b0b0593244575cd3c2803865ef89688dc845e473e776d5b7819f175f890"
+    },
+    {
+      "path": "requests/iq3_512k/iq3_512k_baseline_002_text_attempt1.json",
+      "size_bytes": 2657,
+      "sha256": "194792ae139a7b0029ec24668de7f03e420a27f99b0f03e6b5d9a9b1a0ca6666"
+    },
+    {
+      "path": "requests/iq3_512k/iq3_512k_baseline_003_agent_attempt1.json",
+      "size_bytes": 3089,
+      "sha256": "43767ee19fe7b737bc38d5551c2950d4af305f84c56ecf4b57ee45b31d42a744"
+    },
+    {
+      "path": "requests/iq3_512k/iq3_512k_baseline_004_conversation_attempt1.json",
+      "size_bytes": 995,
+      "sha256": "77620e79806597157eefe20388fc1497d894c7f7c8d9160b388f4981227022b8"
+    },
+    {
+      "path": "requests/iq3_512k/iq3_512k_baseline_004_conversation_attempt2.json",
+      "size_bytes": 2657,
+      "sha256": "19f1ab647e0b6ec960f4e184c9e9972ab23ec4042e95cbc9bd71fcc56a3cd561"
+    },
+    {
+      "path": "requests/iq3_512k/iq3_512k_overflow_005_code_attempt1.json",
+      "size_bytes": 2589,
+      "sha256": "1dcca938a8cf29c2e73860ad62ec0626759f9ba6f1f81cc1bd8f7d9fc91a3405"
+    },
+    {
+      "path": "requests/iq3_512k/iq3_512k_overflow_006_text_attempt1.json",
+      "size_bytes": 2723,
+      "sha256": "3ce6e2730047029ec201b549ba17c82d52d1e58ad55c07deca4250b48ba14e12"
+    },
+    {
+      "path": "requests/iq3_512k/iq3_512k_overflow_007_agent_attempt1.json",
+      "size_bytes": 3404,
+      "sha256": "a97da421d47e3cc341583bf387ac1ebd882bbb743695cc0253b3d62b03c42abe"
+    },
+    {
+      "path": "requests/iq3_512k/iq3_512k_overflow_008_conversation_attempt1.json",
+      "size_bytes": 995,
+      "sha256": "110d5dfbf6c48505e7fced27fd4e18b5a3b39aa0170df5a9428197a2f3563dca"
+    },
+    {
+      "path": "requests/iq3_512k/iq3_512k_overflow_008_conversation_attempt2.json",
+      "size_bytes": 2688,
+      "sha256": "a3101c0a74923f0bfb12ea7396cab62608adae3f3b548146e0797c0277b69284"
+    },
+    {
+      "path": "requests/iq3_512k/iq3_512k_overflow_009_code_attempt1.json",
+      "size_bytes": 2548,
+      "sha256": "5ffbdcd9aeca3ea5e0d498b299b90697ef3e7491b59505da5392c5372cec1f67"
+    },
+    {
+      "path": "requests/iq3_512k/iq3_512k_overflow_010_text_attempt1.json",
+      "size_bytes": 2672,
+      "sha256": "508faf12bf83a065c45d41b52d6d6636a31c26d104bfb7f708a795493a73227a"
+    },
+    {
+      "path": "requests/iq3_64k/iq3_64k_baseline_001_code_attempt1.json",
+      "size_bytes": 3463,
+      "sha256": "c4b3a1fbfb8fc4c04b703096a751055ca96a900111679f64b7530c4b780eeca7"
+    },
+    {
+      "path": "requests/iq3_64k/iq3_64k_baseline_002_text_attempt1.json",
+      "size_bytes": 2613,
+      "sha256": "0d577714275c539f72a4eda6719b3258da379f0160228639e62ecd1e204fef91"
+    },
+    {
+      "path": "requests/iq3_64k/iq3_64k_baseline_003_agent_attempt1.json",
+      "size_bytes": 3225,
+      "sha256": "58ce9e3f492ef7d6d0c0b5ceaaab168c8d0ad90e230d08ad0b5b638d221c038b"
+    },
+    {
+      "path": "requests/iq3_64k/iq3_64k_baseline_004_conversation_attempt1.json",
+      "size_bytes": 991,
+      "sha256": "d7b2a4afe50bd12f5f5098ed60c1b9d080aea1c991c6e033b457386a9d954d95"
+    },
+    {
+      "path": "requests/iq3_64k/iq3_64k_baseline_004_conversation_attempt2.json",
+      "size_bytes": 2700,
+      "sha256": "7d2e06ccdd0d258198da9715d67c68490d178e0fa7b1f575f36b40591e6ab4ad"
+    },
+    {
+      "path": "requests/iq3_64k/iq3_64k_overflow_005_code_attempt1.json",
+      "size_bytes": 2709,
+      "sha256": "da9d72b0f258367307785f906e15b3ff75a00ae2449c467a1d8aa99329440e96"
+    },
+    {
+      "path": "requests/iq3_64k/iq3_64k_overflow_006_text_attempt1.json",
+      "size_bytes": 2421,
+      "sha256": "f86c8d3fb7de9609bd0c0c59709715bc27d035077250a4e1497944bd0800ea27"
+    },
+    {
+      "path": "requests/iq3_64k/iq3_64k_overflow_007_agent_attempt1.json",
+      "size_bytes": 3392,
+      "sha256": "48502dca2234084b8d884f93be33c1d48c2372b0c4ded732718823b3bec24e46"
+    },
+    {
+      "path": "requests/iq3_64k/iq3_64k_overflow_008_conversation_attempt1.json",
+      "size_bytes": 991,
+      "sha256": "74468a3d8cdc54255c20aa7a2a79d0c7e5701c3cbe03f9e0c62f7ebd004ecd5b"
+    },
+    {
+      "path": "requests/iq3_64k/iq3_64k_overflow_008_conversation_attempt2.json",
+      "size_bytes": 2649,
+      "sha256": "7b4cc47f77dcf269212bdc6300bf1f936d6ce624b425132279368acf2798fa98"
+    },
+    {
+      "path": "requests/iq3_64k/iq3_64k_overflow_009_code_attempt1.json",
+      "size_bytes": 2696,
+      "sha256": "e6313033018229e6b1585a391480da6e43829d7e33628525b1055741bbc14925"
+    },
+    {
+      "path": "requests/iq3_64k/iq3_64k_overflow_010_text_attempt1.json",
+      "size_bytes": 2537,
+      "sha256": "10d4573e047d398fac3f0f13e8ca955929277d86fa80bfa735fad44d646724e6"
+    }
+  ],
+  "large_files_without_sha256": []
+}

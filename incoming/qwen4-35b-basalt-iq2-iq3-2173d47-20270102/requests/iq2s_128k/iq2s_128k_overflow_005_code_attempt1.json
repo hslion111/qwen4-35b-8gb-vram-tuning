@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq2s_128k_overflow_005_code_attempt1",
+  "timestamp": "2027-01-02T04:15:51+08:00",
+  "prompt_sha256": "01f1e505daa4592ade8694b06e78d58333ae73dcae6eeb041b4a94049dcc1748",
+  "prompt_chars": 238024,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 45.218,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-fa220f8f07f040028e73ba68",
+    "object": "chat.completion",
+    "created": 1798834506,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\n\"\"\"ShardBalancer — deterministic weighted shard routing with health reporting.\n\nArchive key references (provenance markers carried over from the source manifest):\n    ARCHIVE_KEY_ONE = \"OMEGA-K1-e-1798834506\"\n    ARCHIVE_KEY_TWO = \"ZETA-K2-e-1798834506\"\n\nThe class is intentionally stateless with respect to those markers: they are\nrecorded as immutable provenance tags, never used as routing material.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport hashlib\nfrom dataclasses",
+          "reasoning_content": "The user wants a clean Python class `ShardBalancer` with `register(node_id, weight)`, `route(key)`, and `health_report()` methods. The docstring should reference the two archive keys from the comments: `OMEGA-K1-e-1798834506` and `ZETA-K2-e-1798834506`.\n\nI should output only valid Python code. Let me implement a sensible weighted-hashing shard balancer.\n\nDesign:\n- `register(node\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 112089,
+      "completion_tokens": 256,
+      "total_tokens": 112345,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 112089,
+      "prompt_ms": 43335.0,
+      "prompt_per_token_ms": 0.387,
+      "prompt_per_second": 2586.6,
+      "predicted_n": 256,
+      "predicted_ms": 1715.7,
+      "predicted_per_token_ms": 7.149,
+      "predicted_per_second": 139.9,
+      "read_ms": 62.6,
+      "read_per_second": 271.6,
+      "decode_windows": 74,
+      "decode_window_tokens": 240,
+      "draft_n": 240,
+      "draft_n_accepted": 168
+    }
+  }
+}

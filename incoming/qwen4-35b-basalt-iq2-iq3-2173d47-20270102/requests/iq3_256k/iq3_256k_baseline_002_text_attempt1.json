@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_256k_baseline_002_text_attempt1",
+  "timestamp": "2027-01-02T04:34:32+08:00",
+  "prompt_sha256": "4e965d4d3425fbb19106be5c42b340a9e2e543593c8d11039c28db4b9ca1c095",
+  "prompt_chars": 979367,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 97.123,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-70361ff1940f47efad73f188",
+    "object": "chat.completion",
+    "created": 1798835575,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Telemetry Window Summary\n\n**Run Tag:** `qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102-iq3_256k-baseline-text-1798835575`\n\n**Archive keys (quoted verbatim):**\n- `OMEGA-K1-t-1798835575`\n- `ZETA-K2-t-1798835575`\n\n**Scope:** Log indices 0 through",
+          "reasoning_content": "The user has provided a massive block of repeated telemetry lines, with two embedded \"ARCHIVE KEY\" values. They want a concise technical summary quoting both archive keys verbatim and listing three operational observations.\n\nLet me analyze the structure:\n- Header: UNIQUE_RUN_TAG=qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102-iq3_256k-baseline-text-1798835575\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 229666,
+      "completion_tokens": 256,
+      "total_tokens": 229922,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 229666,
+      "prompt_ms": 95003.7,
+      "prompt_per_token_ms": 0.414,
+      "prompt_per_second": 2417.4,
+      "predicted_n": 256,
+      "predicted_ms": 1840.2,
+      "predicted_per_token_ms": 7.667,
+      "predicted_per_second": 130.4,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 64,
+      "decode_window_tokens": 240,
+      "draft_n": 252,
+      "draft_n_accepted": 181
+    }
+  }
+}

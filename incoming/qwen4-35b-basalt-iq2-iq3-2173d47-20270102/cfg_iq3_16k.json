@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "model": "D:\\Basalt_Eval\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS.basalt",
+      "alias": "qwen4-bench",
+      "gpu": 0,
+      "kv": "nvfp4",
+      "max-context": 16384,
+      "kv-resident": 16384,
+      "ple-io": "direct",
+      "prefill": 4096,
+      "spec": 8,
+      "suffix-draft": 2,
+      "pool-workers": 14,
+      "expert-cache": 5200,
+      "vram-segment-mib": 64,
+      "vram-reserve-mib": 384,
+      "ram-reserve-mib": 512,
+      "release-vram-commit": true,
+      "conversation-cache-mib": 0,
+      "max-running": 1,
+      "gdn-dtype": "fp8",
+      "adapt-swaps": 16,
+      "adapt-every": 4
+    }
+  ],
+  "server": {
+    "host": "127.0.0.1",
+    "port": 18944
+  }
+}

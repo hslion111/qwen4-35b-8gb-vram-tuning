@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_128k_baseline_001_code_attempt1",
+  "timestamp": "2027-01-02T04:24:09+08:00",
+  "prompt_sha256": "79b237100307ceb731380689be756e71849a8ca61f047ee607e1616393e7ca3a",
+  "prompt_chars": 238020,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 512,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 47.635,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-c5765d9d827148c6aa58528a",
+    "object": "chat.completion",
+    "created": 1798835001,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\n\"\"\"ShardBalancer — weighted shard routing with health tracking.\n\nArchive references:\n    ARCHIVE_KEY_ONE = OMEGA-K1-e-1798835001\n    ARCHIVE_KEY_TWO = ZETA-K2-e-1798835001\n\"\"\"\n\nimport hashlib\nfrom dataclasses import dataclass, field\nfrom typing import Dict, Iterator, List, Optional\n\n\n@dataclass\nclass NodeState:\n    \"\"\"Runtime state for a single registered node.\"\"\"\n    node_id: str\n    weight: int\n    active: bool = True\n    routed: int = 0\n    errors: int = 0\n    last_seen: float = 0.0\n\n\nclass ShardBalancer:\n    \"\"\"Weighted shard balancer over a fixed shard index space.\n\n    Design notes\n    ------------\n    * `route(key)` deterministically maps an arbitrary key onto a shard id in\n      the range `[0, num_shards)` using a stable hash, then applies a\n      weighted-probability admission check (mirroring the\n      `(load + shard_id) % cap` style gate used by the shard processors).\n    * Nodes are",
+          "reasoning_content": "The user wants a clean Python class `ShardBalancer` with `register(node_id, weight)`, `route(key)`, and `health_report()` methods. And reference the two archive keys from the comments in the class docstring.\n\nThe archive keys are:\n- ARCHIVE_KEY_ONE = OMEGA-K1-e-1798835001\n- ARCHIVE_KEY_TWO = ZETA-K2-e-1798835001\n\nAlso UNIQUE_RUN_TAG=qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102-iq3_128k-baseline-code-1798835001\n\nOutput only valid Python code. Let me write a clean implementation.\n\nI'll write a shard balancer with weighted routing (consistent hashing or weighted round-robin), health reporting, etc.\n\nLet me produce a well-designed class:\n\n```python\n\"\"\"ShardBalancer — weighted shard routing.\n\nArchive references:\n  ARCHIVE_KEY_ONE = OMEGA-K\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 112085,
+      "completion_tokens": 512,
+      "total_tokens": 112597,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 256,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 112085,
+      "prompt_ms": 43412.8,
+      "prompt_per_token_ms": 0.387,
+      "prompt_per_second": 2581.8,
+      "predicted_n": 512,
+      "predicted_ms": 4003.8,
+      "predicted_per_token_ms": 8.072,
+      "predicted_per_second": 123.9,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 144,
+      "decode_window_tokens": 496,
+      "draft_n": 494,
+      "draft_n_accepted": 353
+    }
+  }
+}

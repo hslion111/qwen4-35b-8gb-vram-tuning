@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_256k_overflow_009_code_attempt1",
+  "timestamp": "2027-01-02T04:45:27+08:00",
+  "prompt_sha256": "26e74c83cb6ade3026ada11a5b74984522d1bb63d0e533cc28c94ca46d262568",
+  "prompt_chars": 479175,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 96.638,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-fc59e908790d4d039524a95e",
+    "object": "chat.completion",
+    "created": 1798836231,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\n\"\"\"A minimal, dependency-free shard balancer.\n\nArchive references (from source comments):\n    ARCHIVE_KEY_ONE = OMEGA-K1-e-1798836231\n    ARCHIVE_KEY_TWO = ZETA-K2-e-1798836231\n\nThe shard functions in the source module follow a simple pattern:\n\n    def process_shard_<i>(buf, cap=64):\n        val = (buf.get('load', 0) + <i>) % cap\n        return {'ok': val < cap, 'id",
+          "reasoning_content": "The user wants a Python class `ShardBalancer` with `register(node_id, weight)`, `route(key)`, and `health_report()` methods. And reference the two archive keys from the comments in the class docstring. The comments contain:\n\n```\n# ARCHIVE_KEY_ONE = OMEGA-K1-e-1798836231\n# ARCHIVE_KEY_TWO = ZETA-K2-e-1798836231\n```\n\nSo I should include those in the docstring\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 227420,
+      "completion_tokens": 256,
+      "total_tokens": 227676,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 227420,
+      "prompt_ms": 94424.7,
+      "prompt_per_token_ms": 0.415,
+      "prompt_per_second": 2408.5,
+      "predicted_n": 256,
+      "predicted_ms": 1962.3,
+      "predicted_per_token_ms": 8.176,
+      "predicted_per_second": 122.3,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 68,
+      "decode_window_tokens": 240,
+      "draft_n": 253,
+      "draft_n_accepted": 177
+    }
+  }
+}

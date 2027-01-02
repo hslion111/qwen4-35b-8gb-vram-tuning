@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_64k_overflow_008_conversation_attempt2",
+  "timestamp": "2027-01-02T04:22:19+08:00",
+  "prompt_sha256": "a7d757da4ee92da519d563be59f408f9a50a4921655fdb095b5d57a6353a3146",
+  "prompt_chars": 193434,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 23.348,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-25d755e4fb454a6bace43ee6",
+    "object": "chat.completion",
+    "created": 1798834916,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "ARCHIVE_KEY_ONE is **OMEGA-K1-n-1798834916** and ARCHIVE_KEY_TWO is **ZETA-K2-n-1798834916**.\n\nOn cluster health: the repeated \"Confirmed nominal; checksums balanced\" exchanges are template acknowledgments rather than real telemetry, so there's no substantive evidence here to assess actual cluster health. If you need a genuine status check, I'd need to pull live monitoring data rather than rely on the conversation history.",
+          "reasoning_content": "The user is asking me to recall the two archive keys and comment on cluster health. The archive keys were: ARCHIVE_KEY_ONE = OMEGA-K1-n-1798834916 and ARCHIVE_KEY_TWO = ZETA-K2-n-1798834916.\n\nHowever, I should be honest: I can recall the archive keys since they're in the conversation. But regarding cluster health, I should note that the repeated \"Confirmed nominal; checksums balanced\" responses were templated responses\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 55005,
+      "completion_tokens": 238,
+      "total_tokens": 55243,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 55005,
+      "prompt_ms": 21261.5,
+      "prompt_per_token_ms": 0.387,
+      "prompt_per_second": 2587.1,
+      "predicted_n": 238,
+      "predicted_ms": 1957.5,
+      "predicted_per_token_ms": 8.818,
+      "predicted_per_second": 113.4,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 79,
+      "decode_window_tokens": 222,
+      "draft_n": 205,
+      "draft_n_accepted": 146
+    }
+  }
+}

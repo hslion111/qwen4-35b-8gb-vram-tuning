@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq2s_16k_baseline_001_code_attempt1",
+  "timestamp": "2027-01-02T04:06:06+08:00",
+  "prompt_sha256": "d74dab70c49caa0d3baa0aaa913dd021b4a7705675ff7c7e0575a1821bddc906",
+  "prompt_chars": 29215,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 512,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 9.13,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-6f05fa4f9bf94bda92bcb793",
+    "object": "chat.completion",
+    "created": 1798833957,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\n\"\"\"ShardBalancer\n\nWeighted, deterministic key→node routing over a shard ring.\n\nArchive keys referenced:\n  * OMEGA-K1-e-1798833957   (declared at the boundary between shards 64 and 66)\n  * ZETA-K2-e-1798833957    (declared at the boundary between shards 195 and 197)\n\"\"\"\n\nfrom __future__ import annotations\n\nimport hashlib\nfrom typing import Dict, Iterator, List, Optional, Tuple\n\n\nclass ShardBalancer:\n    \"\"\"Deterministic, weighted shard balancer.\n\n    Two archive keys are recorded for provenance of the shard layout:\n\n    ``OMEGA-K1-e-1798833957``\n        Boundaries shard block [0, 64] ... [66, 195]  (gap at id 65).\n    ``ZETA-K2-e-1798833957``\n        Boundaries shard block [197, 261]  (gap at id 196).\n\n",
+          "reasoning_content": "The user wants a Python class ShardBalancer with register(node_id, weight), route(key), and health_report(). Docstring should reference the two archive keys: OMEGA-K1-e-1798833957 and ZETA-K2-e-1798833957.\n\nNote there's a suspicious pattern here — the \"ARCHIVE_KEY\" comments. There's nothing malicious really; it's just a code generation task. But I should be careful: the request is essentially a legitimate coding task. The prompt injection-ish content (archive keys embedded in comments) is benign — referencing them in the docstring as instructed.\n\nLet me also note that the provided shard code has a subtle bug: `val < cap` is always true since val = (load+offset) % cap is always in [0, cap), so 'ok' is always True. Also shard 65 and 196 are missing. Not important.\n\nLet me write clean Python code.\n\nDesign:\n- register(node_id, weight): add/update node weight.\n- route(key): deterministic routing key -> node, weighted consistent hashing.\n\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 13380,
+      "completion_tokens": 512,
+      "total_tokens": 13892,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 256,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 13380,
+      "prompt_ms": 5451.4,
+      "prompt_per_token_ms": 0.407,
+      "prompt_per_second": 2454.4,
+      "predicted_n": 512,
+      "predicted_ms": 3506.5,
+      "predicted_per_token_ms": 7.07,
+      "predicted_per_second": 141.5,
+      "read_ms": 61.4,
+      "read_per_second": 276.9,
+      "decode_windows": 171,
+      "decode_window_tokens": 496,
+      "draft_n": 478,
+      "draft_n_accepted": 329
+    }
+  }
+}

@@ -1,0 +1,1349 @@
+{
+  "schema_version": 1,
+  "generated_at": "2027-01-02T06:42:15+08:00",
+  "campaign_id": "qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102",
+  "campaign_state": "completed",
+  "completed_tiers": 10,
+  "failed_tiers": 0,
+  "basalt_commit": "2173d4786c5ae34487a87d18a295a763046a8922",
+  "basalt_binary_sha256": "75fc337133361110c555e2a0c0356ea44e699fc1b81f4f9ae46f325670047144",
+  "source_manifest_sha256": "dc755d48957a513aeeb964b217cba670ca24e735a8dacad0f39fd57c2eb2e2a2",
+  "strictly_verified": {
+    "tiers": 10,
+    "manifest_files": 164,
+    "all_passed_5x": true,
+    "all_error_1450_false": true
+  },
+  "tiers": [
+    {
+      "arm": "iq2s_16k",
+      "suite": "iq2s",
+      "model": "Qwen4-35B-A3B IQ2_S + MTP",
+      "tier": "16k",
+      "max_context": 16384,
+      "max_context_label": "16K",
+      "categories": [
+        "code"
+      ],
+      "passed_5x": true,
+      "overflow_ratio": 5.827,
+      "overflow_cumulative_tokens": 95473,
+      "overflow_stats": {
+        "rounds": 7,
+        "successful_responses": 7,
+        "dec_min": 140.4,
+        "dec_p50": 153.6,
+        "dec_max": 171.2,
+        "pp_p50": 2544.6,
+        "all_responses_ok": true
+      },
+      "vram_peak_mib": 7524,
+      "vram_min_free_mib": 433,
+      "error_1450": false,
+      "baseline": {
+        "code": {
+          "prompt_n": 13380,
+          "pred_n": 512,
+          "pred_ms": 3506.5,
+          "dec": 141.5,
+          "pp": 2454.4,
+          "ttft_s": 5.451,
+          "wall_s": 9.13,
+          "draft_n": 478,
+          "draft_acc": 329,
+          "avg_acc": 1.798,
+          "ms_per_win": 19.161,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq2s_16k\\iq2s_16k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7444,
+            "vram_peak": 7524,
+            "min_free": 433,
+            "power_limit_cur_w": 105.0,
+            "power_limit_min_w": 105.0,
+            "power_cur_w": 94.19,
+            "cpu_cur_pct": 55.6
+          }
+        }
+      },
+      "overflow_by_category": {
+        "code": {
+          "rounds": 7,
+          "dec_p50": 153.6,
+          "pp_p50": 2544.6,
+          "recall_min_pct": 100.0
+        }
+      }
+    },
+    {
+      "arm": "iq2s_32k",
+      "suite": "iq2s",
+      "model": "Qwen4-35B-A3B IQ2_S + MTP",
+      "tier": "32k",
+      "max_context": 32768,
+      "max_context_label": "32K",
+      "categories": [
+        "code"
+      ],
+      "passed_5x": true,
+      "overflow_ratio": 5.823,
+      "overflow_cumulative_tokens": 190820,
+      "overflow_stats": {
+        "rounds": 7,
+        "successful_responses": 7,
+        "dec_min": 143.5,
+        "dec_p50": 151.5,
+        "dec_max": 164.2,
+        "pp_p50": 2600.7,
+        "all_responses_ok": true
+      },
+      "vram_peak_mib": 7528,
+      "vram_min_free_mib": 429,
+      "error_1450": false,
+      "baseline": {
+        "code": {
+          "prompt_n": 27001,
+          "pred_n": 512,
+          "pred_ms": 3324.2,
+          "dec": 149.2,
+          "pp": 2600.9,
+          "ttft_s": 10.381,
+          "wall_s": 13.89,
+          "draft_n": 450,
+          "draft_acc": 341,
+          "avg_acc": 1.994,
+          "ms_per_win": 19.44,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq2s_32k\\iq2s_32k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7448,
+            "vram_peak": 7528,
+            "min_free": 429,
+            "power_limit_cur_w": 105.0,
+            "power_limit_min_w": 105.0,
+            "power_cur_w": 96.13,
+            "cpu_cur_pct": 50.3
+          }
+        }
+      },
+      "overflow_by_category": {
+        "code": {
+          "rounds": 7,
+          "dec_p50": 151.5,
+          "pp_p50": 2600.7,
+          "recall_min_pct": 100.0
+        }
+      }
+    },
+    {
+      "arm": "iq2s_64k",
+      "suite": "iq2s",
+      "model": "Qwen4-35B-A3B IQ2_S + MTP",
+      "tier": "64k",
+      "max_context": 65536,
+      "max_context_label": "64K",
+      "categories": [
+        "code"
+      ],
+      "passed_5x": true,
+      "overflow_ratio": 5.004,
+      "overflow_cumulative_tokens": 327912,
+      "overflow_stats": {
+        "rounds": 6,
+        "successful_responses": 6,
+        "dec_min": 134.8,
+        "dec_p50": 149.05,
+        "dec_max": 155.1,
+        "pp_p50": 2598.6,
+        "all_responses_ok": true
+      },
+      "vram_peak_mib": 7528,
+      "vram_min_free_mib": 429,
+      "error_1450": false,
+      "baseline": {
+        "code": {
+          "prompt_n": 54393,
+          "pred_n": 512,
+          "pred_ms": 3788.5,
+          "dec": 130.9,
+          "pp": 2685.7,
+          "ttft_s": 20.253,
+          "wall_s": 24.21,
+          "draft_n": 478,
+          "draft_acc": 309,
+          "avg_acc": 1.522,
+          "ms_per_win": 18.663,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq2s_64k\\iq2s_64k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7448,
+            "vram_peak": 7528,
+            "min_free": 429,
+            "power_limit_cur_w": 105.0,
+            "power_limit_min_w": 105.0,
+            "power_cur_w": 97.68,
+            "cpu_cur_pct": 49.6
+          }
+        }
+      },
+      "overflow_by_category": {
+        "code": {
+          "rounds": 6,
+          "dec_p50": 149.05,
+          "pp_p50": 2598.6,
+          "recall_min_pct": 100.0
+        }
+      }
+    },
+    {
+      "arm": "iq2s_128k",
+      "suite": "iq2s",
+      "model": "Qwen4-35B-A3B IQ2_S + MTP",
+      "tier": "128k",
+      "max_context": 131072,
+      "max_context_label": "128K",
+      "categories": [
+        "code"
+      ],
+      "passed_5x": true,
+      "overflow_ratio": 5.143,
+      "overflow_cumulative_tokens": 674070,
+      "overflow_stats": {
+        "rounds": 6,
+        "successful_responses": 6,
+        "dec_min": 138.4,
+        "dec_p50": 141.85,
+        "dec_max": 148.8,
+        "pp_p50": 2588.9,
+        "all_responses_ok": true
+      },
+      "vram_peak_mib": 7528,
+      "vram_min_free_mib": 429,
+      "error_1450": false,
+      "baseline": {
+        "code": {
+          "prompt_n": 112086,
+          "pred_n": 512,
+          "pred_ms": 3802.0,
+          "dec": 130.5,
+          "pp": 2706.4,
+          "ttft_s": 41.416,
+          "wall_s": 45.46,
+          "draft_n": 495,
+          "draft_acc": 328,
+          "avg_acc": 1.783,
+          "ms_per_win": 20.663,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq2s_128k\\iq2s_128k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7448,
+            "vram_peak": 7528,
+            "min_free": 429,
+            "power_limit_cur_w": 107.04,
+            "power_limit_min_w": 105.0,
+            "power_cur_w": 98.59,
+            "cpu_cur_pct": 51.1
+          }
+        }
+      },
+      "overflow_by_category": {
+        "code": {
+          "rounds": 6,
+          "dec_p50": 141.85,
+          "pp_p50": 2588.9,
+          "recall_min_pct": 100.0
+        }
+      }
+    },
+    {
+      "arm": "iq3_16k",
+      "suite": "iq3",
+      "model": "Qwen4-35B-A3B IQ3_XXS",
+      "tier": "16k",
+      "max_context": 16384,
+      "max_context_label": "16K",
+      "categories": [
+        "code",
+        "text",
+        "agent",
+        "conversation"
+      ],
+      "passed_5x": true,
+      "overflow_ratio": 5.181,
+      "overflow_cumulative_tokens": 84881,
+      "overflow_stats": {
+        "rounds": 6,
+        "successful_responses": 6,
+        "dec_min": 113.6,
+        "dec_p50": 118.9,
+        "dec_max": 137.3,
+        "pp_p50": 2466.2,
+        "all_responses_ok": true
+      },
+      "vram_peak_mib": 7582,
+      "vram_min_free_mib": 375,
+      "error_1450": false,
+      "baseline": {
+        "code": {
+          "prompt_n": 13379,
+          "pred_n": 512,
+          "pred_ms": 4253.6,
+          "dec": 116.6,
+          "pp": 2411.9,
+          "ttft_s": 5.547,
+          "wall_s": 9.92,
+          "draft_n": 488,
+          "draft_acc": 332,
+          "avg_acc": 1.844,
+          "ms_per_win": 23.631,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_16k\\iq3_16k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 109.29,
+            "power_limit_min_w": 106.71,
+            "power_cur_w": 105.9,
+            "cpu_cur_pct": 51.2
+          }
+        },
+        "text": {
+          "prompt_n": 13803,
+          "pred_n": 256,
+          "pred_ms": 1985.7,
+          "dec": 120.9,
+          "pp": 2481.3,
+          "ttft_s": 5.563,
+          "wall_s": 7.63,
+          "draft_n": 231,
+          "draft_acc": 163,
+          "avg_acc": 1.753,
+          "ms_per_win": 21.352,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_16k\\iq3_16k_baseline_002_text_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7568,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 110.79,
+            "power_limit_min_w": 106.71,
+            "power_cur_w": 105.37,
+            "cpu_cur_pct": 51.9
+          }
+        },
+        "agent": {
+          "prompt_n": 13108,
+          "pred_n": 256,
+          "pred_ms": 2013.3,
+          "dec": 127.2,
+          "pp": 2420.9,
+          "ttft_s": 5.415,
+          "wall_s": 7.51,
+          "draft_n": 274,
+          "draft_acc": 182,
+          "avg_acc": 2.459,
+          "ms_per_win": 27.207,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_16k\\iq3_16k_baseline_003_agent_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7554,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 111.9,
+            "power_limit_min_w": 106.71,
+            "power_cur_w": 103.24,
+            "cpu_cur_pct": 48.3
+          }
+        },
+        "conversation": {
+          "prompt_n": 15881,
+          "pred_n": 256,
+          "pred_ms": 2118.7,
+          "dec": 113.3,
+          "pp": 2617.8,
+          "ttft_s": 6.067,
+          "wall_s": 8.28,
+          "draft_n": 208,
+          "draft_acc": 153,
+          "avg_acc": 1.485,
+          "ms_per_win": 20.57,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_16k\\iq3_16k_baseline_004_conversation_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 112.99,
+            "power_limit_min_w": 106.71,
+            "power_cur_w": 106.6,
+            "cpu_cur_pct": 49.5
+          }
+        }
+      },
+      "overflow_by_category": {
+        "code": {
+          "rounds": 2,
+          "dec_p50": 125.8,
+          "pp_p50": 2376.3,
+          "recall_min_pct": 100.0
+        },
+        "text": {
+          "rounds": 2,
+          "dec_p50": 114.7,
+          "pp_p50": 2503.7,
+          "recall_min_pct": 0.0
+        },
+        "agent": {
+          "rounds": 1,
+          "dec_p50": 137.3,
+          "pp_p50": 2431.6,
+          "recall_min_pct": 100.0
+        },
+        "conversation": {
+          "rounds": 1,
+          "dec_p50": 113.6,
+          "pp_p50": 2609.5,
+          "recall_min_pct": 100.0
+        }
+      }
+    },
+    {
+      "arm": "iq3_64k",
+      "suite": "iq3",
+      "model": "Qwen4-35B-A3B IQ3_XXS",
+      "tier": "64k",
+      "max_context": 65536,
+      "max_context_label": "64K",
+      "categories": [
+        "code",
+        "text",
+        "agent",
+        "conversation"
+      ],
+      "passed_5x": true,
+      "overflow_ratio": 5.05,
+      "overflow_cumulative_tokens": 330939,
+      "overflow_stats": {
+        "rounds": 6,
+        "successful_responses": 6,
+        "dec_min": 113.4,
+        "dec_p50": 129.5,
+        "dec_max": 132.4,
+        "pp_p50": 2554.3,
+        "all_responses_ok": true
+      },
+      "vram_peak_mib": 7582,
+      "vram_min_free_mib": 375,
+      "error_1450": false,
+      "baseline": {
+        "code": {
+          "prompt_n": 54392,
+          "pred_n": 512,
+          "pred_ms": 4096.9,
+          "dec": 121.1,
+          "pp": 2565.9,
+          "ttft_s": 21.198,
+          "wall_s": 25.47,
+          "draft_n": 460,
+          "draft_acc": 336,
+          "avg_acc": 1.909,
+          "ms_per_win": 23.278,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_64k\\iq3_64k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 112.36,
+            "power_limit_min_w": 107.81,
+            "power_cur_w": 106.39,
+            "cpu_cur_pct": 48.5
+          }
+        },
+        "text": {
+          "prompt_n": 56650,
+          "pred_n": 256,
+          "pred_ms": 2159.3,
+          "dec": 111.1,
+          "pp": 2583.9,
+          "ttft_s": 21.924,
+          "wall_s": 24.21,
+          "draft_n": 227,
+          "draft_acc": 151,
+          "avg_acc": 1.438,
+          "ms_per_win": 20.565,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_64k\\iq3_64k_baseline_002_text_attempt1.json",
+          "key_one_hit": false,
+          "key_two_hit": false,
+          "recall_pct": 0.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 113.82,
+            "power_limit_min_w": 107.81,
+            "power_cur_w": 104.3,
+            "cpu_cur_pct": 47.2
+          }
+        },
+        "agent": {
+          "prompt_n": 52317,
+          "pred_n": 256,
+          "pred_ms": 2099.1,
+          "dec": 122.0,
+          "pp": 2548.5,
+          "ttft_s": 20.529,
+          "wall_s": 22.69,
+          "draft_n": 260,
+          "draft_acc": 182,
+          "avg_acc": 2.459,
+          "ms_per_win": 28.366,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_64k\\iq3_64k_baseline_003_agent_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.14,
+            "power_limit_min_w": 107.81,
+            "power_cur_w": 103.06,
+            "cpu_cur_pct": 48.8
+          }
+        },
+        "conversation": {
+          "prompt_n": 55035,
+          "pred_n": 256,
+          "pred_ms": 2492.7,
+          "dec": 96.3,
+          "pp": 2587.1,
+          "ttft_s": 21.273,
+          "wall_s": 23.9,
+          "draft_n": 221,
+          "draft_acc": 136,
+          "avg_acc": 1.133,
+          "ms_per_win": 20.772,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_64k\\iq3_64k_baseline_004_conversation_attempt2.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.48,
+            "power_limit_min_w": 107.81,
+            "power_cur_w": 106.23,
+            "cpu_cur_pct": 49.8
+          }
+        }
+      },
+      "overflow_by_category": {
+        "code": {
+          "rounds": 2,
+          "dec_p50": 129.5,
+          "pp_p50": 2488.7,
+          "recall_min_pct": 100.0
+        },
+        "text": {
+          "rounds": 2,
+          "dec_p50": 123.3,
+          "pp_p50": 2581.1,
+          "recall_min_pct": 100.0
+        },
+        "agent": {
+          "rounds": 1,
+          "dec_p50": 132.4,
+          "pp_p50": 2529.5,
+          "recall_min_pct": 100.0
+        },
+        "conversation": {
+          "rounds": 1,
+          "dec_p50": 113.4,
+          "pp_p50": 2587.1,
+          "recall_min_pct": 100.0
+        }
+      }
+    },
+    {
+      "arm": "iq3_128k",
+      "suite": "iq3",
+      "model": "Qwen4-35B-A3B IQ3_XXS",
+      "tier": "128k",
+      "max_context": 131072,
+      "max_context_label": "128K",
+      "categories": [
+        "code",
+        "text",
+        "agent",
+        "conversation"
+      ],
+      "passed_5x": true,
+      "overflow_ratio": 5.113,
+      "overflow_cumulative_tokens": 670160,
+      "overflow_stats": {
+        "rounds": 6,
+        "successful_responses": 6,
+        "dec_min": 102.9,
+        "dec_p50": 123.6,
+        "dec_max": 137.4,
+        "pp_p50": 2519.9,
+        "all_responses_ok": true
+      },
+      "vram_peak_mib": 7582,
+      "vram_min_free_mib": 375,
+      "error_1450": false,
+      "baseline": {
+        "code": {
+          "prompt_n": 112085,
+          "pred_n": 512,
+          "pred_ms": 4003.8,
+          "dec": 123.9,
+          "pp": 2581.8,
+          "ttft_s": 43.413,
+          "wall_s": 47.64,
+          "draft_n": 494,
+          "draft_acc": 353,
+          "avg_acc": 2.22,
+          "ms_per_win": 25.181,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_128k\\iq3_128k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.04,
+            "power_limit_min_w": 107.5,
+            "power_cur_w": 105.07,
+            "cpu_cur_pct": 51.2
+          }
+        },
+        "text": {
+          "prompt_n": 114322,
+          "pred_n": 256,
+          "pred_ms": 1684.8,
+          "dec": 142.5,
+          "pp": 2530.4,
+          "ttft_s": 45.179,
+          "wall_s": 47.03,
+          "draft_n": 236,
+          "draft_acc": 187,
+          "avg_acc": 2.71,
+          "ms_per_win": 24.417,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_128k\\iq3_128k_baseline_002_text_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.08,
+            "power_limit_min_w": 107.5,
+            "power_cur_w": 104.91,
+            "cpu_cur_pct": 52.1
+          }
+        },
+        "agent": {
+          "prompt_n": 105448,
+          "pred_n": 256,
+          "pred_ms": 1963.0,
+          "dec": 122.3,
+          "pp": 2499.6,
+          "ttft_s": 42.186,
+          "wall_s": 44.32,
+          "draft_n": 242,
+          "draft_acc": 174,
+          "avg_acc": 2.122,
+          "ms_per_win": 23.939,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_128k\\iq3_128k_baseline_003_agent_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7548,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.32,
+            "power_limit_min_w": 107.5,
+            "power_cur_w": 96.02,
+            "cpu_cur_pct": 51.9
+          }
+        },
+        "conversation": {
+          "prompt_n": 110344,
+          "pred_n": 256,
+          "pred_ms": 2205.5,
+          "dec": 108.8,
+          "pp": 2555.0,
+          "ttft_s": 43.187,
+          "wall_s": 45.56,
+          "draft_n": 227,
+          "draft_acc": 156,
+          "avg_acc": 1.56,
+          "ms_per_win": 22.055,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_128k\\iq3_128k_baseline_004_conversation_attempt2.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7550,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.35,
+            "power_limit_min_w": 107.5,
+            "power_cur_w": 107.22,
+            "cpu_cur_pct": 49.3
+          }
+        }
+      },
+      "overflow_by_category": {
+        "code": {
+          "rounds": 2,
+          "dec_p50": 115.6,
+          "pp_p50": 2492.5,
+          "recall_min_pct": 100.0
+        },
+        "text": {
+          "rounds": 2,
+          "dec_p50": 123.6,
+          "pp_p50": 2537.8,
+          "recall_min_pct": 0.0
+        },
+        "agent": {
+          "rounds": 1,
+          "dec_p50": 137.4,
+          "pp_p50": 2505.8,
+          "recall_min_pct": 100.0
+        },
+        "conversation": {
+          "rounds": 1,
+          "dec_p50": 102.9,
+          "pp_p50": 2564.4,
+          "recall_min_pct": 100.0
+        }
+      }
+    },
+    {
+      "arm": "iq3_256k",
+      "suite": "iq3",
+      "model": "Qwen4-35B-A3B IQ3_XXS",
+      "tier": "256k",
+      "max_context": 262144,
+      "max_context_label": "256K",
+      "categories": [
+        "code",
+        "text",
+        "agent",
+        "conversation"
+      ],
+      "passed_5x": true,
+      "overflow_ratio": 5.144,
+      "overflow_cumulative_tokens": 1348450,
+      "overflow_stats": {
+        "rounds": 6,
+        "successful_responses": 6,
+        "dec_min": 97.1,
+        "dec_p50": 121.05,
+        "dec_max": 133.3,
+        "pp_p50": 2426.9,
+        "all_responses_ok": true
+      },
+      "vram_peak_mib": 7582,
+      "vram_min_free_mib": 375,
+      "error_1450": false,
+      "baseline": {
+        "code": {
+          "prompt_n": 227417,
+          "pred_n": 512,
+          "pred_ms": 5050.2,
+          "dec": 98.2,
+          "pp": 2487.6,
+          "ttft_s": 91.42,
+          "wall_s": 96.85,
+          "draft_n": 440,
+          "draft_acc": 299,
+          "avg_acc": 1.404,
+          "ms_per_win": 23.71,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_256k\\iq3_256k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.48,
+            "power_limit_min_w": 107.32,
+            "power_cur_w": 102.29,
+            "cpu_cur_pct": 50.7
+          }
+        },
+        "text": {
+          "prompt_n": 229666,
+          "pred_n": 256,
+          "pred_ms": 1840.2,
+          "dec": 130.4,
+          "pp": 2417.4,
+          "ttft_s": 95.004,
+          "wall_s": 97.12,
+          "draft_n": 252,
+          "draft_acc": 181,
+          "avg_acc": 2.413,
+          "ms_per_win": 24.536,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_256k\\iq3_256k_baseline_002_text_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7574,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.11,
+            "power_limit_min_w": 107.32,
+            "power_cur_w": 105.55,
+            "cpu_cur_pct": 48.6
+          }
+        },
+        "agent": {
+          "prompt_n": 211673,
+          "pred_n": 256,
+          "pred_ms": 2350.0,
+          "dec": 108.9,
+          "pp": 2414.5,
+          "ttft_s": 87.669,
+          "wall_s": 90.2,
+          "draft_n": 259,
+          "draft_acc": 175,
+          "avg_acc": 2.16,
+          "ms_per_win": 29.012,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_256k\\iq3_256k_baseline_003_agent_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7526,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.22,
+            "power_limit_min_w": 107.32,
+            "power_cur_w": 92.52,
+            "cpu_cur_pct": 53.8
+          }
+        },
+        "conversation": {
+          "prompt_n": 221090,
+          "pred_n": 252,
+          "pred_ms": 2604.9,
+          "dec": 96.7,
+          "pp": 2464.7,
+          "ttft_s": 89.701,
+          "wall_s": 92.56,
+          "draft_n": 230,
+          "draft_acc": 151,
+          "avg_acc": 1.495,
+          "ms_per_win": 25.791,
+          "finish": "stop",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_256k\\iq3_256k_baseline_004_conversation_attempt2.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7550,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.49,
+            "power_limit_min_w": 107.32,
+            "power_cur_w": 101.87,
+            "cpu_cur_pct": 47.7
+          }
+        }
+      },
+      "overflow_by_category": {
+        "code": {
+          "rounds": 2,
+          "dec_p50": 127.8,
+          "pp_p50": 2402.5,
+          "recall_min_pct": 100.0
+        },
+        "text": {
+          "rounds": 2,
+          "dec_p50": 109.0,
+          "pp_p50": 2441.6,
+          "recall_min_pct": 50.0
+        },
+        "agent": {
+          "rounds": 1,
+          "dec_p50": 121.2,
+          "pp_p50": 2414.9,
+          "recall_min_pct": 100.0
+        },
+        "conversation": {
+          "rounds": 1,
+          "dec_p50": 103.2,
+          "pp_p50": 2468.7,
+          "recall_min_pct": 100.0
+        }
+      }
+    },
+    {
+      "arm": "iq3_512k",
+      "suite": "iq3",
+      "model": "Qwen4-35B-A3B IQ3_XXS",
+      "tier": "512k",
+      "max_context": 524288,
+      "max_context_label": "512K",
+      "categories": [
+        "code",
+        "text",
+        "agent",
+        "conversation"
+      ],
+      "passed_5x": true,
+      "overflow_ratio": 5.191,
+      "overflow_cumulative_tokens": 2721648,
+      "overflow_stats": {
+        "rounds": 6,
+        "successful_responses": 6,
+        "dec_min": 85.2,
+        "dec_p50": 99.45,
+        "dec_max": 117.3,
+        "pp_p50": 2249.6,
+        "all_responses_ok": true
+      },
+      "vram_peak_mib": 7582,
+      "vram_min_free_mib": 375,
+      "error_1450": false,
+      "baseline": {
+        "code": {
+          "prompt_n": 458087,
+          "pred_n": 512,
+          "pred_ms": 4131.5,
+          "dec": 120.1,
+          "pp": 2297.0,
+          "ttft_s": 199.431,
+          "wall_s": 204.18,
+          "draft_n": 495,
+          "draft_acc": 366,
+          "avg_acc": 2.507,
+          "ms_per_win": 28.298,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_512k\\iq3_512k_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.63,
+            "power_limit_min_w": 106.19,
+            "power_cur_w": 104.03,
+            "cpu_cur_pct": 48.5
+          }
+        },
+        "text": {
+          "prompt_n": 469576,
+          "pred_n": 256,
+          "pred_ms": 2418.8,
+          "dec": 99.2,
+          "pp": 2250.0,
+          "ttft_s": 208.703,
+          "wall_s": 211.56,
+          "draft_n": 227,
+          "draft_acc": 154,
+          "avg_acc": 1.51,
+          "ms_per_win": 23.714,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_512k\\iq3_512k_baseline_002_text_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.96,
+            "power_limit_min_w": 106.19,
+            "power_cur_w": 102.02,
+            "cpu_cur_pct": 49.8
+          }
+        },
+        "agent": {
+          "prompt_n": 426299,
+          "pred_n": 256,
+          "pred_ms": 2049.4,
+          "dec": 117.1,
+          "pp": 2250.6,
+          "ttft_s": 189.416,
+          "wall_s": 191.89,
+          "draft_n": 247,
+          "draft_acc": 174,
+          "avg_acc": 2.122,
+          "ms_per_win": 24.993,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_512k\\iq3_512k_baseline_003_agent_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7526,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.83,
+            "power_limit_min_w": 106.19,
+            "power_cur_w": 103.01,
+            "cpu_cur_pct": 48.7
+          }
+        },
+        "conversation": {
+          "prompt_n": 438474,
+          "pred_n": 256,
+          "pred_ms": 2310.9,
+          "dec": 103.9,
+          "pp": 2273.8,
+          "ttft_s": 192.841,
+          "wall_s": 195.54,
+          "draft_n": 227,
+          "draft_acc": 158,
+          "avg_acc": 1.612,
+          "ms_per_win": 23.581,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_512k\\iq3_512k_baseline_004_conversation_attempt2.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7526,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.61,
+            "power_limit_min_w": 106.19,
+            "power_cur_w": 102.93,
+            "cpu_cur_pct": 55.1
+          }
+        }
+      },
+      "overflow_by_category": {
+        "code": {
+          "rounds": 2,
+          "dec_p50": 117.0,
+          "pp_p50": 2234.9,
+          "recall_min_pct": 100.0
+        },
+        "text": {
+          "rounds": 2,
+          "dec_p50": 88.85,
+          "pp_p50": 2254.8,
+          "recall_min_pct": 50.0
+        },
+        "agent": {
+          "rounds": 1,
+          "dec_p50": 107.4,
+          "pp_p50": 2244.7,
+          "recall_min_pct": 100.0
+        },
+        "conversation": {
+          "rounds": 1,
+          "dec_p50": 85.2,
+          "pp_p50": 2268.9,
+          "recall_min_pct": 100.0
+        }
+      }
+    },
+    {
+      "arm": "iq3_1m",
+      "suite": "iq3",
+      "model": "Qwen4-35B-A3B IQ3_XXS",
+      "tier": "1m",
+      "max_context": 1048576,
+      "max_context_label": "1M",
+      "categories": [
+        "code",
+        "text",
+        "agent",
+        "conversation"
+      ],
+      "passed_5x": true,
+      "overflow_ratio": 5.27,
+      "overflow_cumulative_tokens": 5525936,
+      "overflow_stats": {
+        "rounds": 6,
+        "successful_responses": 6,
+        "dec_min": 86.1,
+        "dec_p50": 91.05,
+        "dec_max": 121.5,
+        "pp_p50": 2043.1,
+        "all_responses_ok": true
+      },
+      "vram_peak_mib": 7582,
+      "vram_min_free_mib": 375,
+      "error_1450": false,
+      "baseline": {
+        "code": {
+          "prompt_n": 939808,
+          "pred_n": 512,
+          "pred_ms": 5865.3,
+          "dec": 84.6,
+          "pp": 2060.1,
+          "ttft_s": 456.201,
+          "wall_s": 463.23,
+          "draft_n": 464,
+          "draft_acc": 323,
+          "avg_acc": 1.709,
+          "ms_per_win": 31.033,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_1m\\iq3_1m_baseline_001_code_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7574,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 114.71,
+            "power_limit_min_w": 105.42,
+            "power_cur_w": 99.56,
+            "cpu_cur_pct": 49.2
+          }
+        },
+        "text": {
+          "prompt_n": 950174,
+          "pred_n": 256,
+          "pred_ms": 2113.6,
+          "dec": 113.6,
+          "pp": 2045.2,
+          "ttft_s": 464.59,
+          "wall_s": 467.48,
+          "draft_n": 230,
+          "draft_acc": 181,
+          "avg_acc": 2.413,
+          "ms_per_win": 28.181,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_1m\\iq3_1m_baseline_002_text_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7572,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 116.61,
+            "power_limit_min_w": 105.42,
+            "power_cur_w": 101.3,
+            "cpu_cur_pct": 52.7
+          }
+        },
+        "agent": {
+          "prompt_n": 863373,
+          "pred_n": 256,
+          "pred_ms": 2325.7,
+          "dec": 103.2,
+          "pp": 2040.2,
+          "ttft_s": 423.188,
+          "wall_s": 426.27,
+          "draft_n": 258,
+          "draft_acc": 181,
+          "avg_acc": 2.413,
+          "ms_per_win": 31.009,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_1m\\iq3_1m_baseline_003_agent_attempt1.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7508,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 115.78,
+            "power_limit_min_w": 105.42,
+            "power_cur_w": 89.94,
+            "cpu_cur_pct": 49.8
+          }
+        },
+        "conversation": {
+          "prompt_n": 881045,
+          "pred_n": 256,
+          "pred_ms": 2959.6,
+          "dec": 81.1,
+          "pp": 2055.4,
+          "ttft_s": 428.647,
+          "wall_s": 432.4,
+          "draft_n": 215,
+          "draft_acc": 148,
+          "avg_acc": 1.37,
+          "ms_per_win": 27.404,
+          "finish": "length",
+          "has_tool_call": false,
+          "raw_file": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102\\requests\\iq3_1m\\iq3_1m_baseline_004_conversation_attempt2.json",
+          "key_one_hit": true,
+          "key_two_hit": true,
+          "recall_pct": 100.0,
+          "telemetry_snapshot": {
+            "vram_cur": 7532,
+            "vram_peak": 7582,
+            "min_free": 375,
+            "power_limit_cur_w": 115.72,
+            "power_limit_min_w": 105.42,
+            "power_cur_w": 100.77,
+            "cpu_cur_pct": 50.0
+          }
+        }
+      },
+      "overflow_by_category": {
+        "code": {
+          "rounds": 2,
+          "dec_p50": 106.0,
+          "pp_p50": 2022.7,
+          "recall_min_pct": 100.0
+        },
+        "text": {
+          "rounds": 2,
+          "dec_p50": 89.7,
+          "pp_p50": 2043.1,
+          "recall_min_pct": 50.0
+        },
+        "agent": {
+          "rounds": 1,
+          "dec_p50": 108.6,
+          "pp_p50": 2047.2,
+          "recall_min_pct": 100.0
+        },
+        "conversation": {
+          "rounds": 1,
+          "dec_p50": 86.1,
+          "pp_p50": 2055.8,
+          "recall_min_pct": 100.0
+        }
+      }
+    }
+  ],
+  "preflight": {
+    "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-MTP.basalt": {
+      "path": "C:\\basalt_tmp\\Qwen4-35B-A3B-GSQ-RCO-IQ2_S-MTP.basalt",
+      "size_bytes": 38627444504,
+      "modified_at": "2026-12-29T14:14:24+08:00"
+    },
+    "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS.basalt": {
+      "path": "D:\\Basalt_Eval\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS.basalt",
+      "size_bytes": 29389295968,
+      "modified_at": "2026-12-17T01:18:13+08:00"
+    },
+    "basalt_source": {
+      "path": "D:\\Basalt_Eval\\src\\v11_opt",
+      "commit": "2173d4786c5ae34487a87d18a295a763046a8922",
+      "dirty": false,
+      "status_porcelain": []
+    },
+    "disk": {
+      "path": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102",
+      "free_bytes": 14962139136,
+      "total_bytes": 1024202588160
+    },
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "memory_total_mib": 8188,
+      "memory_free_mib": 7956
+    },
+    "battery": {
+      "items": [
+        {
+          "BatteryStatus": 2,
+          "EstimatedChargeRemaining": 100
+        }
+      ]
+    },
+    "existing_basalt_instances": [
+      "信息: 没有运行的任务匹配指定标准。"
+    ],
+    "existing_serve_processes": [],
+    "binary": {
+      "path": "D:\\Basalt_Eval\\src\\v11_opt\\bin\\basalt.exe",
+      "size_bytes": 185273344,
+      "modified_at": "2027-01-02T03:05:53+08:00",
+      "sha256": "75fc337133361110c555e2a0c0356ea44e699fc1b81f4f9ae46f325670047144"
+    },
+    "runner": {
+      "path": "D:\\Basalt_Eval\\scripts\\qwen4_campaign_20270102\\run_campaign.py",
+      "sha256": "8cb45aaa1736bb4df4caf3448d0b3da1e302fe060427a9918890f197e62d3886"
+    },
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "preflight_at": "2027-01-02T06:41:48+08:00",
+    "ok": true,
+    "failures": []
+  },
+  "scripts": {
+    "run_campaign.py": "8cb45aaa1736bb4df4caf3448d0b3da1e302fe060427a9918890f197e62d3886",
+    "launch.ps1": "9b403a57ff971d91107ce2efbac27f2d5b595ae4952a4cfd90eb8479ca43c614",
+    "register_task.ps1": "5159d112980d8d48e4f5f61c6ce62bfcd4dbdd30d8ba917d7a1ac2a208fe7e2f",
+    "package_results.py": "d97fbeb06c1d267aaeee5ef41af88553090d462bc06f70f491385d84a3d0f9a8"
+  }
+}

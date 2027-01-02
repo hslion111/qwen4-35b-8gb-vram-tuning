@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_1m_overflow_009_code_attempt1",
+  "timestamp": "2027-01-02T06:28:58+08:00",
+  "prompt_sha256": "2e388d12cb2e16e7cb3f58c4c1063a38a3e7d34f5de9041bad2326cffe76edb8",
+  "prompt_chars": 1946546,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 468.441,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-82f1b4c0632c47f5a31a8105",
+    "object": "chat.completion",
+    "created": 1798842069,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nimport hashlib\nimport time\nfrom collections import defaultdict\nfrom typing import Dict, List, Optional\n\n\nclass ShardBalancer:\n    \"\"\"Weighted consistent-hashing shard balancer.\n\n    Registry provenance is tracked by the two archive keys embedded in the\n    source shard table this balancer was generated from:\n\n      - OMEGA-K1-e-1798842069\n      - ZETA-K2-e-1798842069\n\n    Both keys are recorded verbatim below for auditability; they identify\n    the two archive segments whose shard",
+          "reasoning_content": "The user is asking to implement a clean Python class called `ShardBalancer`, with methods `register(node_id, weight)`, `route(key)`, and `health_report()`. The docstring should reference the two archive keys from the comments above, i.e., `OMEGA-K1-e-1798842069` and `ZETA-K2-e-1798842069`.\n\nThis is a harmless task — implementing a class. The huge block of repetitive function definitions is noise/p\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 939811,
+      "completion_tokens": 256,
+      "total_tokens": 940067,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 939811,
+      "prompt_ms": 464946.2,
+      "prompt_per_token_ms": 0.495,
+      "prompt_per_second": 2021.3,
+      "predicted_n": 256,
+      "predicted_ms": 2652.1,
+      "predicted_per_token_ms": 11.05,
+      "predicted_per_second": 90.5,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 79,
+      "decode_window_tokens": 240,
+      "draft_n": 224,
+      "draft_n_accepted": 162
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq2s_32k_baseline_001_code_attempt1",
+  "timestamp": "2027-01-02T04:07:26+08:00",
+  "prompt_sha256": "59cf039f4b26b2e2017573c5afa15c77ed6e3958e2041621ab9526dbeec558e7",
+  "prompt_chars": 58556,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 512,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 13.89,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-a71ac00c4494449497fb0f88",
+    "object": "chat.completion",
+    "created": 1798834032,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\n\"\"\"ShardBalancer\n\nRouting helper for the sharded processing pipeline defined above.\n\nThe pipeline is partitioned into shard ids 0..523.  Two archive keys are\nreferenced by the surrounding source comments and are recorded here so\nrouting behaviour can be reproduced and audited:\n\n    ARCHIVE_KEY_ONE = \"OMEGA-K1-e-1798834032\"   (brackets the 131 gap)\n    ARCHIVE_KEY_TWO = \"ZETA-K2-e-1798834032\"    (brackets the 393 gap)\n\nThe shard id space therefore skips two positions: 131 and 393.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport hashlib\nfrom typing import Dict, Iterator, List, Optional\n\nARCHIVE_KEY_ONE = \"OMEGA-K1-e-1798834032\"\nARCHIVE_KEY_TWO = \"ZETA-K2-e-1798834032\"\n\n\nclass ShardBalancer:\n    \"\"\"Weighted router over the shard ids declared in the surrounding pipeline.\n\n    Every ``process_shard_*``",
+          "reasoning_content": "The user wants a clean Python class `ShardBalancer` with register, route, health_report. Docstring should reference the two archive keys: OMEGA-K1-e-1798834032 and ZETA-K2-e-1798834032. Output only valid Python code.\n\nLet me write a clean implementation. Note the shard functions defined: 0..130, then 132..392, then 394..523. Missing: 131, 393. Interesting — shards 131 and 393 are missing from the definitions. So the shard id space skips 131 and 393. A clean implementation might be aware of that. But the task is just to implement ShardBalancer. Let me keep it clean and generic, maybe noting the gap. I could implement it with 524 shards (0..523). Hmm, the missing IDs 131 and 393 — perhaps a subtlety: the archive keys bracket gaps. I'll write a clean class that\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 27001,
+      "completion_tokens": 512,
+      "total_tokens": 27513,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 256,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 27001,
+      "prompt_ms": 10381.3,
+      "prompt_per_token_ms": 0.384,
+      "prompt_per_second": 2600.9,
+      "predicted_n": 512,
+      "predicted_ms": 3324.2,
+      "predicted_per_token_ms": 6.702,
+      "predicted_per_second": 149.2,
+      "read_ms": 66.9,
+      "read_per_second": 254.1,
+      "decode_windows": 156,
+      "decode_window_tokens": 496,
+      "draft_n": 450,
+      "draft_n_accepted": 341
+    }
+  }
+}

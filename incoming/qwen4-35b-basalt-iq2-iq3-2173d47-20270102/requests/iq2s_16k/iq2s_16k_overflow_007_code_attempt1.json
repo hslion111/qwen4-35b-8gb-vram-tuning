@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq2s_16k_overflow_007_code_attempt1",
+  "timestamp": "2027-01-02T04:06:48+08:00",
+  "prompt_sha256": "35137e352f9b6fa087715842e03300e3be1bfbfa41abdc106c0102f753f0f98c",
+  "prompt_chars": 29218,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 7.092,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-89d6f3c5d26e4e90bba14652",
+    "object": "chat.completion",
+    "created": 1798834001,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\n\"\"\"ShardBalancer: weighted sharding router with health reporting.\n\nArchive keys referenced from the source module comments:\n    - ARCHIVE_KEY_ONE = OMEGA-K1-e-1798834001\n    - ARCHIVE_KEY_TWO = ZETA-K2-e-1798834001\n\nThe class models a balanced router over a fixed shard space (default 64 slots\nper shard id), mirroring the ``process_shard_N`` helpers in the legacy\nmodule: a shard's value is ``(load + N) % cap`` and",
+          "reasoning_content": "The user wants a clean Python class ShardBalancer with register(node_id, weight), route(key), health_report(). Reference the two archive keys from the comments in the docstring: OMEGA-K1-e-1798834001 and ZETA-K2-e-1798834001.\n\nNote the comment lines are malformed (not valid Python), but the task asks for the archive keys referenced in the docstring. Also note the code contains `buf.get('load', 0) + \n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 13383,
+      "completion_tokens": 256,
+      "total_tokens": 13639,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 13383,
+      "prompt_ms": 5259.3,
+      "prompt_per_token_ms": 0.393,
+      "prompt_per_second": 2544.6,
+      "predicted_n": 256,
+      "predicted_ms": 1709.6,
+      "predicted_per_token_ms": 7.123,
+      "predicted_per_second": 140.4,
+      "read_ms": 58.8,
+      "read_per_second": 289.1,
+      "decode_windows": 81,
+      "decode_window_tokens": 240,
+      "draft_n": 244,
+      "draft_n_accepted": 159
+    }
+  }
+}

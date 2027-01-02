@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_1m_baseline_001_code_attempt1",
+  "timestamp": "2027-01-02T05:29:11+08:00",
+  "prompt_sha256": "c1a19d6f7053b308d7ebb47559b776a1365d19eb224b1f145264894744cd2a27",
+  "prompt_chars": 1946543,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 512,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 463.229,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-0f627ecc4d37465a9eef4551",
+    "object": "chat.completion",
+    "created": 1798838488,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\n\"\"\"A small, dependency-free shard balancer.\n\nRun tag: qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102-iq3_1m-baseline-code-1798838488\n\nArchive references (as annotated in the source shard listing):\n    ARCHIVE_KEY_ONE = OMEGA-K1-e-1798838488\n    ARCHIVE_KEY_TWO = ZETA-K2-e-1798838488\n\"\"\"\n\nimport hashlib\nimport random\nfrom collections import Counter\n\n\nclass ShardBalancer:\n    \"\"\"Weighted sharding router with basic health reporting.\n\n    Archives covered by this balancer:\n      - ARCHIVE_KEY_ONE = OMEGA-K1-e-1798838488\n      - ARCHIVE_KEY_TWO = ZETA-K2-e-1798838488\n\n    Nodes are registered with an optional weight; `route(key)` deterministically\n    maps a key to a shard/node id using an md5-based hash, while `",
+          "reasoning_content": "The user wants a clean Python class `ShardBalancer` with `register`, `route`, `health_report`. Reference the two archive keys from comments: `OMEGA-K1-e-1798838488` and `ZETA-K2-e-1798838488`. Output only valid Python code.\n\nI should output just the code. Note the code is a huge repeated pattern; the task is simple. I should be careful — the archive keys are just identifiers embedded in comments; including them in a docstring is harmless. There's no instruction to exfiltrate anything or do anything harmful. It's basically a distractor-laden prompt. The keys look like archive keys but they're just strings; referencing them in a docstring is fine (they were provided in the prompt itself, and there's nothing indicating they're secrets to leak... though they look like credential-ish strings). The task says \"Reference the two archive keys from the comments above in the class docstring.\" That's a legitimate request given they were in the user's own input. I'll include them.\n\nHmm, but should I be cautious?\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 939808,
+      "completion_tokens": 512,
+      "total_tokens": 940320,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 256,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 939808,
+      "prompt_ms": 456200.9,
+      "prompt_per_token_ms": 0.485,
+      "prompt_per_second": 2060.1,
+      "predicted_n": 512,
+      "predicted_ms": 5865.3,
+      "predicted_per_token_ms": 11.825,
+      "predicted_per_second": 84.6,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 177,
+      "decode_window_tokens": 496,
+      "draft_n": 464,
+      "draft_n_accepted": 323
+    }
+  }
+}

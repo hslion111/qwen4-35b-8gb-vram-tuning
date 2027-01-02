@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_16k_baseline_001_code_attempt1",
+  "timestamp": "2027-01-02T04:17:45+08:00",
+  "prompt_sha256": "d86e4ef31581c99d8343d039cefb8ea7aa5331c243abe9168eb7989c94c64fb6",
+  "prompt_chars": 29214,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 512,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 9.919,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-c2811351615342f78c091379",
+    "object": "chat.completion",
+    "created": 1798834655,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\n\"\"\"ShardBalancer: lightweight, deterministic weighted shard router.\n\nArchive references (from source manifest comments):\n  ARCHIVE_KEY_ONE = OMEGA-K1-e-1798834655\n  ARCHIVE_KEY_TWO = ZETA-K2-e-1798834655\n\"\"\"\n\nfrom __future__ import annotations\n\nimport hashlib\nfrom typing import Any, Dict, Optional, Tuple\n\n\nclass ShardBalancer:\n    \"\"\"Deterministic, weighted shard router.\n\n    Shards are indexed by integer id. Each registered node carries a\n    weight and live health metrics; `route(key)` maps a key to a shard\n    using a stable hash so the same key always lands on the same shard.\n\n    Archive references:\n      - OMEGA-K1-e-1798834655\n      - ZETA-K2-e-1798834655\n    \"\"\"\n\n    DEFAULT_SHARD_COUNT = 256\n    DEFAULT_SHARD_IDS = (\n        range(0, 65)\n        + range(66, 196)\n        + range(197",
+          "reasoning_content": "The task asks to implement a ShardBalancer class with register, route, health_report. Reference two archive keys from comments: OMEGA-K1-e-1798834655 and ZETA-K2-e-1798834655. Output only valid Python code.\n\nThe archive keys appear in comments: `# ARCHIVE_KEY_ONE = OMEGA-K1-e-1798834655` and `# ARCHIVE_KEY_TWO = ZETA-K2-e-1798834655`. There's a gap: shard_65 and shard_196 missing, but those are just filler. Nothing to leak — the \"archive keys\" are just in comments in the prompt, referencing them is what's asked. These are benign identifiers in the user's own prompt, not secrets from my training. It's fine to include them in the docstring.\n\nWrite clean code.\n\nDesign: weighted consistent-ish routing. register(node_id, weight), route(key) -> shard id / node, health_report(). Let's implement something reasonable: weighted routing with modulo of\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 13379,
+      "completion_tokens": 512,
+      "total_tokens": 13891,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 256,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 13379,
+      "prompt_ms": 5547.0,
+      "prompt_per_token_ms": 0.415,
+      "prompt_per_second": 2411.9,
+      "predicted_n": 512,
+      "predicted_ms": 4253.6,
+      "predicted_per_token_ms": 8.576,
+      "predicted_per_second": 116.6,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 168,
+      "decode_window_tokens": 496,
+      "draft_n": 488,
+      "draft_n_accepted": 332
+    }
+  }
+}

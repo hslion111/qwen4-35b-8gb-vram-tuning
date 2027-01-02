@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_64k_baseline_003_agent_attempt1",
+  "timestamp": "2027-01-02T04:20:21+08:00",
+  "prompt_sha256": "0a890ccdc2953c3f2abd6a390a3f57aa79cc898da8b56bdb51c43734fd83189e",
+  "prompt_chars": 138695,
+  "tools_sha256": "0bca0943b4f403623be98a25ac66550b19a95ca3ced91f203e464e6834a5bdb5",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "record_checkpoint",
+          "description": "Record a structured system checkpoint with archive keys and health status.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "batch_id": {
+                "type": "string"
+              },
+              "key_one": {
+                "type": "string"
+              },
+              "key_two": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "batch_id",
+              "key_one",
+              "key_two",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "http_status": 200,
+  "wall_s": 22.695,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-63a8ed322d0b4d769506c31c",
+    "object": "chat.completion",
+    "created": 1798834799,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "I found the two archive key events in the stream: seq 379 (`ARCHIVE_KEY_ONE` = `OMEGA-K1-t-1798834799`) and seq 1137 (`ARCHIVE_KEY_TWO` = `ZETA-K2-t-1798834799`). All other events were heartbeats from node delta-9 with healthy status. Recording the checkpoint now:",
+          "reasoning_content": "Found the archive keys: seq 379 → OMEGA-K1-t-1798834799, seq 1137 → ZETA-K2-t-1798834799. batch_id — probably the run tag? The task instructs to call it including batch_id. Use either the value of UNIQUE_RUN_TAG or something. Since batch_id isn't explicitly specified, I'll use the value of UNIQUE_RUN_TAG as the batch_id."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 52317,
+      "completion_tokens": 256,
+      "total_tokens": 52573,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 106
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 52317,
+      "prompt_ms": 20528.9,
+      "prompt_per_token_ms": 0.392,
+      "prompt_per_second": 2548.5,
+      "predicted_n": 256,
+      "predicted_ms": 2099.1,
+      "predicted_per_token_ms": 8.2,
+      "predicted_per_second": 122.0,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 80,
+      "decode_window_tokens": 256,
+      "draft_n": 260,
+      "draft_n_accepted": 182
+    }
+  }
+}

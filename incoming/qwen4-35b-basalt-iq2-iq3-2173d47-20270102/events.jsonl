@@ -1,0 +1,46 @@
+{"time": "2027-01-02T04:05:40+08:00", "runner_pid": 106624, "planned": ["iq2s_16k", "iq2s_32k", "iq2s_64k", "iq2s_128k", "iq3_16k", "iq3_64k", "iq3_128k", "iq3_256k", "iq3_512k", "iq3_1m"], "event": "campaign_started"}
+{"time": "2027-01-02T04:05:40+08:00", "suite": "iq2s", "tier": "16k", "arm": "iq2s_16k", "max_ctx": 16384, "categories": ["code"], "event": "tier_started"}
+{"time": "2027-01-02T04:06:56+08:00", "suite": "iq2s", "tier": "16k", "arm": "iq2s_16k", "overflow_ratio": 5.827, "event": "tier_completed"}
+{"time": "2027-01-02T04:06:56+08:00", "suite": "iq2s", "tier": "32k", "arm": "iq2s_32k", "max_ctx": 32768, "categories": ["code"], "event": "tier_started"}
+{"time": "2027-01-02T04:08:51+08:00", "suite": "iq2s", "tier": "32k", "arm": "iq2s_32k", "overflow_ratio": 5.823, "event": "tier_completed"}
+{"time": "2027-01-02T04:08:51+08:00", "suite": "iq2s", "tier": "64k", "arm": "iq2s_64k", "max_ctx": 65536, "categories": ["code"], "event": "tier_started"}
+{"time": "2027-01-02T04:11:49+08:00", "suite": "iq2s", "tier": "64k", "arm": "iq2s_64k", "overflow_ratio": 5.004, "event": "tier_completed"}
+{"time": "2027-01-02T04:11:49+08:00", "suite": "iq2s", "tier": "128k", "arm": "iq2s_128k", "max_ctx": 131072, "categories": ["code"], "event": "tier_started"}
+{"time": "2027-01-02T04:17:23+08:00", "suite": "iq2s", "tier": "128k", "arm": "iq2s_128k", "overflow_ratio": 5.143, "event": "tier_completed"}
+{"time": "2027-01-02T04:17:23+08:00", "suite": "iq3", "tier": "16k", "arm": "iq3_16k", "max_ctx": 16384, "categories": ["code", "text", "agent", "conversation"], "event": "tier_started"}
+{"time": "2027-01-02T04:18:56+08:00", "suite": "iq3", "tier": "16k", "arm": "iq3_16k", "overflow_ratio": 5.181, "event": "tier_completed"}
+{"time": "2027-01-02T04:18:56+08:00", "suite": "iq3", "tier": "64k", "arm": "iq3_64k", "max_ctx": 65536, "categories": ["code", "text", "agent", "conversation"], "event": "tier_started"}
+{"time": "2027-01-02T04:23:08+08:00", "suite": "iq3", "tier": "64k", "arm": "iq3_64k", "overflow_ratio": 5.05, "event": "tier_completed"}
+{"time": "2027-01-02T04:23:08+08:00", "suite": "iq3", "tier": "128k", "arm": "iq3_128k", "max_ctx": 131072, "categories": ["code", "text", "agent", "conversation"], "event": "tier_started"}
+{"time": "2027-01-02T04:31:05+08:00", "suite": "iq3", "tier": "128k", "arm": "iq3_128k", "overflow_ratio": 5.113, "event": "tier_completed"}
+{"time": "2027-01-02T04:31:05+08:00", "suite": "iq3", "tier": "256k", "arm": "iq3_256k", "max_ctx": 262144, "categories": ["code", "text", "agent", "conversation"], "event": "tier_started"}
+{"time": "2027-01-02T04:47:05+08:00", "suite": "iq3", "tier": "256k", "arm": "iq3_256k", "overflow_ratio": 5.144, "event": "tier_completed"}
+{"time": "2027-01-02T04:47:05+08:00", "suite": "iq3", "tier": "512k", "arm": "iq3_512k", "max_ctx": 524288, "categories": ["code", "text", "agent", "conversation"], "event": "tier_started"}
+{"time": "2027-01-02T05:21:11+08:00", "suite": "iq3", "tier": "512k", "arm": "iq3_512k", "overflow_ratio": 5.191, "event": "tier_completed"}
+{"time": "2027-01-02T05:21:11+08:00", "suite": "iq3", "tier": "1m", "arm": "iq3_1m", "max_ctx": 1048576, "categories": ["code", "text", "agent", "conversation"], "event": "tier_started"}
+{"time": "2027-01-02T06:36:49+08:00", "suite": "iq3", "tier": "1m", "arm": "iq3_1m", "overflow_ratio": 5.27, "event": "tier_completed"}
+{"time": "2027-01-02T06:36:50+08:00", "state": "completed", "completed": ["iq2s_16k", "iq2s_32k", "iq2s_64k", "iq2s_128k", "iq3_16k", "iq3_64k", "iq3_128k", "iq3_256k", "iq3_512k", "iq3_1m"], "failed": [], "manifest_tiers": 10, "event": "campaign_finished"}
+{"time": "2027-01-02T06:40:03+08:00", "runner_pid": 233912, "planned": ["iq2s_16k", "iq2s_32k", "iq2s_64k", "iq2s_128k", "iq3_16k", "iq3_64k", "iq3_128k", "iq3_256k", "iq3_512k", "iq3_1m"], "event": "campaign_started"}
+{"time": "2027-01-02T06:40:03+08:00", "suite": "iq2s", "tier": "16k", "arm": "iq2s_16k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:40:03+08:00", "suite": "iq2s", "tier": "32k", "arm": "iq2s_32k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:40:03+08:00", "suite": "iq2s", "tier": "64k", "arm": "iq2s_64k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:40:03+08:00", "suite": "iq2s", "tier": "128k", "arm": "iq2s_128k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:40:03+08:00", "suite": "iq3", "tier": "16k", "arm": "iq3_16k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:40:03+08:00", "suite": "iq3", "tier": "64k", "arm": "iq3_64k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:40:03+08:00", "suite": "iq3", "tier": "128k", "arm": "iq3_128k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:40:03+08:00", "suite": "iq3", "tier": "256k", "arm": "iq3_256k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:40:03+08:00", "suite": "iq3", "tier": "512k", "arm": "iq3_512k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:40:03+08:00", "suite": "iq3", "tier": "1m", "arm": "iq3_1m", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:40:04+08:00", "state": "completed", "completed": ["iq2s_16k", "iq2s_32k", "iq2s_64k", "iq2s_128k", "iq3_16k", "iq3_64k", "iq3_128k", "iq3_256k", "iq3_512k", "iq3_1m"], "failed": [], "manifest_tiers": 10, "event": "campaign_finished"}
+{"time": "2027-01-02T06:41:48+08:00", "runner_pid": 233592, "planned": ["iq2s_16k", "iq2s_32k", "iq2s_64k", "iq2s_128k", "iq3_16k", "iq3_64k", "iq3_128k", "iq3_256k", "iq3_512k", "iq3_1m"], "event": "campaign_started"}
+{"time": "2027-01-02T06:41:48+08:00", "suite": "iq2s", "tier": "16k", "arm": "iq2s_16k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:41:48+08:00", "suite": "iq2s", "tier": "32k", "arm": "iq2s_32k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:41:48+08:00", "suite": "iq2s", "tier": "64k", "arm": "iq2s_64k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:41:48+08:00", "suite": "iq2s", "tier": "128k", "arm": "iq2s_128k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:41:48+08:00", "suite": "iq3", "tier": "16k", "arm": "iq3_16k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:41:48+08:00", "suite": "iq3", "tier": "64k", "arm": "iq3_64k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:41:48+08:00", "suite": "iq3", "tier": "128k", "arm": "iq3_128k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:41:48+08:00", "suite": "iq3", "tier": "256k", "arm": "iq3_256k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:41:48+08:00", "suite": "iq3", "tier": "512k", "arm": "iq3_512k", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:41:48+08:00", "suite": "iq3", "tier": "1m", "arm": "iq3_1m", "event": "tier_resumed_as_complete"}
+{"time": "2027-01-02T06:41:48+08:00", "state": "completed", "completed": ["iq2s_16k", "iq2s_32k", "iq2s_64k", "iq2s_128k", "iq3_16k", "iq3_64k", "iq3_128k", "iq3_256k", "iq3_512k", "iq3_1m"], "failed": [], "manifest_tiers": 10, "event": "campaign_finished"}

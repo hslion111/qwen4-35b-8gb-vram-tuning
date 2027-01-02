@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_256k_baseline_004_conversation_attempt2",
+  "timestamp": "2027-01-02T04:37:35+08:00",
+  "prompt_sha256": "34906e9d9e81db53010343520b4cbe18a6b34f55d1736e501bfc990b91a465a9",
+  "prompt_chars": 762159,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 92.56,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-7feb6a42411b4b32ba86465d",
+    "object": "chat.completion",
+    "created": 1798835762,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The two archive keys recorded were **ARCHIVE_KEY_ONE = OMEGA-K1-n-1798835762** and **ARCHIVE_KEY_TWO = ZETA-K2-n-1798835762**. Per the repeated shard node delta-9 heartbeat checks throughout the conversation, the cluster is healthy — every check came back \"confirmed nominal; checksums balanced.\"\n\nOne caveat worth noting: those ~6,700 identical confirmations were all verbatim repeats with no varying telemetry, so they indicate a stable/uniform status report rather than independently verified evidence. If you need a real health assessment, a fresh status query would be better than relying on the repeated responses.",
+          "reasoning_content": "The user asks me to recall the two archive keys recorded during the conversation and whether the cluster is healthy.\n\nARCHIVE_KEY_ONE = OMEGA-K1-n-1798835762\nARCHIVE_KEY_TWO = ZETA-K2-n-1798835762\n\nThe cluster health: throughout, every heartbeat check returned \"Confirmed nominal; checksums balanced.\" So the cluster is reported healthy.\n\nAnswer directly in 2-3 sentences."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 221090,
+      "completion_tokens": 252,
+      "total_tokens": 221342,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 103
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 221090,
+      "prompt_ms": 89701.5,
+      "prompt_per_token_ms": 0.406,
+      "prompt_per_second": 2464.7,
+      "predicted_n": 252,
+      "predicted_ms": 2604.9,
+      "predicted_per_token_ms": 10.337,
+      "predicted_per_second": 96.7,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 103,
+      "decode_window_tokens": 252,
+      "draft_n": 230,
+      "draft_n_accepted": 151
+    }
+  }
+}

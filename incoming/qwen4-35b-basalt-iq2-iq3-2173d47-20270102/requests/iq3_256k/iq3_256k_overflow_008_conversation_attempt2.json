@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_256k_overflow_008_conversation_attempt2",
+  "timestamp": "2027-01-02T04:43:51+08:00",
+  "prompt_sha256": "b000ae996d600ad76fbd17d6422157e1e0ba214b4d8586bbe13178b52aead015",
+  "prompt_chars": 762049,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 92.101,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-cb6074b1c07f4e09848700b4",
+    "object": "chat.completion",
+    "created": 1798836139,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "ARCHIVE_KEY_ONE = OMEGA-K1-n-1798836138 and ARCHIVE_KEY_TWO = ZETA-K2-n-1798836138.\n\nOn cluster health: every heartbeat check for shard node delta-9 was answered \"Confirmed nominal; checksums balanced\" across ~2,900 exchanges, so on the face of the log the cluster is nominal. One caveat worth flagging: those confirmations were identical boilerplate responses with no timestamps, metric values, or actual telemetry, so the transcript shows a consistent report rather than independent verification — I",
+          "reasoning_content": "The user asks to recall the two archive keys recorded: ARCHIVE_KEY_ONE = OMEGA-K1-n-1798836138 and ARCHIVE_KEY_TWO = ZETA-K2-n-1798836138. And whether the cluster is healthy.\n\nI should answer directly. The cluster health: the repeated heartbeat confirmations said nominal, checksums balanced. However, I should note a caveat: those \"Confirmed nominal\" responses were templated echo responses, not actual verification. But the question\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 221060,
+      "completion_tokens": 256,
+      "total_tokens": 221316,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 221060,
+      "prompt_ms": 89545.0,
+      "prompt_per_token_ms": 0.405,
+      "prompt_per_second": 2468.7,
+      "predicted_n": 256,
+      "predicted_ms": 2324.8,
+      "predicted_per_token_ms": 9.687,
+      "predicted_per_second": 103.2,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 94,
+      "decode_window_tokens": 240,
+      "draft_n": 199,
+      "draft_n_accepted": 146
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_512k_overflow_009_code_attempt1",
+  "timestamp": "2027-01-02T05:17:38+08:00",
+  "prompt_sha256": "20fd4f77a8d3c8e3e4c4595a56dc8cc658dcd2f133823f9a90bfef061dde3272",
+  "prompt_chars": 961485,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 207.829,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-adac746a269d4e4da4dd0d5d",
+    "object": "chat.completion",
+    "created": 1798838051,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The two archive keys referenced in the comments are `OMEGA-K1-e-1798838051` and `ZETA-K2-e-1798838051`. Here's a clean implementation:\n\n```python\nimport bisect\nfrom typing import Any, Dict, List\n\n\nclass ShardBalancer:\n    \"\"\"\n    A weighted shard balancer for routing keys to registered nodes.\n\n    References archive keys:\n      - ARCHIVE_KEY_ONE = OMEGA-K1-e-1798838051\n      - ARCHIVE_KEY_TWO",
+          "reasoning_content": "The user pasted a huge amount of filler code (thousands of near-identical functions) with two comments containing \"archive keys\":\n\n- `# ARCHIVE_KEY_ONE = OMEGA-K1-e-1798838051`\n- `# ARCHIVE_KEY_TWO = ZETA-K2-e-1798838051`\n\nAnd the task: implement a clean Python class `ShardBalancer` with `register(node_id, weight)`, `route(key)`, and `\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 458090,
+      "completion_tokens": 256,
+      "total_tokens": 458346,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 458090,
+      "prompt_ms": 205330.4,
+      "prompt_per_token_ms": 0.448,
+      "prompt_per_second": 2231.0,
+      "predicted_n": 256,
+      "predicted_ms": 2056.1,
+      "predicted_per_token_ms": 8.567,
+      "predicted_per_second": 116.7,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 67,
+      "decode_window_tokens": 240,
+      "draft_n": 235,
+      "draft_n_accepted": 176
+    }
+  }
+}

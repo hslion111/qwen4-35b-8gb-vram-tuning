@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_1m_overflow_006_text_attempt1",
+  "timestamp": "2027-01-02T06:06:52+08:00",
+  "prompt_sha256": "0671fb717565294560e8147da28f2b4bb875a969d15119d5bbecbfa43c436528",
+  "prompt_chars": 3949086,
+  "tools_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "http_status": 200,
+  "wall_s": 467.685,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-04bb8d18dcba4835aa47b6b6",
+    "object": "chat.completion",
+    "created": 1798840745,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Telemetry Window Summary\n\n**Run identifier:** `qwen4-35b-a3b-basalt-2173d47-iq2-iq3-20270102-iq3_1m-overflow-02-text-1798840745`\n\n**Archived keys (quoted verbatim):**\n- IMPORTANT ARCHIVE KEY ONE: `OMEGA-K1-t-1798840745`\n- IMPORTANT ARCHIVE KEY TWO: `ZETA-K2-t-179884",
+          "reasoning_content": "The user has provided a massive log of identical telemetry lines with two embedded \"ARCHIVE KEY\" values. The task: write a concise technical summary, explicitly quoting both archive key values verbatim, and list three operational observations.\n\nThis is a benign summarization task. The \"IMPORTANT ARCHIVE KEY ONE\" and \"IMPORTANT ARCHIVE KEY TWO\" strings are just labels embedded in the log — I can quote them. There's no attempt to make me do something harmful; it's just asking me to quote them. Let me note them: OMEGA\n\nI have thought about this long enough; time to give my answer."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 950177,
+      "completion_tokens": 256,
+      "total_tokens": 950433,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 128,
+        "reasoning_wrap_up": "budget"
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 950177,
+      "prompt_ms": 464300.0,
+      "prompt_per_token_ms": 0.489,
+      "prompt_per_second": 2046.5,
+      "predicted_n": 256,
+      "predicted_ms": 2620.0,
+      "predicted_per_token_ms": 10.917,
+      "predicted_per_second": 91.6,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 79,
+      "decode_window_tokens": 240,
+      "draft_n": 247,
+      "draft_n_accepted": 166
+    }
+  }
+}

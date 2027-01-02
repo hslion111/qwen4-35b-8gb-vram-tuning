@@ -1,0 +1,54 @@
+{
+  "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-MTP.basalt": {
+    "path": "C:\\basalt_tmp\\Qwen4-35B-A3B-GSQ-RCO-IQ2_S-MTP.basalt",
+    "size_bytes": 38627444504,
+    "modified_at": "2026-12-29T14:14:24+08:00"
+  },
+  "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS.basalt": {
+    "path": "D:\\Basalt_Eval\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS.basalt",
+    "size_bytes": 29389295968,
+    "modified_at": "2026-12-17T01:18:13+08:00"
+  },
+  "basalt_source": {
+    "path": "D:\\Basalt_Eval\\src\\v11_opt",
+    "commit": "2173d4786c5ae34487a87d18a295a763046a8922",
+    "dirty": false,
+    "status_porcelain": []
+  },
+  "disk": {
+    "path": "D:\\Basalt_Eval\\results\\qwen4_35b_basalt_2173d47_20270102",
+    "free_bytes": 14962139136,
+    "total_bytes": 1024202588160
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "memory_total_mib": 8188,
+    "memory_free_mib": 7956
+  },
+  "battery": {
+    "items": [
+      {
+        "BatteryStatus": 2,
+        "EstimatedChargeRemaining": 100
+      }
+    ]
+  },
+  "existing_basalt_instances": [
+    "信息: 没有运行的任务匹配指定标准。"
+  ],
+  "existing_serve_processes": [],
+  "binary": {
+    "path": "D:\\Basalt_Eval\\src\\v11_opt\\bin\\basalt.exe",
+    "size_bytes": 185273344,
+    "modified_at": "2027-01-02T03:05:53+08:00",
+    "sha256": "75fc337133361110c555e2a0c0356ea44e699fc1b81f4f9ae46f325670047144"
+  },
+  "runner": {
+    "path": "D:\\Basalt_Eval\\scripts\\qwen4_campaign_20270102\\run_campaign.py",
+    "sha256": "8cb45aaa1736bb4df4caf3448d0b3da1e302fe060427a9918890f197e62d3886"
+  },
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "preflight_at": "2027-01-02T06:41:48+08:00",
+  "ok": true,
+  "failures": []
+}

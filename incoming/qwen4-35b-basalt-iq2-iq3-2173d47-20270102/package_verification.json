@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "verified_at": "2027-01-02T06:42:15+08:00",
+  "source": "C:\\Users\\admin\\Documents\\Codex\\2027-01-02\\moe-qwen-435b-8g-basalt-qwen\\work\\remote_results\\qwen4_35b_basalt_2173d47_20270102",
+  "destination": "C:\\Users\\admin\\Documents\\project\\moe\\Qwen4-35B-A3B-8GB-Laptop-Tuning\\qwen4-35b-8gb-vram-tuning\\incoming\\qwen4-35b-basalt-iq2-iq3-2173d47-20270102",
+  "source_manifest_sha256": "dc755d48957a513aeeb964b217cba670ca24e735a8dacad0f39fd57c2eb2e2a2",
+  "source_manifest_files_verified": 164,
+  "tiers_strictly_verified": 10,
+  "all_passed_5x": true,
+  "all_error_1450_false": true,
+  "scripts": {
+    "run_campaign.py": "8cb45aaa1736bb4df4caf3448d0b3da1e302fe060427a9918890f197e62d3886",
+    "launch.ps1": "9b403a57ff971d91107ce2efbac27f2d5b595ae4952a4cfd90eb8479ca43c614",
+    "register_task.ps1": "5159d112980d8d48e4f5f61c6ce62bfcd4dbdd30d8ba917d7a1ac2a208fe7e2f",
+    "package_results.py": "d97fbeb06c1d267aaeee5ef41af88553090d462bc06f70f491385d84a3d0f9a8"
+  },
+  "generated_files": {
+    "README.md": "07739737f4c4ac7ec0736fc470b82276832df93f832e2da0f4998d898ab49bec",
+    "summary.json": "024a9a0dfc54be99f9e9309c1772f14db56d7ba74930fc913355016a73c5ecc1",
+    "summary.csv": "87bd606ad57fe7e51a63b11f976c265e72fa74524da4af62b79934737cba5bc7"
+  },
+  "archive": {
+    "filename": "qwen4-35b-basalt-iq2-iq3-2173d47-20270102.zip",
+    "sha256": "b0fe7ec1b92b32bf0db56eda628befad95ea7074c7eef5a5f95a93b368a6b39f",
+    "member_count": 173
+  }
+}

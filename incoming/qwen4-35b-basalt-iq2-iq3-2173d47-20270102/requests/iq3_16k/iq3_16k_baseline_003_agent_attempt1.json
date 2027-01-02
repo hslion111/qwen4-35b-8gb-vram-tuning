@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "request_id": "iq3_16k_baseline_003_agent_attempt1",
+  "timestamp": "2027-01-02T04:18:00+08:00",
+  "prompt_sha256": "b3c673c57eb1d9f4d44838b9c2b846c58ae1e4f0d3e0b0c4aff0b272dae9a4dd",
+  "prompt_chars": 34620,
+  "tools_sha256": "0bca0943b4f403623be98a25ac66550b19a95ca3ced91f203e464e6834a5bdb5",
+  "generation_params": {
+    "model": "qwen4-bench",
+    "max_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "record_checkpoint",
+          "description": "Record a structured system checkpoint with archive keys and health status.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "batch_id": {
+                "type": "string"
+              },
+              "key_one": {
+                "type": "string"
+              },
+              "key_two": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "batch_id",
+              "key_one",
+              "key_two",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "http_status": 200,
+  "wall_s": 7.505,
+  "error": null,
+  "response": {
+    "id": "chatcmpl-cadc864275704d5db8fe8758",
+    "object": "chat.completion",
+    "created": 1798834673,
+    "model": "qwen4-bench",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "reasoning_content": "The user is asking to extract two ARCHIVE_KEY values and call record_checkpoint. The keys are \"OMEGA-K1-t-1798834673\" (seq 94) and \"ZETA-K2-t-1798834673\" (seq 284). The batch_id is probably the UNIQUE_RUN_TAG. I'll call the tool once."
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 13108,
+      "completion_tokens": 256,
+      "total_tokens": 13364,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 87
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 13108,
+      "prompt_ms": 5414.6,
+      "prompt_per_token_ms": 0.413,
+      "prompt_per_second": 2420.9,
+      "predicted_n": 256,
+      "predicted_ms": 2013.3,
+      "predicted_per_token_ms": 7.864,
+      "predicted_per_second": 127.2,
+      "read_ms": 0.0,
+      "read_per_second": null,
+      "decode_windows": 76,
+      "decode_window_tokens": 256,
+      "draft_n": 274,
+      "draft_n_accepted": 182
+    }
+  }
+}
